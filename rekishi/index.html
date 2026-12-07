@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>歴史と人間 まとめノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap">
+<style>
+/* 歴史と人間：古紙色の地＋墨色の見出し帯＋朱の印。空欄はタップで答えが出る */
+:root {
+  --bg: #f4efe4; --card: #fffdf8; --ink: #23201b; --muted: #6b6358; --line: #ddd4c3;
+  --accent: #9b2d20; --accent-soft: #f6e5df; --gold: #9a7214; --head: #2b2620; --head-ink: #f5efe3;
+  --blank: #e6dfd0; --good: #2a6f47; --good-soft: #e3f1e8; --est: #b4630a; --est-soft: #fbeed9;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --f-head: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17140f; --card: #211d17; --ink: #eee6d8; --muted: #b1a693; --line: #3b342a;
+    --accent: #f08c78; --accent-soft: #3b211b; --gold: #e2bd5c; --head: #0f0d0a; --head-ink: #eee6d8;
+    --blank: #332d24; --good: #74d19e; --good-soft: #17301f; --est: #f3a64a; --est-soft: #3a2a12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17140f; --card: #211d17; --ink: #eee6d8; --muted: #b1a693; --line: #3b342a;
+  --accent: #f08c78; --accent-soft: #3b211b; --gold: #e2bd5c; --head: #0f0d0a; --head-ink: #eee6d8;
+  --blank: #332d24; --good: #74d19e; --good-soft: #17301f; --est: #f3a64a; --est-soft: #3a2a12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.85; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+
+.top { background: var(--head); color: var(--head-ink); }
+.top .wrap { padding-block: 14px 26px; }
+.back { color: var(--head-ink); opacity: .8; font-size: 14px; text-decoration: none; }
+.back:hover { opacity: 1; text-decoration: underline; }
+.top h1 { font-family: var(--f-head); font-weight: 800; font-size: clamp(28px, 5.5vw, 40px); line-height: 1.25; margin: 14px 0 8px; }
+.top h1 .seal { display: inline-block; font-size: .5em; vertical-align: middle; border: 2px solid #d9553f; color: #ff8a70; padding: 0 6px; margin-left: 8px; border-radius: 4px; transform: rotate(-4deg); }
+.top p { margin: 0; opacity: .88; font-size: 14.5px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.theme { font: inherit; font-size: 13px; background: transparent; color: var(--head-ink); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+
+nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 8px; scrollbar-width: thin; }
+nav.tabs button { flex: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+nav.tabs button:hover { color: var(--ink); border-color: var(--ink); }
+nav.tabs button[aria-selected="true"] { background: var(--head); color: var(--head-ink); border-color: var(--head); }
+nav.tabs button.star::before { content: "★ "; color: var(--gold); }
+nav.tabs button:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+main .wrap { padding-block: 22px 60px; }
+section.tab { display: none; }
+section.tab.on { display: block; }
+section.tab > h2 { font-family: var(--f-head); font-weight: 800; font-size: 26px; line-height: 1.35; margin: 0 0 4px; }
+section.tab > .lead { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+h3 { font-size: 18px; margin: 26px 0 8px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.45; }
+h4 { font-size: 15.5px; margin: 16px 0 4px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; }
+ul.notes { margin: 4px 0 10px; padding-left: 1.3em; }
+ul.notes li { margin: 2px 0; }
+ul.notes ul { padding-left: 1.2em; margin: 2px 0; }
+blockquote { margin: 8px 0 12px; padding: 8px 14px; border-left: 3px solid var(--gold); background: var(--card); font-size: 14.5px; }
+blockquote cite { display: block; color: var(--muted); font-style: normal; font-size: 13px; }
+b.k { color: var(--accent); }
+.tool { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.btn { font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--ink); }
+.btn.pri { background: var(--head); color: var(--head-ink); border-color: var(--head); }
+
+/* 空欄 */
+.bl { font: inherit; font-weight: 700; display: inline-flex; align-items: baseline; gap: 4px; border: 0; border-bottom: 2px solid var(--accent); background: var(--blank); color: transparent; border-radius: 4px 4px 0 0; padding: 0 8px; margin: 0 2px; cursor: pointer; min-width: 5.5em; line-height: 1.6; text-align: left; }
+.bl .no { color: var(--accent); font-size: 12px; font-weight: 900; }
+.bl .ans { user-select: none; }
+.bl.open { background: var(--accent-soft); color: var(--accent); }
+.bl.open .ans { user-select: text; }
+.bl.est.open::after { content: "推定"; font-size: 11px; color: var(--est); border: 1px solid var(--est); border-radius: 4px; padding: 0 3px; line-height: 1.4; align-self: center; }
+.ansbox { display: none; margin: 4px 0 10px; padding: 8px 12px; border-radius: 8px; background: var(--est-soft); font-size: 14px; }
+.ansbox.open { display: block; }
+.ansbox b { color: var(--est); }
+
+/* 空欄一覧 */
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 0 0 14px; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+th { background: var(--blank); font-size: 13.5px; }
+td.a { font-weight: 700; color: var(--accent); white-space: nowrap; }
+table.hidea td.a span { color: transparent; background: var(--blank); border-radius: 4px; cursor: pointer; }
+table.hidea td.a.show span { color: var(--accent); background: transparent; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
+.tag.est { color: var(--est); border: 1px solid var(--est); }
+.tag.ok { color: var(--good); border: 1px solid var(--good); }
+
+/* クイズ */
+.quiz { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.quiz .meta { color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.quiz .q { font-size: 17px; margin: 10px 0 14px; line-height: 1.75; }
+.quiz .q .hole { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--accent); }
+.quiz .a { display: none; font-size: 20px; font-weight: 900; color: var(--accent); margin: 0 0 6px; }
+.quiz .a.on { display: block; }
+.quiz .note { display: none; color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.quiz .note.on { display: block; }
+.quiz .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.prog { height: 8px; background: var(--blank); border-radius: 99px; overflow: hidden; margin: 6px 0 14px; }
+.prog i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.done-mark { color: var(--good); font-weight: 700; }
+
+.warn { background: var(--est-soft); border: 1px solid var(--est); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin: 0 0 14px; }
+.warn b { color: var(--est); }
+footer { color: var(--muted); font-size: 12.5px; text-align: center; padding: 20px 0 30px; }
+@media (max-width: 520px) { body { font-size: 15px; } .bl { min-width: 4.5em; padding: 0 6px; } th, td { padding: 5px 6px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar"><a class="back" href="../">← 講義一覧</a><button class="theme" id="theme" type="button">表示: 自動</button></div>
+    <h1>歴史と人間 まとめノート<span class="seal">空欄</span></h1>
+    <p>プリント7枚（宗教①② / 貨幣の歴史1〜3 / 貨幣と華僑の近代 / 中国とロシア）の内容と空欄の答え。空欄はタップで答えが出る。</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="章">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-t="home" class="star">はじめに・空欄一覧</button>
+    <button role="tab" data-t="quiz" class="star">一問一答</button>
+    <button role="tab" data-t="s1">宗教①</button>
+    <button role="tab" data-t="s2">宗教②</button>
+    <button role="tab" data-t="m1">貨幣1</button>
+    <button role="tab" data-t="m2">貨幣2</button>
+    <button role="tab" data-t="m3">貨幣3</button>
+    <button role="tab" data-t="hk">香港と華僑</button>
+    <button role="tab" data-t="ru">中国とロシア</button>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- ===================== はじめに ===================== -->
+<section class="tab" id="home">
+  <h2>はじめに・空欄一覧</h2>
+  <p class="lead">期末テストは持ち込み不可・20問。プリントの空欄から6点×10問、プリント本文・板書・授業中の話から4点×10問（語句記述か、適切なフレーズを選ぶ形式かのどちらか／併用の見込み）。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">使い方</h4>
+    <ul class="notes">
+      <li>各プリントのタブでは本文を整理して載せてる。<b class="k">赤字</b>は4点問題で狙われそうなキーワード。</li>
+      <li>空欄 <button class="bl open" type="button" tabindex="-1"><span class="no">例</span><span class="ans">五山</span></button> はタップで答えを表示／非表示。<span class="tag est">推定</span>マークは文脈から推定した答え（別解の候補も添えてる）。</li>
+      <li>「一問一答」で空欄24個をランダム出題。「覚えた」はこの端末に保存される。</li>
+    </ul>
+  </div>
+
+  <h3>空欄の答え一覧（全24個）</h3>
+  <div class="tool">
+    <button class="btn" id="hideAll" type="button">答えを隠す</button>
+    <button class="btn" id="showAll" type="button">答えを表示</button>
+  </div>
+  <table id="list">
+    <thead><tr><th>プリント</th><th>番号</th><th>答え</th><th>メモ</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>プリントの記述で気をつけるところ</h3>
+  <div class="warn">テストはプリント基準で出るはずなので、<b>答えるときはプリントの書き方に合わせる</b>のが安全。ただ一般的な年代とずれている箇所もあるのでメモしておく。</div>
+  <ul class="notes">
+    <li>宗教②「15c、アルタン・ハーンが…ダライ・ラマと尊称」：一般には<b>1578年（16世紀）</b>。</li>
+    <li>宗教②「18c末にガルダン敗死」：ガルダンの死は<b>1697年（17世紀末）</b>。乾隆帝のジュンガル征伐（1755年）とは別の出来事。</li>
+    <li>宗教②「ジュチが（金帳国を）建国」：実際に国を建てたのはジュチの子<b>バトゥ</b>（ジュチ・ウルス）。</li>
+    <li>宗教②「9c後半、ギリシャ教徒化しキエフ・ルーシを建国」：建国は9世紀後半だが、正教の受容は<b>988年（ウラジーミル1世）</b>。</li>
+    <li>宗教①「2c末ごろ中国に伝来」：伝来自体は1世紀ごろとされることが多い。2世紀後半は安世高などによる本格的な漢訳が始まった時期。</li>
+  </ul>
+</section>
+
+<!-- ===================== 一問一答 ===================== -->
+<section class="tab" id="quiz">
+  <h2>一問一答（空欄24個）</h2>
+  <p class="lead">空欄の前後の文を出すので答えを思い浮かべてから「答えを見る」。覚えたものは次から出にくくなる（「覚えたも出す」で全部）。</p>
+  <div class="tool">
+    <button class="btn" id="qAll" type="button">覚えたも出す: オフ</button>
+    <button class="btn" id="qReset" type="button">覚えた記録をリセット</button>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+  <div class="quiz">
+    <div class="meta"><span id="qSrc"></span><span id="qCount"></span></div>
+    <div class="q" id="qText"></div>
+    <div class="a" id="qAns"></div>
+    <div class="note" id="qNote"></div>
+    <div class="row">
+      <button class="btn pri" id="qShow" type="button">答えを見る</button>
+      <button class="btn" id="qGot" type="button">覚えた ✓</button>
+      <button class="btn" id="qNext" type="button">次へ →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 宗教① ===================== -->
+<section class="tab" id="s1">
+  <h2>歴史における宗教① 仏教と国際政治</h2>
+  <p class="lead">仏教が東アジアの外交でどう使われたか。遣隋使の「対等外交」から、禅僧が書いた足利義満の国書まで。</p>
+  <div class="tool"><button class="btn" data-open="s1" type="button">この章の空欄を全部表示</button><button class="btn" data-close="s1" type="button">全部隠す</button></div>
+
+  <h3>仏教の伝来</h3>
+  <ul class="notes">
+    <li>2c末ごろ、中国に <span class="bl" data-k="s1-1"></span> 人などを介して伝来。6cまでに日本や朝鮮半島にも浸透。</li>
+  </ul>
+  <div class="ansbox" data-for="s1-1"></div>
+
+  <h3>大和朝廷による遣隋使</h3>
+  <blockquote>「聞くに、海西の <span class="bl" data-k="s1-2"></span> が重ねて仏法を興す、と。故に遣わして朝拝せしめ…来りて仏法を学ばしむ…。日出づる処の天子、書を日没する処の天子に致す。恙なきや」</blockquote>
+  <blockquote>「蛮夷の書、無礼なる者有らば、また以て聞することなかれ」<cite>隋の煬帝（楊広）の反応</cite></blockquote>
+  <ul class="notes">
+    <li><b class="k">朝貢（中華）によらない、仏教を軸にした日中対等外交</b>の試み。</li>
+    <li>背景：国内での「仏教導入者」としての大和朝廷の権威。</li>
+    <li>仏教を常に把握するため遣唐使で<b class="k">「求法」</b>。遣唐使が途絶えた後は「巡礼」や<b class="k">鎮護国家思想</b>。</li>
+  </ul>
+
+  <h3>会昌の廃仏（845年）</h3>
+  <ul class="notes">
+    <li>背景：<b class="k">安史の乱（755〜763年）</b>や<b class="k">吐蕃の長安占領（763年）</b>など内外の緊張 → 唐の中で異文化への警戒感。
+      <ul><li>安史の乱の安禄山・史思明は<b class="k">ソグド系</b>の軍人で、徴税権をもつ<b class="k">「節度使」</b>。</li></ul></li>
+    <li>唐の皇帝<b class="k">武宗</b>が<b class="k">道教</b>に傾倒（寺院の蓄財、ウイグルや吐蕃の弱体化も背景）。</li>
+    <li>仏教施設・僧侶を迫害 → 外国人の居留地域も対象に → <b class="k">寧波</b>に新羅商人の新拠点。日本の遣唐使も発着。
+      <ul><li>→ 寧波が新羅・唐・日本の商人や仏僧の玄関口に。</li></ul></li>
+  </ul>
+
+  <h3>呉越国（907〜978年）</h3>
+  <ul class="notes">
+    <li>唐の滅亡後、天台山や寧波をもつ<b class="k">浙江</b>で成立した地方国家。</li>
+    <li><b class="k">天台宗</b>を中心に仏教交流（日本から典籍を逆輸入することも）。</li>
+    <li>10c中期、海商（呉越人）を通じて<b class="k">藤原氏</b>に書状。</li>
+    <li>国交が途絶えた後も仏教交流が続き、ある種の<b class="k">私的外交</b>に役立った。</li>
+  </ul>
+
+  <h3>禅宗による水面下外交</h3>
+  <ul class="notes">
+    <li>鎌倉期以降、禅宗が幕府や朝廷の庇護下に（鎌倉 <span class="bl" data-k="s1-3"></span>、京都 <span class="bl" data-k="s1-3b"></span>）。
+      <ul><li>鎌倉幕府の将軍（源氏・九条家）と、台頭する執権<b class="k">北条家</b>の対立を反映。</li></ul></li>
+    <li>18c末まで<b class="k">萬福寺</b>（黄檗宗）は中国から住職を招いた。「山門を出れば日本ぞ茶摘うた」（田上菊舎）。</li>
+    <li>元朝・明朝との外交に仏僧が介在：元の使者として禅僧が来日、元寇の後に<b class="k">天龍寺船</b>を派遣。</li>
+    <li><b class="k">五山僧</b>が<b class="k">足利義満</b>の遣明表（国書）を作成 → <span class="bl" data-k="s1-4"></span> の自称表現を採用。</li>
+  </ul>
+  <blockquote>「（足利）義政、すなわち今の国王なり。その国中においては敢えて王と称せず」<cite>『海東諸国紀』（朝鮮、1471年）</cite></blockquote>
+  <ul class="notes"><li>国家の威信を傷つけるリスクを避けるため、<b class="k">あくまで表面的な「朝貢」</b>。</li></ul>
+</section>
+
+<!-- ===================== 宗教② ===================== -->
+<section class="tab" id="s2">
+  <h2>歴史における宗教② チベット仏教とモスクワ</h2>
+  <p class="lead">チベット仏教がモンゴル・オイラート・清朝の政治とどう結びついたか。後半はロシア正教とモスクワの台頭。</p>
+  <div class="tool"><button class="btn" data-open="s2" type="button">この章の空欄を全部表示</button><button class="btn" data-close="s2" type="button">全部隠す</button></div>
+
+  <h3>チベット仏教</h3>
+  <ul class="notes">
+    <li>7c前半にチベットへ仏教が伝来、普及は11c（インドから仏教徒の知識人が大量に移住）。</li>
+    <li>人口密集地が限られていたので<b class="k">熱心に対外布教</b> → 地理的に近い河西・モンゴル・「満洲」へ普及。</li>
+    <li>モンゴル帝国は<b class="k">サキャ派</b>、明朝・北元は<b class="k">カルマ派</b>を庇護。</li>
+  </ul>
+
+  <h3>モンゴル（・オイラート）との交流と「ダライ・ラマ」の創造</h3>
+  <ul class="notes">
+    <li>15c（※一般には1578年）、<span class="bl" data-k="s2-1"></span> が<b class="k">ゲルク派</b>の転生活仏を<b class="k">ダライ（大海）・ラマ</b>と尊称し、帰依。</li>
+    <li>モンゴル・オイラート・チベットの有力者が各地で高僧を支援・擁立 → 子弟が積極的に寺院へ留学・出家。</li>
+    <li>写真の補足：ボグド・ハーン（清朝滅亡後、独立したモンゴルの元首に推戴されたチベット人の活仏）。</li>
+  </ul>
+
+  <h3>オイラート</h3>
+  <ul class="notes">
+    <li>モンゴルの支系で、明朝・モンゴル・チベットに介入。</li>
+    <li>オイラートの<b class="k">ジュンガル部</b>がチベット仏教に積極介入。</li>
+    <li>17c後半、チベットから還俗した<b class="k">ガルダン・ハーン</b>がジュンガルを統合 → オイラートやモンゴルへの介入にチベット仏教を利用（ダライ・ラマら高僧も、仏教の庇護や宗派内の政治に期待）。</li>
+  </ul>
+
+  <h3>チベット仏教の「檀家」としての清朝（愛新覚羅氏）</h3>
+  <ul class="notes">
+    <li>満洲で台頭し、モンゴルにも勢力を広げる。<b class="k">チャハル部</b>との政略結婚で<b class="k">チンギス血統</b>に接続。</li>
+    <li><b class="k">クリルタイ</b>でモンゴルのハーンに推戴 → チベット仏教を庇護する必要。</li>
+    <li>オイラートとモンゴルの抗争でモンゴルを支援し、オイラートと衝突。</li>
+    <li>ガルダン敗死（プリントは「18c末」、一般には1697年）、<b class="k">乾隆帝のジュンガル征伐（1755年）</b> → 新しい領土 <span class="bl" data-k="s2-2"></span>。</li>
+    <li><b class="k">ラサに清朝軍が常駐</b>：ダライ・ラマの保護とモンゴル諸族への対策。</li>
+    <li>→ 清朝崩壊後、（チベット・モンゴルと中国で）認識が分かれていく。</li>
+  </ul>
+
+  <h3>モスクワの台頭</h3>
+  <ul class="notes">
+    <li>ルーシ：9c後半、<b class="k">キエフ・ルーシ</b>を建国し、ギリシャ正教を受け入れる（受容は988年）。</li>
+    <li>モンゴルの侵攻で<b class="k">1240年</b>にキエフ・ルーシ滅亡。</li>
+    <li><b class="k">ゾロターヤ・オルダ（金帳国）</b>の統治：チンギス・ハーンの息子<b class="k">ジュチ</b>の系統が建国。東欧の宗教は許容（ナイマン部は景教＝ネストリウス派を信仰）。</li>
+    <li>モスクワの台頭：ルーシ各勢力がモンゴルに納める<b class="k">税や貢納のとりまとめ</b>で力をつけた。</li>
+    <li><span class="bl" data-k="s2-3"></span> のモスクワ：<b class="k">コンスタンティノープルの陥落（1453年）</b>で、正教圏で最有力に（ウクライナはカトリックも浸透）。</li>
+  </ul>
+</section>
+
+<!-- ===================== 貨幣1 ===================== -->
+<section class="tab" id="m1">
+  <h2>東アジアと貨幣の歴史（1）</h2>
+  <p class="lead">中国の古代の貨幣（貝・金・銭）と、銅銭が抱えていた限界。</p>
+  <div class="tool"><button class="btn" data-open="m1" type="button">この章の空欄を全部表示</button><button class="btn" data-close="m1" type="button">全部隠す</button></div>
+
+  <h3>（1）中国古代の貨幣</h3>
+  <ul class="notes">
+    <li><b class="k">貝貨</b>：東南アジア産の<b class="k">タカラガイ（子安貝）</b>の一種。朝貢で輸入か。贈答品（「朋」の字の由来）から流通へ。</li>
+    <li>贈答品：子安貝・農具・亀甲など（春秋期は<b class="k">米・塩・布</b>で価格表示）
+      <ul><li>→ 獣骨・青銅・金で模造。だんだん小型化・扁平化。</li><li>重量表示も軽くなり、額面と実際がずれる。</li></ul></li>
+    <li><b class="k">金の隆盛</b>：長江流域（<b class="k">楚</b>）で流通、前漢で普及（亀甲が意匠の金貨）。
+      <ul><li>シルクロード（河西・南海）経由で少しずつ減っていく。</li>
+      <li><span class="bl" data-k="m1-1"></span>：ローマやエジプトから「黄金岬」「黄金半島」と呼ばれた。</li></ul></li>
+  </ul>
+  <div class="ansbox" data-for="m1-1"></div>
+
+  <h4>青銅貨幣「銭」の形成</h4>
+  <ul class="notes">
+    <li>春秋戦国期：<b class="k">布銭・刀銭・蟻鼻銭</b>。</li>
+    <li><span class="bl" data-k="m1-2"></span>：秦漢時代に定着。<b class="k">半両銭（秦）</b>、<b class="k">五銖銭（漢〜）</b>など。</li>
+    <li>唐の <span class="bl" data-k="m1-3"></span> 以降、東アジアの貨幣の標準的なデザインに（鋳造に合理的？）。</li>
+    <li>写真の補足：銭の鋳型「銭範」（漢代）、枝銭から切り離した方孔円銭、畳鋳法の銭範（南北朝）。</li>
+  </ul>
+
+  <h3>（2）銭の限界</h3>
+  <ul class="notes">
+    <li>大量発行期：BC2〜1世紀の<b class="k">前漢武帝期（2500万貫）</b>、11c後半の<b class="k">北宋神宗期（2億5000万貫）</b>、18c後半の<b class="k">清・乾隆期（1億5000万貫）</b>。</li>
+    <li>発行量の少なさ：ある時期に鋳造した貨幣を後の王朝がそのまま複製（五銖銭など）。
+      <ul><li>五銖銭・開元通宝・<b class="k">北宋銭</b>は、アフリカ東岸から日本まで出土。</li></ul></li>
+    <li>普及を維持するコスト：近世以前は各王朝の銅銭の規格維持が大変（民間に貯め込まれる）。<b class="k">鉱山開発・森林伐採の限界</b>。</li>
+    <li><b class="k">退蔵</b>と転用（食器など）
+      <ul>
+        <li>→ 貨幣が減る：偽造や削薄（<b class="k">剪輪銭・縦環銭</b>）による悪貨の流通。</li>
+        <li>正規の貨幣は退蔵されるか、首都（鋳造地）や貴族に集中 → 正規貨幣の高騰。</li>
+        <li><span class="bl" data-k="m1-4"></span>（日本では<b class="k">撰銭</b>）や、見なし金額<b class="k">「陌」</b>の蔓延。</li>
+        <li>→ 各種の貨幣（正銭・偽造・改造）の品質や見なしの目安、貨幣間のレートに<b class="k">地域差</b>。</li>
+        <li>→ 国内で統一した金融政策は不可能。<b class="k">地方内の経済が発達</b>。</li>
+      </ul></li>
+  </ul>
+  <div class="ansbox" data-for="m1-4"></div>
+</section>
+
+<!-- ===================== 貨幣2 ===================== -->
+<section class="tab" id="m2">
+  <h2>東アジアにおける貨幣の歴史（2）</h2>
+  <p class="lead">現物貨幣・硬貨・計算貨幣の関係と、唐の手形から宋の「交子」（紙幣）が生まれるまで。</p>
+  <div class="tool"><button class="btn" data-open="m2" type="button">この章の空欄を全部表示</button><button class="btn" data-close="m2" type="button">全部隠す</button></div>
+
+  <h3>（3）現物と信用のあいだ</h3>
+  <ul class="notes">
+    <li><b class="k">現物貨幣</b>：絹・穀物（銅銭不足を補助）。王朝は鉄銭・鉛銭の増鋳も試みた。
+      <ul>
+        <li>穀物建て → 家畜・肉・人件費など。銭建て → 荷車・行李・魚など。</li>
+        <li>穀物1石＝4000銭、麦1石＝3000銭（紀元27年・32年、<b class="k">居延漢簡</b>）。</li>
+        <li><b class="k">緊縮財政と相性がいい</b>：国家の管理が弱まったときに対応でき、作物がそのまま貨幣になる（≒儒教的）。</li>
+      </ul></li>
+    <li>現物貨幣の課題：裁断（絹・麻）、腐る・水増し（穀物）のおそれ。結局は銭の価格と連動（価値の表示に貨幣はもう不可欠）。</li>
+  </ul>
+
+  <h4>硬貨の強み</h4>
+  <ul class="notes">
+    <li>発行主（政府）よりも<b class="k">地金の価値（金・銀・銅）</b>に信用。</li>
+    <li>地金が安定していれば <span class="bl" data-k="m2-1"></span>（数えることができる貨幣）に。</li>
+    <li>現物貨幣と<b class="k">信用貨幣</b>（実物自体の価値は問わない）の両面をもつ。</li>
+    <li>紙幣が普及してからは、日本・朝鮮・東南アジアへ<b class="k">銅銭が流出（13c〜）</b>。</li>
+  </ul>
+
+  <h4>貨幣のすみわけ</h4>
+  <ul class="notes">
+    <li>少額決済：悪銭・穀物 → 銭（偽造銭を含む）へ。</li>
+    <li>高額決済：良銭・絹 → <b class="k">銀・手形</b>へ。</li>
+    <li><b class="k">実体貨幣</b>：偽造貨幣や鋳造技術、政策などで質量（地金の含有量など）や種類が混在。</li>
+    <li><b class="k">計算貨幣</b>：帳簿や証文には基準になる貨幣の単位で記録。持っていない・架空の単位（中国の<b class="k">「虚銀」</b>）も。</li>
+  </ul>
+
+  <h3>（4）紙幣の形成</h3>
+  <ul class="notes">
+    <li>紙幣のモデル：唐代後期以来の金融商人の手形 <span class="bl" data-k="m2-2"></span>。
+      <ul>
+        <li>南北朝以降に<b class="k">倉庫業</b>が発達（寺院への保管が始まり）。</li>
+        <li>銭や不特定のものなら、提携店・支店で引き渡せる → 金銭と商品・財物の<b class="k">遠隔地決済</b>へ。唐代には政府間・官民間で活用。</li>
+      </ul></li>
+    <li>宋朝（北宋）が政府の通貨 <span class="bl" data-k="m2-3"></span> として採用（<b class="k">折中法</b>）。</li>
+  </ul>
+  <div class="ansbox" data-for="m2-3"></div>
+  <ul class="notes">
+    <li>為替業（<b class="k">「交子舗」</b>）が専業化。政府公認の同業者組合の手形に信用力（<b class="k">四川</b>）。
+      <ul><li>納税単位としての信用／銅銭流通の節約（四川は低質で重い<b class="k">鉄銭</b>）。</li></ul></li>
+    <li>政府が<b class="k">交子</b>を運営（軍事費の増加、経営不振の為替商による金融不安のリスク）。</li>
+    <li>専売品の引換券（<b class="k">「引」</b>）も活用。</li>
+    <li>交子の転売を許し、事実上の紙幣として浸透。官兵の俸給や官需品の購入に使われた。</li>
+  </ul>
+</section>
+
+<!-- ===================== 貨幣3 ===================== -->
+<section class="tab" id="m3">
+  <h2>貨幣の流れとアジア（貨幣の歴史3）</h2>
+  <p class="lead">宋〜清の紙幣の変遷と、明清の「銀」の時代。</p>
+  <div class="tool"><button class="btn" data-open="m3" type="button">この章の空欄を全部表示</button><button class="btn" data-close="m3" type="button">全部隠す</button></div>
+
+  <h3>【3】紙幣発行の変遷</h3>
+  <ul class="notes">
+    <li>南宋が<b class="k">「会子」</b>、金朝・元朝（・明朝）が<b class="k">「鈔」</b>を発行。
+      <ul>
+        <li>背景：軍事費の増大や官僚機構の成長（金朝）、銅鉱不足（金朝）。</li>
+        <li>→ 銀不足から発行、のちに銅銭不足から<b class="k">不換紙幣</b>化、財政難から濫発。</li>
+        <li>→ 金融不安の一方、かえって社会に浸透（銅銭は退蔵されがち）。</li>
+      </ul></li>
+    <li>金末の漢族豪族やモンゴル武将が、穀物や生糸を担保に支配地域で紙幣を発行 → 元朝が追認し、紙幣<b class="k">「中統交鈔」</b>に統一（当初は銀建て、のち不換紙幣化）。</li>
+    <li>明朝は初期から紙幣を発行（<b class="k">「大明宝鈔」</b>）したが価値は下がり続けた。</li>
+    <li>清朝も19c中頃に<b class="k">戸部官票</b>（銀と兌換）、<b class="k">大清宝鈔</b>（銅銭と兌換）などを発行。</li>
+  </ul>
+
+  <h3>【4】銀と中国の近世</h3>
+  <h4>銀の決済</h4>
+  <ul class="notes">
+    <li>銅銭を鋳造するときに銀が出る。</li>
+    <li>後漢期には河西地方で、中央アジア商人との交易で普及。</li>
+    <li>北宋以降は政府や地方有力者層が住民から銀を徴収。</li>
+    <li><b class="k">モンゴル帝国</b>時代に、貿易決済・貴族の納税手段として普及。</li>
+    <li>補足：欧州の銀貨（カルロス3世銀貨など）による価格は「圓（円・원）」「元」と表記された。</li>
+  </ul>
+
+  <h4>明朝の経済政策とゆらぎ</h4>
+  <ul class="notes">
+    <li>金融統制：貿易の統制（朝貢・<span class="bl" data-k="m3-1"></span>）や、現物・労働（<b class="k">徭役</b>）による納税。</li>
+    <li>紙幣発行を継承：銀が流通する<b class="k">江南</b>と、それ以外の銅銭流通地域（銅不足）とのギャップ。当初は銭・金銀の使用を禁止して紙幣を流通させようとした。</li>
+    <li>転機：
+      <ul>
+        <li>元末以来の戦乱からの復興と温暖化 → 余剰生産物の増加と商品経済の発展。</li>
+        <li>モンゴル勢力との長い対峙や<b class="k">北京遷都</b>で、華北への経費が恒常的に増大。</li>
+        <li>15c以降、紙幣の濫発で現物（布帛）や<b class="k">銀遣い</b>が好まれ、銀がだんだん優勢に。</li>
+      </ul></li>
+  </ul>
+
+  <h4>銀の流入</h4>
+  <ul class="notes">
+    <li>16c、朝鮮半島から銀を供給。<b class="k">灰吹法</b>が1530年代に日本へ伝わる。</li>
+    <li>灰吹法で活況の <span class="bl" data-k="m3-2"></span> 銀山（毎年20万キロ）。</li>
+    <li>スペイン領<b class="k">ルソン</b>が<b class="k">メキシコ銀</b>を輸出（毎年25万キロ）。</li>
+    <li>海禁は明朝の<b class="k">「祖法」</b>なので、海外からの銀供給は非合法（<b class="k">後期倭寇</b>の活躍）。</li>
+  </ul>
+
+  <h4>清朝以降の貨幣史：銀銭二貨制</h4>
+  <ul class="notes">
+    <li>地域間・高額の取引 → <b class="k">銀（秤量貨幣）</b>。</li>
+    <li>地域内・低額の売買 → <b class="k">銅銭・私鋳銭（計数貨幣）</b>、現物貨幣。</li>
+    <li>→ 地域差・季節差によって<b class="k">両替商</b>が発達。</li>
+    <li><b class="k">「荘票」「銀票」</b>：民間の質屋や両替商（<span class="bl" data-k="m3-3"></span>）が発行した手形。
+      <ul><li>秤量貨幣ゆえの不便な決済（含有量・重量）を楽にする。19世紀以降、江南など経済先進地域や都市部で普及。</li></ul></li>
+    <li>補足：代用貨幣「銭籌」（清末）、「錢票」。</li>
+  </ul>
+  <div class="ansbox" data-for="m3-3"></div>
+</section>
+
+<!-- ===================== 香港と華僑 ===================== -->
+<section class="tab" id="hk">
+  <h2>金融都市香港と華僑の近代</h2>
+  <p class="lead">香港が金融都市になった流れと、東南アジアの華僑社会と中国政治の関係。</p>
+  <div class="tool"><button class="btn" data-open="hk" type="button">この章の空欄を全部表示</button><button class="btn" data-close="hk" type="button">全部隠す</button></div>
+
+  <h3>香港の繁栄と金融</h3>
+  <ul class="notes">
+    <li>前近代：漁村と伝統的な地域交易（東南アジアからの米・砂糖・海産物など）。</li>
+    <li>イギリスの租借以降は、広州の貿易管理のすき間を縫う小型船の<b class="k">密輸拠点</b>。</li>
+    <li>転機：19c後半、<span class="bl" data-k="hk-1"></span> の乱で難民が発生。広州が大火事で貿易が一時停止。</li>
+    <li>華僑経済の形成：1850年〜、米・豪は<b class="k">奴隷解放</b>で労働需要（鉱山・鉄道）。東南アジアでは植民地経済が拡大（鉱山・農園・都市）。</li>
+    <li>中国の門前町、香港（・シンガポール）：
+      <ul>
+        <li><b class="k">移民の出発港</b>。<b class="k">金本位制（欧米・東南アジア）と銀本位制（中国）の仲介</b>。</li>
+        <li>金融業者（両替商・銀行）の発達。出稼ぎの送金や両替資金で投資事業。</li>
+        <li>華僑経済圏（植民地）への投資拠点となり、金融業が発展。</li>
+      </ul></li>
+  </ul>
+
+  <h4>中華人民共和国の成立後</h4>
+  <ul class="notes">
+    <li>冷戦期の対中貿易の制限（<b class="k">上海の喪失</b>）。</li>
+    <li>英領の恩恵：<b class="k">英国が中国（人民共和国）を承認</b>。中国も英領香港を承認（共産党支配の外にある中国）。</li>
+    <li>国内からの難民を吸収し、<b class="k">労働集約産業</b>が発達。</li>
+    <li>華僑の金融を通じて中国も西側経済とつながり、<b class="k">改革開放</b>へ。</li>
+  </ul>
+
+  <h3>東南アジアの中国系移民</h3>
+  <ul class="notes">
+    <li>欧州勢力と現地住民の<b class="k">仲介者</b>として台頭。</li>
+    <li>高等教育も宣教師系・欧州系や留学を選ぶ。</li>
+    <li>漢語を失った層 <span class="bl" data-k="hk-2"></span> の形成。</li>
+    <li>写真の補足：マラッカ（メダン）の「華人甲必丹（カピタン）」。</li>
+  </ul>
+  <div class="ansbox" data-for="hk-2"></div>
+
+  <h4>華僑社会への中国革命の影響</h4>
+  <ul class="notes">
+    <li>1900年代、<b class="k">孫文</b>が華僑に支持を訴え、<b class="k">「中国革命同盟会」</b>の支部が広がる。</li>
+    <li>中国人意識が高まり、現地で漢語学校の創設や漢語新聞の発行。</li>
+    <li><b class="k">1915年の対華二十一ヶ条の要求</b>で、国民党支部や共産勢力を中心に反日活動。</li>
+    <li>1920年代以降、日本企業への<b class="k">不買やストライキ</b>（マラヤ共産党など）。</li>
+    <li>日中戦争で対中支援。第二次世界大戦中は日本軍の華僑弾圧と<b class="k">抗日ゲリラ</b>活動。</li>
+    <li>写真の補足：1896年、ロンドンの清国大使館から釈放されたときに新聞で描かれた孫文（30歳）。</li>
+  </ul>
+  <blockquote>「私は南洋（東南アジア）で数万人からこの旗のもとで願いを託された。これを廃止しろというのであれば、まず私を倒してから言え」<cite>1907年、<b>青天白日旗</b>をめぐる孫文の発言</cite></blockquote>
+
+  <h4>中華人民共和国の華僑政策</h4>
+  <ul class="notes">
+    <li>国籍は1955年、<span class="bl" data-k="hk-3"></span> の否定を表明 → 東南アジア諸国で<b class="k">同化政策</b>。</li>
+  </ul>
+  <blockquote>「アドバイスしたようにやるのだ。反動的な将軍は全員、一回のクーデターで片づける…私は二万人を殺した」<cite>1965年、インドネシア共産党幹部への毛沢東の発言</cite></blockquote>
+  <h4>戦後の華僑社会</h4>
+  <ul class="notes">
+    <li>旧宗主国や現地国家に<b class="k">宥和的な保守</b>と<b class="k">敵対的な左派</b>で分かれる。</li>
+    <li>現地国で物流・貿易・金融に強い。改革開放以降の中国経済に積極的に参加。</li>
+  </ul>
+  <blockquote>「国際共産主義の原則から（マラヤ共産党への）不支援は保証できない」<cite>1978年、鄧小平</cite></blockquote>
+  <blockquote>「東南アジアの華人を自国の利益のために利用することはない」<cite>1990年、李鵬首相</cite></blockquote>
+</section>
+
+<!-- ===================== 中国とロシア ===================== -->
+<section class="tab" id="ru">
+  <h2>中国とロシアの関係とその波紋（1）</h2>
+  <p class="lead">清朝とロシアの国境画定から、中ソ対立、上海協力機構まで。</p>
+  <div class="tool"><button class="btn" data-open="ru" type="button">この章の空欄を全部表示</button><button class="btn" data-close="ru" type="button">全部隠す</button></div>
+
+  <h3>中華人民共和国以前のロシア・ソビエト</h3>
+  <ul class="notes">
+    <li>近世シベリアへのロシア進出（<b class="k">毛皮</b>と対アジア交易）。</li>
+    <li>条約を結ぶ相手国としての清朝との関係：
+      <ul>
+        <li><b class="k">アルバジン</b>などの城塞をめぐり、清朝軍が<b class="k">コサック</b>を数度の交戦の後に撃退。</li>
+        <li><b class="k">ネルチンスク条約（1689年）</b>で外興安嶺、<b class="k">キャフタ条約（1727年）</b>で外蒙の国境を画定。</li>
+        <li>アヘン戦争以降、ロシアは沿海州・満洲・新疆のイリ地方に進出し、一部の領土を清朝から獲得。</li>
+        <li><b class="k">辛亥革命</b>でトゥバ・モンゴルが清朝から独立 → ロシアが国家承認し、以降は保護国化。</li>
+      </ul></li>
+  </ul>
+
+  <h4>ソビエト政権と中華民国</h4>
+  <ul class="notes">
+    <li><span class="bl" data-k="ru-1"></span>（1919〜1920年）で不平等条約の破棄をうたうが、国境は境界や利権で課題が残る。</li>
+    <li>国民党政権：広東の地方勢力との関係が悪化し、独自の軍事力を育てる必要からソ連と提携。全国政権化（<b class="k">北伐</b>）の後も満洲や新疆で懸案。</li>
+    <li><b class="k">コミンテルン</b>：ソ連の国際的地位の獲得や、北京政府との交渉が進まないことから国民党に注目。中国共産党と決裂した後も<b class="k">蔣介石政権との関係を優先</b>。</li>
+  </ul>
+
+  <h3>中華人民共和国とソ連・ロシア</h3>
+  <ul class="notes">
+    <li>国家モデルの扶植：<span class="bl" data-k="ru-2"></span>、政府、党、軍、報道、社会変革と強権的な姿勢。</li>
+  </ul>
+  <div class="ansbox" data-for="ru-2"></div>
+  <ul class="notes">
+    <li>国境地域の課題：国境が決まっていない地域があり、国境防衛の負担。</li>
+    <li>アメリカの<b class="k">封じ込め戦略</b>への対抗：日本を含むアジアの自由主義諸国と台湾。<b class="k">朝鮮戦争</b>での対米交戦と核兵器の脅威認識。</li>
+  </ul>
+
+  <h4>共産主義体制としての競合関係</h4>
+  <ul class="notes">
+    <li>ソ連の指導性への不満：国共内戦や朝鮮戦争でのソ連の打算。朝鮮戦争前は西側との協調も探ったが<b class="k">「対ソ一辺倒」</b>へ。</li>
+    <li><b class="k">スターリン批判</b>：共産主義陣営の動揺と、指導者個人の無謬性の否定 → 毛沢東は警戒。ソ連を<b class="k">修正主義</b>と批判し、ソ連に代わる正当性を国内外で模索。</li>
+    <li>ソ連の経済的優位：成長競争 → <b class="k">大躍進政策</b>を引き起こす。</li>
+    <li>ソ連の軍事的秩序に消極的・警戒：対米 <span class="bl" data-k="ru-3"></span> に反発し、<b class="k">独自の核開発</b>へ。</li>
+    <li><b class="k">ダマンスキー島（珍宝島）事件（1969年）</b>以降、対ソ戦を意識。</li>
+    <li>ソ連と対抗するための対米協調（デタント）→ <b class="k">ニクソン訪中</b>へ。</li>
+  </ul>
+
+  <h3>1980年代以降の関係修復と再編</h3>
+  <ul class="notes">
+    <li>アメリカ一強への警戒（レーガン政権、湾岸戦争）。</li>
+    <li>ソ連崩壊後の旧東側陣営へのてこ入れと<b class="k">新疆の安定</b> → <span class="bl" data-k="ru-4"></span> の構築（2001年）。</li>
+    <li><b class="k">石油・天然ガス、兵器</b>でもロシアとの経済交流に意義。</li>
+  </ul>
+</section>
+
+</div></main>
+<footer>歴史と人間 まとめノート ・ 空欄の答えは文脈と一般的な史実からの推定を含む（<span class="tag est">推定</span>マーク）</footer>
+
+<script>
+// 空欄データ：k=キー, ch=章, n=番号, a=答え, est=推定か, alt=別解, q=前後の文（___ が空欄）, note=補足
+const BL = [
+  {k:"s1-1", ch:"s1", n:"1", a:"ソグド", est:true, alt:"パルティア（安息）、月氏、西域", q:"2c末ごろ、中国に ___ 人などを介して仏教が伝来", note:"同じプリントで安史の乱の「ソグド系軍人」が出てくるのでソグド人と推定。後漢の訳経僧は安世高（パルティア）や支婁迦讖（月氏）なので、別解の可能性あり。"},
+  {k:"s1-2", ch:"s1", n:"2", a:"菩薩天子", q:"遣隋使の国書「聞くに、海西の ___ が重ねて仏法を興す、と」", note:"『隋書』倭国伝。隋の皇帝（文帝）を仏教の保護者としてもちあげた表現。"},
+  {k:"s1-3", ch:"s1", n:"3", a:"五山", q:"鎌倉期以降、禅宗が幕府や朝廷の庇護下に（鎌倉 ___、京都 ___）", note:"鎌倉五山・京都五山。空欄3は2か所とも同じ語。"},
+  {k:"s1-3b", ch:"s1", n:"3", a:"五山", quiz:false},
+  {k:"s1-4", ch:"s1", n:"4", a:"日本国王", q:"五山僧が足利義満の遣明表を作成 → ___ の自称表現を採用", note:"「日本国王臣源」。国内では王と名乗らず、明への国書の上だけの表面的な朝貢。"},
+  {k:"s2-1", ch:"s2", n:"1", a:"アルタン・ハーン", q:"___ がゲルク派の転生活仏をダライ（大海）・ラマと尊称、帰依", note:"モンゴルの指導者。1578年にソナム・ギャツォへ称号を贈った（プリントは15c表記）。"},
+  {k:"s2-2", ch:"s2", n:"2", a:"新疆", q:"乾隆帝のジュンガル征伐（1755年）→ 新しき領土 ___", note:"「新疆」＝新しい領土という意味。"},
+  {k:"s2-3", ch:"s2", n:"3", a:"第三のローマ", q:"___ のモスクワ：コンスタンティノープルの陥落 → 正教圏で最有力に", note:"ローマ、コンスタンティノープル（第二のローマ）に続く正教の中心という自負。"},
+  {k:"m1-1", ch:"m1", n:"1", a:"マレー半島", est:true, alt:"東南アジア、スヴァルナブーミ（黄金の地）", q:"金はシルクロード（河西・南海）経由で減少へ。___：「黄金岬」「黄金半島」（ローマ、エジプト）", note:"ギリシア・ローマの地理書でマレー半島は「黄金半島（クリュセ・ケルソネソス）」と呼ばれた。南海ルートの金の行き先。"},
+  {k:"m1-2", ch:"m1", n:"2", a:"方孔円銭", q:"___：秦漢時代に定着。半両銭（秦）、五銖銭（漢〜）など", note:"丸い形に四角い穴。写真キャプションにも「方孔円銭」とある。"},
+  {k:"m1-3", ch:"m1", n:"3", a:"開元通宝", q:"唐の ___ 以降、東アジアの貨幣の標準的な意匠に", note:"621年に鋳造。日本の和同開珎のモデル。"},
+  {k:"m1-4", ch:"m1", n:"4", a:"選銭", est:true, alt:"揀銭（かんせん）", q:"___（日本では撰銭）や見なし金額「陌」の蔓延", note:"悪銭をより分けて受け取りを拒む行為。日本の「撰銭」と対比しているので中国側の表記「選銭」と推定。中国史料では「揀銭」とも。"},
+  {k:"m2-1", ch:"m2", n:"1", a:"計数貨幣", q:"地金が安定していれば ___（数えることができる貨幣）に", note:"重さを量る「秤量貨幣」の対義語。貨幣3の銀銭二貨制でも出てくる。"},
+  {k:"m2-2", ch:"m2", n:"2", a:"飛銭", q:"紙幣：唐代後期以来の金融商人の手形 ___ がモデル", note:"遠隔地への送金手形。正式名は「便換」。"},
+  {k:"m2-3", ch:"m2", n:"3", a:"便銭", est:true, alt:"交引、送金手段、為替", q:"宋朝（北宋）が政府の通貨 ___ として採用（折中法）", note:"宋は唐の飛銭を受け継ぎ「便銭」とした（便銭務を設置）。折中法（商人に辺境へ穀物を納めさせ、代わりに手形を出す）では「交引」も使われたので別解の可能性あり。"},
+  {k:"m3-1", ch:"m3", n:"1", a:"海禁", q:"明朝の金融統制：貿易の統制（朝貢・___）", note:"民間の海外渡航・貿易の禁止。明の「祖法」。"},
+  {k:"m3-2", ch:"m3", n:"2", a:"石見", q:"灰吹法で活況の ___ 銀山（毎年20万キロ）", note:"島根県。灰吹法は1533年ごろ朝鮮から伝わった。"},
+  {k:"m3-3", ch:"m3", n:"3", a:"銭荘・銀号", est:true, alt:"銭荘・票号、銭舗・銀号", q:"「荘票」「銀票」：民間の質屋、両替商（___・___）が発行した手形", note:"荘票は銭荘、銀票は銀号が発行した手形と対応させて推定。山西商人の為替業者「票号」の可能性もあり。"},
+  {k:"hk-1", ch:"hk", n:"1", a:"太平天国", q:"転機：19c後半、___ の乱で難民発生。広州が大火事で貿易が一時停頓", note:"1851〜64年。洪秀全が指導。難民が香港へ流入した。"},
+  {k:"hk-2", ch:"hk", n:"2", a:"プラナカン", est:true, alt:"ババ・ニョニャ、海峡華人", q:"東南アジアの中国系移民：漢語喪失層 ___ の形成", note:"現地生まれで、マレー語などを話し現地文化と混じった華人。男性をババ、女性をニョニャと呼ぶ。"},
+  {k:"hk-3", ch:"hk", n:"3", a:"二重国籍", q:"国籍は1955年、___ の否定を表明 → 東南アジア諸国で同化政策", note:"周恩来がバンドン会議の際にインドネシアと二重国籍問題の条約を結んだ。華僑には現地国籍の取得を促した。"},
+  {k:"ru-1", ch:"ru", n:"1", a:"カラハン宣言", q:"___（1919-1920年）で不平等条約の破棄をうたう", note:"ソビエト政権の外務人民委員代理カラハンの宣言。中国で歓迎され、ソ連への好感につながった。"},
+  {k:"ru-2", ch:"ru", n:"2", a:"憲法", est:true, alt:"計画経済、社会主義体制", q:"国家モデルの扶植：___、政府、党、軍、報道、社会変革と強権的姿勢", note:"1954年の中華人民共和国憲法はソ連の1936年憲法がモデル。後に政府・党・軍と制度が並ぶので制度名と推定。第一次五か年計画（計画経済）の可能性もある。"},
+  {k:"ru-3", ch:"ru", n:"3", a:"平和共存", q:"ソ連の軍事的秩序に消極・警戒：対米 ___ に反発、独自の核開発へ", note:"フルシチョフの平和共存路線。1959年にソ連が中国との原爆技術協定を破棄。"},
+  {k:"ru-4", ch:"ru", n:"4", a:"上海協力機構", q:"ソ連崩壊後の東側陣営へのてこ入れと新疆の安定 → ___ の構築（2001年）", note:"SCO。中国・ロシア・中央アジア諸国で結成。"}
+];
+const CH = {s1:"宗教①", s2:"宗教②", m1:"貨幣1", m2:"貨幣2", m3:"貨幣3", hk:"香港と華僑", ru:"中国とロシア"};
+const byK = Object.fromEntries(BL.map(b => [b.k, b]));
+
+// 本文の空欄を作る
+document.querySelectorAll("span.bl[data-k]").forEach(sp => {
+  const b = byK[sp.dataset.k];
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "bl" + (b.est || (byK[b.k.replace(/b$/,"")]||{}).est ? " est" : "");
+  btn.dataset.k = b.k;
+  btn.setAttribute("aria-label", "空欄" + b.n + "（タップで答え）");
+  btn.innerHTML = `<span class="no">${b.n}</span><span class="ans">${b.a}</span>`;
+  sp.replaceWith(btn);
+});
+function setOpen(btn, on) {
+  btn.classList.toggle("open", on);
+  btn.setAttribute("aria-label", on ? "空欄" + btn.dataset.k.split("-")[1].replace("b","") + "：" + btn.querySelector(".ans").textContent : "空欄（タップで答え）");
+  const box = document.querySelector(`.ansbox[data-for="${btn.dataset.k}"]`);
+  if (box) box.classList.toggle("open", on);
+}
+document.querySelectorAll(".ansbox").forEach(box => {
+  const b = byK[box.dataset.for];
+  box.innerHTML = `<b>推定</b> 別解の候補：${b.alt}。${b.note}`;
+});
+document.addEventListener("click", e => {
+  const bl = e.target.closest("main button.bl");
+  if (bl && bl.tabIndex !== -1) { setOpen(bl, !bl.classList.contains("open")); return; }
+  const o = e.target.closest("[data-open]"), c = e.target.closest("[data-close]");
+  if (o) document.querySelectorAll(`#${o.dataset.open} button.bl`).forEach(x => setOpen(x, true));
+  if (c) document.querySelectorAll(`#${c.dataset.close} button.bl`).forEach(x => setOpen(x, false));
+});
+
+// 一覧表
+const tb = document.querySelector("#list tbody");
+BL.filter(b => b.quiz !== false).forEach(b => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${CH[b.ch]}</td><td>[${b.n}]</td><td class="a"><span>${b.a}</span>${b.est ? '<span class="tag est">推定</span>' : ''}</td><td>${b.est ? "別解：" + b.alt + "。" : ""}${b.note}</td>`;
+  tb.appendChild(tr);
+});
+const list = document.getElementById("list");
+list.addEventListener("click", e => { const td = e.target.closest("td.a"); if (td) td.classList.toggle("show"); });
+document.getElementById("hideAll").onclick = () => { list.classList.add("hidea"); list.querySelectorAll("td.a").forEach(t => t.classList.remove("show")); };
+document.getElementById("showAll").onclick = () => list.classList.remove("hidea");
+
+// タブ
+const tabs = [...document.querySelectorAll("nav.tabs button")];
+function showTab(id, push) {
+  if (!document.getElementById(id)) id = "home";
+  tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.t === id ? "true" : "false"));
+  document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("on", s.id === id));
+  if (push) { history.replaceState(null, "", "#" + id); window.scrollTo({top: 0}); }
+}
+tabs.forEach(t => t.onclick = () => showTab(t.dataset.t, true));
+showTab(location.hash.slice(1) || "home", false);
+
+// 一問一答
+const KEY = "rekishi-v1";
+let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
+st.got = st.got || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const Q = BL.filter(b => b.quiz !== false);
+let incGot = false, cur = null, last = null;
+const $ = id => document.getElementById(id);
+function prog() {
+  const n = Q.filter(b => st.got[b.k]).length;
+  $("progBar").style.width = (n / Q.length * 100) + "%";
+  $("qCount").textContent = `覚えた ${n} / ${Q.length}`;
+}
+function next() {
+  let pool = incGot ? Q : Q.filter(b => !st.got[b.k]);
+  if (!pool.length) {
+    $("qSrc").textContent = ""; $("qText").innerHTML = '<span class="done-mark">全部覚えた！</span> 「覚えたも出す」で総復習できる。';
+    $("qAns").classList.remove("on"); $("qNote").classList.remove("on"); cur = null; prog(); return;
+  }
+  if (pool.length > 1) pool = pool.filter(b => b !== last);
+  cur = pool[Math.floor(Math.random() * pool.length)]; last = cur;
+  $("qSrc").textContent = `${CH[cur.ch]} [${cur.n}]` + (st.got[cur.k] ? " ✓" : "");
+  $("qText").innerHTML = cur.q.replace(/___/g, '<span class="hole"></span>');
+  $("qAns").innerHTML = cur.a + (cur.est ? ' <span class="tag est">推定</span>' : "");
+  $("qNote").textContent = (cur.est ? "別解：" + cur.alt + "。" : "") + cur.note;
+  $("qAns").classList.remove("on"); $("qNote").classList.remove("on");
+  prog();
+}
+$("qShow").onclick = () => { if (cur) { $("qAns").classList.add("on"); $("qNote").classList.add("on"); } };
+$("qGot").onclick = () => { if (cur) { st.got[cur.k] = 1; save(); } next(); };
+$("qNext").onclick = next;
+$("qAll").onclick = () => { incGot = !incGot; $("qAll").textContent = "覚えたも出す: " + (incGot ? "オン" : "オフ"); next(); };
+$("qReset").onclick = () => { st.got = {}; save(); next(); };
+next();
+
+// テーマ切替
+const themes = ["auto", "light", "dark"], tl = {auto: "自動", light: "ライト", dark: "ダーク"};
+let th = "auto"; try { th = localStorage.getItem("rekishi-theme") || "auto"; } catch {}
+function applyTheme() {
+  if (th === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = th;
+  $("theme").textContent = "表示: " + tl[th];
+}
+$("theme").onclick = () => { th = themes[(themes.indexOf(th) + 1) % 3]; try { localStorage.setItem("rekishi-theme", th); } catch {} applyTheme(); };
+applyTheme();
+</script>
+</body>
+</html>
