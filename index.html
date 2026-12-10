@@ -10,158 +10,186 @@
 // 旧URL（トップ直下の #c1 など）で来たら基礎数学ページの同じ章へ飛ばす
 if (/^#(c\d+|mock2?)$/.test(location.hash)) location.replace('kiso-math/' + location.hash);
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/theme.css">
 <style>
-/* 講義一覧のホーム。配色・書体は各講義ノートと揃える */
-:root {
-  --bg: #eef1f5;
-  --paper: #ffffff;
-  --ink: #1a2b4a;
-  --sub: #56657c;
-  --line: #d9e0e8;
-  --marker: #ffe45c;
-  --marker-ink: #1a2b4a;
-  --tab: #e3e8ef;
-  --f-head: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
-  --f-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #11161f; --paper: #19202c; --ink: #e5eaf2; --sub: #9daabd; --line: #2c3646;
-    --marker: #6b5a00; --marker-ink: #fff6c2; --tab: #222b39; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #11161f; --paper: #19202c; --ink: #e5eaf2; --sub: #9daabd; --line: #2c3646;
-  --marker: #6b5a00; --marker-ink: #fff6c2; --tab: #222b39; color-scheme: dark;
-}
+/* 講義一覧のホーム（B案：進捗ボード）。色の変数は assets/theme.css */
 * { box-sizing: border-box; }
 html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--f-body); font-size: 16px; line-height: 1.8;
-}
-.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.inner { max-width: 880px; margin: 0 auto; }
+body { margin: 0; background: var(--b-bg); color: var(--b-ink); font-family: var(--b-font); font-size: 15px; line-height: 1.7; }
+.inner { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-.hero { background: var(--paper); border-bottom: 1px solid var(--line); padding-block: 32px 26px; }
-h1 { font-family: var(--f-head); font-weight: 900; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
-h1 mark { background: linear-gradient(transparent 55%, var(--marker) 55%); color: inherit; padding: 0 2px; }
-.lead { margin: 0; color: var(--sub); max-width: 52ch; }
+.hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-block: 24px 12px; }
+.hd h1 { font-size: 22px; font-weight: 700; margin: 0; line-height: 1.3; }
+.sum { font-size: 13px; color: var(--b-sub); text-align: right; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.sum b { display: inline-block; font-size: 22px; color: var(--b-ink); margin-top: 2px; }
 
-main { padding-block: 26px 80px; }
-h2 { font-family: var(--f-head); font-size: 15px; font-weight: 900; margin: 0 0 12px; }
-.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; }
-.card { display: block; height: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
-.card:hover { border-color: var(--ink); transform: translateY(-1px); }
-.card:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.card .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-.tag { font-size: 12px; padding: 1px 8px; border-radius: 6px; background: var(--tab); color: var(--sub); }
-.card h3 { font-family: var(--f-head); font-weight: 900; font-size: 20px; line-height: 1.35; margin: 0 0 6px; }
-.card p { font-size: 14px; color: var(--sub); margin: 0 0 10px; }
-.card .go { font-size: 14px; font-weight: 700; }
-.empty { font-size: 13.5px; color: var(--sub); margin-top: 18px; }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+.next { display: flex; align-items: center; gap: 12px; background: var(--b-ink); color: var(--b-panel); border-radius: 14px; padding: 14px 16px; margin: 6px 0 18px; text-decoration: none; }
+.next[hidden] { display: none; }
+.next .lbl { display: block; font-size: 12px; opacity: .72; }
+.next b { display: block; font-size: 16px; line-height: 1.4; }
+.next .btn { margin-left: auto; flex: none; background: var(--b-panel); color: var(--b-ink); border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: 13.5px; }
+.next:focus-visible { outline: 3px solid var(--b-ok); outline-offset: 2px; }
+
+.list { list-style: none; margin: 0; padding: 0 0 56px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.card { position: relative; overflow: hidden; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-content: start; align-items: center;
+  background: var(--b-panel); border-radius: 14px; padding: 12px 14px 12px 20px; color: var(--b-ink); text-decoration: none; box-shadow: var(--b-shadow); border: 1px solid transparent; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
+.card:hover { border-color: var(--b-line); }
+.card:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+.card > :not(.ring) { grid-column: 1; }
+.card .sub { font-size: 12px; color: var(--b-sub); display: flex; gap: 8px; }
+.card .kind { color: var(--c-ink); }
+.card h3 { margin: 0; font-size: 16.5px; line-height: 1.4; }
+.card p { margin: 2px 0 0; font-size: 12.5px; color: var(--b-sub); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .st { font-size: 12.5px; color: var(--b-sub); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.card .st.ok { color: var(--b-ok); font-weight: 700; }
+.ring { grid-column: 2; grid-row: 1 / span 4; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p, 0) * 1%), var(--b-tab) 0); }
+.ring span { width: 42px; height: 42px; border-radius: 50%; background: var(--b-panel); display: grid; place-items: center; font-size: 12px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.card.is-all .ring { background: var(--b-ok); }
+.empty { font-size: 13px; color: var(--b-sub); margin: -40px 0 40px; }
+@media (max-width: 420px) { .card p { -webkit-line-clamp: 1; } }
 </style>
 </head>
 <body>
 
-<header class="hero gut">
-  <div class="inner">
-    <h1><mark>講義まとめ</mark>ノート</h1>
-    <p class="lead">受けている講義の要点・練習問題・テスト対策を、講義ごとにまとめたノート集。</p>
-  </div>
-</header>
+<main class="inner">
+  <header class="hd">
+    <h1>講義まとめノート</h1>
+    <div class="sum" id="sum" hidden>ぜんぶで<br><b id="sumS">0</b> / <span id="sumT">0</span></div>
+  </header>
 
-<main class="gut">
-  <div class="inner">
-    <h2>講義一覧</h2>
-    <ul class="list">
-      <!-- 講義を増やすときは、フォルダを作ってこの li を1つ追加する -->
+  <a class="next" id="next" href="#" hidden>
+    <span><span class="lbl">前回の続き</span><b id="nextT"></b></span>
+    <span class="btn">開く</span>
+  </a>
+
+  <ul class="list" id="list">
+    <!-- 講義を増やすときは、フォルダを作ってこの li を1つ追加し、data-lec と assets/theme.css・theme.js の講義リストにも足す -->
       <li>
-        <a class="card" href="kiso-math/">
-          <div class="meta"><span class="tag">基礎数学</span><span class="tag">第1〜8回</span><span class="tag">中間対策</span></div>
+        <a class="card" href="kiso-math/" data-lec="kiso-math">
+          <span class="sub">基礎数学<span class="kind">中間対策</span></span>
           <h3>複素数と正弦波</h3>
           <p>関数・微分とマクローリン展開・複素数とオイラーの公式・複素正弦波・システムの周波数特性・周波数スペクトル。練習問題と模擬テスト2回分つき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="calculus/">
-          <div class="meta"><span class="tag">微分積分</span><span class="tag">第1〜5週</span><span class="tag">テスト対策</span></div>
+        <a class="card" href="calculus/" data-lec="calculus">
+          <span class="sub">微分積分<span class="kind">テスト対策</span></span>
           <h3>微分積分 テスト対策ノート</h3>
           <p>導関数・高階導関数・テイラー展開・極限・増減表と極値・ロピタルの定理・グラフの概形。演習5回分の全解答と模試2回分つき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="denki-kairo/">
-          <div class="meta"><span class="tag">電気回路及び演習Ⅰ</span><span class="tag">ec1〜ec6</span><span class="tag">中間対策</span></div>
+        <a class="card" href="denki-kairo/" data-lec="denki-kairo">
+          <span class="sub">電気回路及び演習Ⅰ<span class="kind">中間対策</span></span>
           <h3>電気回路 中間対策ノート</h3>
           <p>回路素子と直流回路・正弦波交流・インピーダンスとアドミタンス・フェーザ（試験範囲 ec1〜ec6）。演習1〜6の全解答、類題18問、模擬試験2回分つき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="physics/">
-          <div class="meta"><span class="tag">物理学応用（情報）</span><span class="tag">演習1〜4</span><span class="tag">中間対策</span></div>
+        <a class="card" href="physics/" data-lec="physics">
+          <span class="sub">物理学応用（情報）<span class="kind">中間対策</span></span>
           <h3>物理学応用 中間対策ノート</h3>
           <p>正弦波の基礎・波の屈折と定常波・気柱とドップラー効果・光の屈折と回折。例題と演習1〜4の全解答、類題16問、模擬試験（60分・35点）つき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="eigo-hyogen/">
-          <div class="meta"><span class="tag">英語表現</span><span class="tag">Week 2〜6</span><span class="tag">試験対策</span></div>
+        <a class="card" href="eigo-hyogen/" data-lec="eigo-hyogen">
+          <span class="sub">英語表現<span class="kind">試験対策</span></span>
           <h3>英語表現 試験対策ノート</h3>
           <p>ユーモア・音楽・エンタメ・鉄道の旅・恐怖症の5回分。穴埋め（タップで答え）、ピックアップ単語、長文と和訳、長文設問の解答、類題、単語4択クイズつき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="linear-algebra/">
-          <div class="meta"><span class="tag">線形代数応用</span><span class="tag">第1〜6週＋第8週</span><span class="tag">中間対策</span></div>
+        <a class="card" href="linear-algebra/" data-lec="linear-algebra">
+          <span class="sub">線形代数応用<span class="kind">中間対策</span></span>
           <h3>線形代数応用 中間対策ノート</h3>
           <p>1次独立・部分空間・同次連立方程式の解空間・基底と次元・内積とグラム・シュミット、平面上の一次変換（回転・折り返し）。シラバスから作成、模擬テスト2回分つき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="linear-algebra/basics/">
-          <div class="meta"><span class="tag">線形代数</span><span class="tag">基礎から</span><span class="tag">応用の前提</span></div>
+        <a class="card" href="linear-algebra/basics/" data-lec="linalg-basics">
+          <span class="sub">線形代数<span class="kind">応用の前提</span></span>
           <h3>線形代数の基礎ノート</h3>
           <p>ベクトル・行列の積・掃き出し法・ランク・行列式・逆行列をゼロから。例題の途中式つき、まとめテストつき。線形代数応用の前に。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="joho-tsushin/">
-          <div class="meta"><span class="tag">情報通信基礎数学</span><span class="tag">ベクトル解析</span><span class="tag">テスト対策</span></div>
+        <a class="card" href="joho-tsushin/" data-lec="joho-tsushin">
+          <span class="sub">情報通信基礎数学<span class="kind">テスト対策</span></span>
           <h3>ベクトル解析 まとめノート</h3>
           <p>内積・外積・ベクトル関数の微分積分・勾配と方向微分・発散と回転・曲線の長さと線積分・面積分。講義の例題と演習プリント全問の解答、まとめテスト11問つき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="chinese/">
-          <div class="meta"><span class="tag">言語と文化2</span><span class="tag">中国語</span><span class="tag">テスト対策</span></div>
+        <a class="card" href="chinese/" data-lec="chinese">
+          <span class="sub">言語と文化2<span class="kind">テスト対策</span></span>
           <h3>中国語 試験対策ノート</h3>
           <p>総まとめプリントの単語・文法①〜⑱・作文15問（うち10問が出る）。全部簡体字＋声調色分けピンイン、🔊で発音確認。並べ替え練習・本番10問テスト・声調クイズつき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
       <li>
-        <a class="card" href="rekishi/">
-          <div class="meta"><span class="tag">歴史と人間</span><span class="tag">東アジア史</span><span class="tag">テスト対策</span></div>
+        <a class="card" href="rekishi/" data-lec="rekishi">
+          <span class="sub">歴史と人間<span class="kind">テスト対策</span></span>
           <h3>歴史と人間 まとめノート</h3>
           <p>農耕と遊牧・宗教①②・貨幣の歴史1〜3・香港と華僑・中国とロシアのプリント8枚を整理。空欄27個の答え（タップで表示）と一問一答つき。</p>
-          <span class="go">ノートを開く →</span>
+          <span class="st">まだ開いていない</span>
+          <span class="ring" aria-hidden="true"><span>–</span></span>
         </a>
       </li>
-    </ul>
-    <p class="empty">ほかの講義はこれから追加予定。</p>
-  </div>
+  </ul>
+  <p class="empty">進み具合は、講義ページを開いた端末に保存される。ほかの講義はこれから追加予定。</p>
 </main>
 
+<script>
+// 各講義ページ（assets/theme.js）が保存した進み具合と「前回の続き」を表示する
+(function () {
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  var prog = get('lecture-progress-v1') || {};
+  var S = 0, T = 0;
+  document.querySelectorAll('.card[data-lec]').forEach(function (a) {
+    var p = prog[a.dataset.lec];
+    if (!p || !p.t) return;
+    var pct = Math.round(p.s / p.t * 100);
+    S += p.s; T += p.t;
+    a.querySelector('.ring').style.setProperty('--p', pct);
+    a.querySelector('.ring span').textContent = pct + '%';
+    var st = a.querySelector('.st');
+    if (p.s >= p.t) { st.textContent = '全部できた'; st.classList.add('ok'); a.classList.add('is-all'); a.querySelector('.ring span').textContent = '✓'; }
+    else st.textContent = 'あと' + (p.t - p.s) + (p.unit || '問') + '（' + p.s + ' / ' + p.t + '）';
+  });
+  if (T) { document.getElementById('sum').hidden = false; document.getElementById('sumS').textContent = S; document.getElementById('sumT').textContent = T; }
+
+  var last = get('lecture-last-v1');
+  var card = last && document.querySelector('.card[data-lec="' + last.id + '"]');
+  if (card) {
+    var n = document.getElementById('next');
+    n.href = card.getAttribute('href') + (last.hash || '');
+    document.getElementById('nextT').textContent = card.querySelector('h3').textContent + (last.tab ? '・' + last.tab : '');
+    n.style.setProperty('--c', getComputedStyle(card).getPropertyValue('--c'));
+    n.hidden = false;
+  }
+})();
+</script>
 </body>
 </html>

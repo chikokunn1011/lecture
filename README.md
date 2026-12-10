@@ -4,6 +4,8 @@
 
 - トップ（`index.html`）：講義一覧のホーム画面
 - 講義ごとのノートはフォルダ分けして置く。講義を増やすときはフォルダを作り、トップの一覧に1件追加する
+- 見た目は共通テーマ `assets/theme.css`・`assets/theme.js`（進捗ボード型）でそろえる。新しい講義ページは `<html lang="ja" data-lec="フォルダ名">` にして、`</head>` の前で theme.css / theme.js を読み込み、theme.css の講義色と theme.js の `CONF`（進捗に数えるチェック・赤シートで隠すところ）に1行ずつ足す
+- theme.js は各講義の進み具合を `lecture-progress-v1`、最後に開いたページを `lecture-last-v1` に保存し、トップのリングと「前回の続き」に使う
 
 ## 収録している講義
 
