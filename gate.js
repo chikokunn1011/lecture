@@ -19,12 +19,12 @@
   css.textContent =
     'html.gate-locked body>:not(#lecture-gate){display:none!important}' +
     'html.gate-locked body{overflow:hidden}' +
-    '#lecture-gate{--g-bg:#eef1f5;--g-paper:#fff;--g-ink:#1a2b4a;--g-sub:#56657c;--g-line:#d9e0e8;--g-acc:#1a2b4a;--g-acc-ink:#fff;--g-err:#c0392b;' +
+    '#lecture-gate{--g-bg:#f3f4f7;--g-paper:#fff;--g-ink:#1c2230;--g-sub:#646d7e;--g-line:#e1e4ea;--g-acc:#1c2230;--g-acc-ink:#fff;--g-err:#c0392b;' +
     'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;' +
-    'background:var(--g-bg);color:var(--g-ink);font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif}' +
-    '@media (prefers-color-scheme:dark){#lecture-gate{--g-bg:#11161f;--g-paper:#19202c;--g-ink:#e5eaf2;--g-sub:#9daabd;--g-line:#2c3646;--g-acc:#e5eaf2;--g-acc-ink:#11161f;--g-err:#ff8a7a}}' +
+    'background:var(--g-bg);color:var(--g-ink);font-family:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif}' +
+    '@media (prefers-color-scheme:dark){#lecture-gate{--g-bg:#15181e;--g-paper:#1e222a;--g-ink:#e6e9ef;--g-sub:#9ca4b3;--g-line:#2e333d;--g-acc:#e6e9ef;--g-acc-ink:#15181e;--g-err:#ff8a7a}}' +
     '#lecture-gate form{width:100%;max-width:360px;background:var(--g-paper);border:1px solid var(--g-line);border-radius:14px;padding:28px 22px;box-shadow:0 6px 24px rgba(0,0,0,.08)}' +
-    '#lecture-gate h1{margin:0 0 6px;font-size:1.25rem;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:900}' +
+    '#lecture-gate h1{margin:0 0 6px;font-size:1.25rem;font-family:inherit;font-weight:700}' +
     '#lecture-gate p{margin:0 0 18px;color:var(--g-sub);font-size:.9rem}' +
     '#lecture-gate input[type=password]{width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px;border:1px solid var(--g-line);border-radius:10px;background:var(--g-bg);color:var(--g-ink)}' +
     '#lecture-gate input[type=password]:focus{outline:2px solid var(--g-acc);outline-offset:1px}' +

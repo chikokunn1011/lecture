@@ -1,0 +1,166 @@
+/* 講義まとめ 共通テーマ（B案：進捗ボード）
+   各講義ページの <style> の後に読み込み、色・書体・部品の見た目をそろえる。
+   講義ごとの色は <html data-lec="..."> で --c に入る。
+   ページ側の変数名（--paper / --card / --muted / --accent など）をここで全部上書きする。
+   :not(#_) は詳細度を上げてページ側の :root 指定に勝つため。 */
+
+[data-lec="linear-algebra"] { --c: #2f5bd3; }
+[data-lec="linalg-basics"]  { --c: #4f63d8; }
+[data-lec="denki-kairo"]    { --c: #c4620f; }
+[data-lec="physics"]        { --c: #13817f; }
+[data-lec="chinese"]        { --c: #c23a3a; }
+[data-lec="rekishi"]        { --c: #8a5a2b; }
+[data-lec="joho-tsushin"]   { --c: #6b4bc4; }
+[data-lec="eigo-hyogen"]    { --c: #2a8545; }
+[data-lec="calculus"]       { --c: #b0407a; }
+[data-lec="kiso-math"]      { --c: #93710a; }
+
+html:root:not(#_) {
+  --b-bg: #f3f4f7; --b-panel: #ffffff; --b-ink: #1c2230; --b-sub: #646d7e; --b-line: #e1e4ea; --b-tab: #e9ebf0;
+  --b-ok: #1a8f60; --b-ok-soft: #e7f6ef; --b-red: #d4322c; --b-red-soft: #fdeceb; --b-key: #fff5cf;
+  --c-ink: color-mix(in srgb, var(--c, #2f5bd3) 88%, #000);
+  --c-soft: color-mix(in srgb, var(--c, #2f5bd3) 10%, var(--b-panel));
+  --b-font: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --b-shadow: 0 1px 2px rgba(28, 34, 48, .06);
+}
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]):not(#_) {
+    --b-bg: #15181e; --b-panel: #1e222a; --b-ink: #e6e9ef; --b-sub: #9ca4b3; --b-line: #2e333d; --b-tab: #282d37;
+    --b-ok: #5fd3a0; --b-ok-soft: #173027; --b-red: #ff7d72; --b-red-soft: #3a1f1e; --b-key: #3a3212;
+    --c-ink: color-mix(in srgb, var(--c, #2f5bd3) 55%, #fff);
+    --c-soft: color-mix(in srgb, var(--c, #2f5bd3) 22%, var(--b-panel));
+    --b-shadow: none; color-scheme: dark;
+  }
+}
+html:root[data-theme="dark"]:not(#_) {
+  --b-bg: #15181e; --b-panel: #1e222a; --b-ink: #e6e9ef; --b-sub: #9ca4b3; --b-line: #2e333d; --b-tab: #282d37;
+  --b-ok: #5fd3a0; --b-ok-soft: #173027; --b-red: #ff7d72; --b-red-soft: #3a1f1e; --b-key: #3a3212;
+  --c-ink: color-mix(in srgb, var(--c, #2f5bd3) 55%, #fff);
+  --c-soft: color-mix(in srgb, var(--c, #2f5bd3) 22%, var(--b-panel));
+  --b-shadow: none; color-scheme: dark;
+}
+
+/* ページ側の変数をB案の値に差し替える */
+html:root:not(#_) body {
+  --bg: var(--b-bg); --paper: var(--b-panel); --card: var(--b-panel); --ink: var(--b-ink);
+  --sub: var(--b-sub); --muted: var(--b-sub); --line: var(--b-line); --tab: var(--b-tab);
+  --accent: var(--c-ink); --accent-soft: var(--c-soft);
+  --ok: var(--b-ok); --ok-soft: var(--b-ok-soft); --good: var(--b-ok); --good-soft: var(--b-ok-soft);
+  --red: var(--b-red); --red-soft: var(--b-red-soft); --bad: var(--b-red); --bad-soft: var(--b-red-soft);
+  --sheet: var(--b-red); --key: var(--b-key); --blank: var(--b-tab);
+  --head: var(--b-panel); --head-ink: var(--b-ink); --navy: var(--b-panel); --navy-ink: var(--b-ink);
+  --gold: var(--c-ink); --grid: transparent; --med: var(--b-tab);
+  --f-body: var(--b-font); --f-head: var(--b-font); --f-display: var(--b-font);
+  background: var(--b-bg); color: var(--b-ink); font-family: var(--b-font);
+}
+/* 基礎数学ほかの「--paper=カード白」と微分積分の「--paper=地の色」の違い */
+html[data-lec="calculus"]:root:not(#_) body { --paper: var(--b-bg); }
+body::before { background: var(--b-bg) !important; }
+
+/* ---------- 見出し帯：白いパネル＋講義の色 ---------- */
+header.top, header.hero, header.cover {
+  background: var(--b-panel) !important; color: var(--b-ink) !important;
+  border-bottom: 1px solid var(--b-line); background-image: none !important;
+}
+header.top .wrap { padding-block: 12px 16px; }
+header.hero { padding-block: 14px 18px; }
+header.cover .wrap { padding-block: 12px 18px; }
+.back, .home-link { color: var(--b-sub) !important; opacity: 1 !important; font-size: 13.5px; }
+header.top h1, header.hero h1, header.cover h1 {
+  font-family: var(--b-font); font-weight: 700; font-size: clamp(22px, 4.6vw, 32px); line-height: 1.35;
+  letter-spacing: 0; margin: 6px 0 6px; color: var(--b-ink);
+}
+header.top h1 span, header.top h1 .seal { color: var(--c-ink); border-color: var(--c-ink); }
+header .lead, header.top p { color: var(--b-sub); opacity: 1; font-size: 14px; }
+header.hero .course { color: var(--c-ink); font-weight: 700; }
+.eyebrow { color: var(--c-ink) !important; font-family: var(--b-font) !important; letter-spacing: 0 !important; }
+h1 .mk, h1 mark { background: none !important; }
+.theme { color: var(--b-sub) !important; border-color: var(--b-line) !important; }
+
+/* 講義ページ共通の進捗バー（theme.js が header に差し込む） */
+.b-prog { margin-top: 10px; }
+.b-prog .b-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--b-sub); font-variant-numeric: tabular-nums; }
+.b-prog .b-row b { color: var(--b-ink); font-size: 15px; }
+.b-prog .b-bar { height: 6px; background: var(--b-tab); border-radius: 9px; overflow: hidden; margin-top: 4px; }
+.b-prog .b-bar i { display: block; height: 100%; width: 0; background: var(--c); border-radius: 9px; transition: width .3s; }
+.b-prog.is-all .b-bar i { background: var(--b-ok); }
+/* 既存の進捗表示と赤シートボタンは共通のものに置き換える */
+header.hero .meter, header.hero .sheet-btn { display: none !important; }
+header.hero .status:not(:has(> :not(.meter):not(.sheet-btn))) { display: none; }
+
+/* ---------- タブ：ピル型、選択中は濃色 ---------- */
+nav.tabs, .tabbar, nav.toc { background: var(--b-bg) !important; border-bottom: 1px solid var(--b-line); }
+nav.tabs button, .tabs a, nav.toc a {
+  font-family: var(--b-font); font-size: 13px; font-weight: 500; color: var(--b-ink);
+  background: var(--b-panel); border: 1px solid var(--b-line); border-radius: 999px; padding: 5px 12px;
+}
+.tabs a { padding: 4px 12px 3px; }
+nav.tabs button:hover, .tabs a:hover, nav.toc a:hover { border-color: var(--b-ink); color: var(--b-ink); background: var(--b-panel); }
+nav.tabs button[aria-selected="true"], .tabs a[aria-current="page"], nav.toc a[aria-current="page"] {
+  background: var(--b-ink) !important; color: var(--b-panel) !important; border-color: var(--b-ink) !important;
+}
+nav.tabs button.star::before { color: var(--c); }
+.tabs a.all-done span { color: var(--b-ok); }
+
+/* ---------- 見出し・本文 ---------- */
+section.tab > h2, .ch-top h2, main h2 { font-family: var(--b-font); font-weight: 700; letter-spacing: 0; }
+.ch-no { color: var(--c-ink); }
+h3 { border-left-color: var(--c) !important; }
+.step > h3 .n { background: var(--c); color: #fff; }
+a { color: var(--c-ink); }
+.card, .box, .memo, .explain, .scope, .mock-intro, .quiz, .panel, .passage {
+  background: var(--b-panel); border-color: var(--b-line); border-radius: 14px; box-shadow: var(--b-shadow);
+}
+.key { border-radius: 10px; }
+.ex, .q, .prob, .exam { border-radius: 14px; border-color: var(--b-line); box-shadow: var(--b-shadow); }
+.q.is-done, .ex.done { border-color: var(--b-ok); }
+.q .tag, .ex > .q .no, .prob .q .no, .qhead .n { color: var(--c-ink); }
+
+/* 「解けた」チェック：ピル */
+.done { border: 1.5px solid var(--b-line); border-radius: 999px; padding: 1px 10px 1px 8px; font-size: 12.5px; }
+.q.is-done .done { border-color: var(--b-ok); color: var(--b-ok); background: var(--b-ok-soft); }
+.done input, #checks input, .check input, [data-mem] { accent-color: var(--b-ok); }
+
+/* 解答を開くボタン */
+details > summary { font-family: var(--b-font); }
+.q details summary { border-color: var(--b-line); color: var(--b-ink); }
+.q details[open] summary { background: var(--b-ink); color: var(--b-panel); border-color: var(--b-ink); }
+.ex summary, .prob summary { color: var(--c-ink); }
+
+/* ---------- 解答：使う知識 → 番号つきステップ → 結論 → 検算 ---------- */
+.ans:has(ol.sol) { background: transparent; border-left: 0; padding: 4px 0 0; }
+.ans .use { background: var(--c-soft); border: 0; border-radius: 10px; }
+.ans ol.sol { list-style: none; counter-reset: bstep; padding-left: 0; margin: 12px 0 8px; }
+.ans ol.sol > li { counter-increment: bstep; position: relative; margin: 0 0 0 11px; padding: 0 0 12px 22px; border-left: 2px solid var(--b-line); }
+.ans ol.sol > li:last-child { border-left-color: transparent; }
+.ans ol.sol > li::before {
+  content: counter(bstep); position: absolute; left: -12px; top: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; line-height: 1;
+}
+.ans .why { background: var(--b-bg); border-radius: 6px; padding: 2px 8px; margin-top: 4px; width: fit-content; max-width: 100%; }
+.ans .conc { background: var(--b-ok-soft); border-radius: 10px; padding: 8px 12px; }
+.ans .fin { color: var(--b-ink); }
+.ans .chk { color: var(--b-ok); }
+
+/* ---------- 赤シート ---------- */
+.b-sheet {
+  position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 50;
+  font: 700 14px/1 var(--b-font); color: var(--b-red); background: var(--b-panel);
+  border: 2px solid var(--b-red); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+}
+.b-sheet[aria-pressed="true"] { background: var(--b-red); color: #fff; }
+.b-sheet:focus-visible { outline: 3px solid var(--b-ink); outline-offset: 2px; }
+body.redsheet .rs:not(.peek) {
+  background: color-mix(in srgb, var(--b-red) 82%, transparent) !important; color: transparent !important;
+  border-radius: 4px; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+body.redsheet .rs:not(.peek) * { visibility: hidden; }
+.b-sheet-tip { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 48px); z-index: 50;
+  font-size: 12.5px; background: var(--b-ink); color: var(--b-panel); border-radius: 8px; padding: 4px 10px; pointer-events: none; }
+.b-sheet-tip[hidden] { display: none; }
+
+/* フォーカス */
+nav.tabs button:focus-visible, .tabs a:focus-visible, nav.toc a:focus-visible, summary:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .b-prog .b-bar i { transition: none; } }
+@media print { .b-sheet, .b-sheet-tip { display: none; } }
