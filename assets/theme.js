@@ -14,7 +14,7 @@
     'linalg-basics':  { count: '.q .done input', sheet: '.ans .fin', native: true },
     'kiso-math':      { count: '.q .done input', sheet: '.ans .fin', native: true },
     'joho-tsushin':   { count: '.q .done input', sheet: '.ans .fin', native: true },
-    'physics':        { count: '#checks input', sheet: '.ans, .key mjx-container' },
+    'physics':        { count: '#checksF input', sheet: '.ans, .key mjx-container' },
     'denki-kairo':    { count: '#checks input', sheet: '.ans, .key mjx-container' },
     'denki-final':    { count: '#checks input', sheet: '.ans, .key mjx-container' },
     'calculus':       { count: '#checks input', sheet: '.ans, .box .mk' },
