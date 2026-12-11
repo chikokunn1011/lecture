@@ -176,7 +176,7 @@ svg.circ line.ph.cur { stroke: var(--cur); }
   <div class="wrap">
     <a class="back" href="../../">← 講義一覧</a>
     <h1>電気回路及び演習 Ⅰ<br><span>期末対策ノート</span></h1>
-    <p>講義スライド ec8〜ec12 と演習問題8〜12をまとめたノート。演習と講義の対応を全問確認し、解答と類題・模試の数値は sympy で検算済み。中間の範囲（ec1〜ec6）は <a href="../" style="color:inherit">中間対策ノート</a>。</p>
+    <p>講義スライド ec8〜ec12 と演習問題8〜12をまとめたノート。演習と講義の対応を全問確認し、解答と類題・模試の数値は sympy で検算済み。期末は ec1〜ec6 の理解が前提なので、0章に前提の復習と中間ノートへのリンクをまとめた。</p>
   </div>
 </header>
 
@@ -197,7 +197,7 @@ svg.circ line.ph.cur { stroke: var(--cur); }
         <li>スライド ec8（複素数を用いる計算）、ec9（電力）、ec10（合成インピーダンス・電源変換・キルヒホッフ）、ec11（重ね合わせ・テブナン・ノートン）、ec12（交流ブリッジ・回路網方程式）</li>
         <li>演習問題 8〜12（20問、全問解答つき）、類題15問、期末模試1回分</li>
       </ul>
-      <p style="font-size:13.5px;color:var(--muted);margin:0">ec1〜ec6（中間の範囲）は <a href="../">中間対策ノート</a> にある。期末にどこまで含まれるかは資料に書いてないけど、フェーザ・インピーダンス・アドミタンスは期末の前提なので、ここでも何度も使う。</p>
+      <p style="font-size:13.5px;color:var(--muted);margin:0"><b>期末の問題は ec1〜ec6（中間の範囲）がわかってないと解けない。</b>合成抵抗・キルヒホッフ・フェーザ・インピーダンスをそのまま使うので、不安なら先に <a href="#k0" data-go="k0">0. 前提の復習</a>（中間ノートへのリンクつき）をやってから進む。</p>
     </div>
     <div class="card">
       <b>試験の形式（想定）</b>
@@ -272,13 +272,67 @@ svg.circ line.ph.cur { stroke: var(--cur); }
     <label><input type="checkbox" id="q13"><span>閉路電流法の行列（対角は正の総和、非対角は共通部分にマイナス）を書ける</span></label>
     <label><input type="checkbox" id="q14"><span>節点電位法の式（流出を正）を書いて解ける</span></label>
     <label><input type="checkbox" id="q15"><span>類題を解答を見ずに解いた</span></label>
+    <label><input type="checkbox" id="q17"><span>0章の前提チェック6問をノーヒントで解ける</span></label>
     <label><input type="checkbox" id="q16"><span>期末模試を60分で解いた</span></label>
   </div>
+</section>
+
+<section class="tab" id="k0" data-title="前提の復習（ec1〜6）" data-short="0. 前提（ec1〜6）" data-src="ec1〜6">
+  <h2>0. 前提の復習（ec1〜ec6）</h2>
+  <p class="srcline">中間の範囲（スライド ec1〜ec6／演習1〜6）のうち、期末の問題を解くのに必要なところ</p>
+
+  <div class="warn"><b>期末の問題は ec1〜6 がわかってないと解けない。</b>ec8〜12 の内容は「中間で習った道具（合成抵抗・キルヒホッフ・フェーザ・インピーダンス）を複素数で使い直す」ものなので、つまずいたらまず下の表の中間ノートの節に戻ってほしい。</div>
+
+  <h3>期末の章 ↔ 必要な前提（中間ノートへのリンク）</h3>
+  <div class="tw"><table>
+    <tr><th>期末の章</th><th>前提として必要な知識</th><th>戻る場所</th></tr>
+    <tr><td><a href="#k5" data-go="k5">5. 複素数で計算</a>（演習8）</td><td>複素数の四則・極形式、R・L・C の電圧と電流の位相、Ż・Ẏ、フェーザ表示</td><td><a href="../../kiso-math/">基礎数学ノート</a>、<a href="../#c2">中間2章 1.7</a>、<a href="../#c3">中間3章</a>、<a href="../#c4">中間4章</a></td></tr>
+    <tr><td><a href="#k6" data-go="k6">6. 電力</a>（演習9）</td><td>実効値（最大値÷√2）、瞬時値、Ż と位相差</td><td><a href="../#c2">中間2章 1.5.3・2.1</a>、<a href="../#c3">中間3章</a></td></tr>
+    <tr><td><a href="#k7" data-go="k7">7. 合成Z・電源変換</a>（演習10・11問2）</td><td>直並列の合成・分圧・分流、キルヒホッフの法則（直流版）、共振（虚部＝0 の条件）</td><td><a href="../#c1">中間1章 1.3・1.4</a>、<a href="../#c3">中間3章 共振</a></td></tr>
+    <tr><td><a href="#k8" data-go="k8">8. 回路網の定理</a>（演習11）</td><td>重ね合わせ・テブナンの直流版、電源の内部抵抗</td><td><a href="../#ex">中間 演習3・4</a>、<a href="../#c1">中間1章 1.4</a></td></tr>
+    <tr><td><a href="#k9" data-go="k9">9. ブリッジ・回路網方程式</a>（演習12）</td><td>ホイートストンブリッジ（直流版）、キルヒホッフの電流則・電圧則</td><td><a href="../#ex">中間 演習3</a>、<a href="../#c1">中間1章 1.4</a></td></tr>
+  </table></div>
+
+  <h3>前提の要点（これだけは即答）</h3>
+  <div class="grid2">
+    <div class="card"><b>直流回路（ec1〜ec3）</b><ul>
+      <li>直列は足す、並列は和分の積 \(\frac{R_1R_2}{R_1+R_2}\)</li>
+      <li>分圧 \(V_1=\frac{R_1}{R_1+R_2}V\)、分流 \(I_1=\frac{R_2}{R_1+R_2}I\)（相手側の抵抗が分子）</li>
+      <li>キルヒホッフ：節点に入る電流の和＝0、1周の電圧の和＝0</li>
+      <li>ブリッジ平衡：向かい合う辺の積が等しい</li>
+    </ul></div>
+    <div class="card"><b>正弦波・フェーザ（ec4・ec6）</b><ul>
+      <li>\(v=\sqrt2V\sin(\omega t+\theta)\)：実効値 \(V\)、\(\omega=2\pi f\)</li>
+      <li>R は同相、L は電流が \(\frac{\pi}{2}\) 遅れ、C は電流が \(\frac{\pi}{2}\) 進む</li>
+      <li>フェーザ \(\dot V=V\angle\theta=V\cos\theta+jV\sin\theta\)</li>
+    </ul></div>
+    <div class="card"><b>インピーダンス（ec5）</b><ul>
+      <li>\(\dot Z_R=R\)、\(\dot Z_L=j\omega L\)、\(\dot Z_C=\frac{1}{j\omega C}=-j\frac{1}{\omega C}\)</li>
+      <li>直列は Ż を足す、並列は \(\dot Y=\frac1{\dot Z}\) を足す</li>
+      <li>位相差 \(\tan^{-1}\frac{\text{虚部}}{\text{実部}}\)、共振は虚部＝0</li>
+    </ul></div>
+    <div class="card"><b>複素数（基礎数学）</b><ul>
+      <li>\(j^2=-1\)、\(\frac1j=-j\)</li>
+      <li>割り算は分母の共役を上下に掛ける</li>
+      <li>\(r=\sqrt{a^2+b^2}\)、掛け算は大きさを掛けて角度を足す</li>
+    </ul></div>
+  </div>
+
+  <h3>前提チェック問題（6問）</h3>
+  <p>全部すぐ解けたら期末の章に進んでOK。詰まった問題は、ラベルにある中間の回に戻る。</p>
+<div class="ex"><div class="q"><span class="no">前1</span>\(6\ \Omega\) と \(3\ \Omega\) の並列に \(2\ \Omega\) を直列につなぎ、\(12\) V の直流電源につないだ。電源から流れる電流 \(I\) と、\(3\ \Omega\) に流れる電流 \(I_3\) を求めよ。 <span class="pill">ec2 → 期末7章（合成Z・分流）</span></div><details><summary>解答</summary><div class="a"><div class="use"><b>使う知識</b><ul><li>並列の合成：\(\frac{R_1R_2}{R_1+R_2}\)（和分の積）</li><li>直列の合成：足し算</li><li>分流：電流は抵抗の逆比に分かれる（\(I_2=\frac{R_1}{R_1+R_2}I\)）</li></ul></div><ol class="sol"><li>並列部分：\(\frac{6\cdot3}{6+3}=2\ \Omega\)<span class="why">和分の積</span></li><li>全体：\(2+2=4\ \Omega\)、\(I=\frac{12}{4}=3\) A<span class="why">オームの法則</span></li><li>並列部分の電圧は \(2\times3=6\) V なので \(I_3=\frac63=2\) A<span class="why">並列の両端は同じ電圧</span></li></ol><p class="conc"><b>結論：</b>\(I=3\) A、\(I_3=2\) A</p><p class="chk"><b>検算：</b>\(6\ \Omega\) 側は \(\frac66=1\) A、\(1+2=3\) A で \(I\) と一致。</p></div></details></div>
+<div class="ex"><div class="q"><span class="no">前2</span>起電力 \(E_1=10\) V（内部抵抗 \(R_1=1\ \Omega\)）と \(E_2=4\) V（内部抵抗 \(R_2=2\ \Omega\)）を並列にして、負荷 \(R_3=2\ \Omega\) をつないだ（どちらも＋側が上の節点）。負荷の電流 \(I_3\) を求めよ。 <span class="pill">ec3 キルヒホッフ → 期末7章・9章</span></div><details><summary>解答</summary><div class="a"><div class="use"><b>使う知識</b><ul><li>キルヒホッフの電流則：1つの節点に入る電流の和＝0</li><li>節点の電位を \(V\) とおくと、各枝の電流は \(\frac{V-E}{R}\)（節点から出る向き）</li></ul></div><ol class="sol"><li>上の節点の電位を \(V\)（下を 0 V）とおき、節点から出る電流の和を 0 とおく：\(\frac{V-10}{1}+\frac{V-4}{2}+\frac{V}{2}=0\)<span class="why">電流則</span></li><li>両辺を2倍：\(2V-20+V-4+V=0\) → \(4V=24\) → \(V=6\) V<span class="why"></span></li><li>\(I_3=\frac{V}{R_3}=\frac62=3\) A<span class="why">オームの法則</span></li></ol><p class="conc"><b>結論：</b>\(I_3=3\) A</p><p class="chk"><b>検算：</b>枝1：\(\frac{10-6}{1}=4\) A が流れ込み、枝2：\(\frac{6-4}{2}=1\) A が流れ出る。\(4-1=3\) A で一致。期末の節点電位法（演習12 問4）はこれを複素数にしただけ。</p></div></details></div>
+<div class="ex"><div class="q"><span class="no">前3</span>\(v=100\sqrt2\sin\left(100\pi t+\frac{\pi}{6}\right)\) V の実効値・周波数・フェーザ（直交形式）を答えよ。 <span class="pill">ec4・ec6 → 期末全部</span></div><details><summary>解答</summary><div class="a"><div class="use"><b>使う知識</b><ul><li>\(v=\sqrt2\,V\sin(\omega t+\theta)\) なら実効値 \(V\)、\(f=\frac{\omega}{2\pi}\)</li><li>フェーザは実効値と位相で \(\dot V=V\angle\theta=V(\cos\theta+j\sin\theta)\)</li></ul></div><ol class="sol"><li>最大値 \(100\sqrt2\) を \(\sqrt2\) で割って実効値 \(V=100\) V<span class="why">実効値＝最大値÷√2</span></li><li>\(\omega=100\pi\) → \(f=\frac{100\pi}{2\pi}=50\) Hz<span class="why"></span></li><li>\(\dot V=100\left(\cos\frac{\pi}{6}+j\sin\frac{\pi}{6}\right)=100\left(\frac{\sqrt3}{2}+j\frac12\right)\)<span class="why">オイラーの式</span></li></ol><p class="conc"><b>結論：</b>実効値 100 V、50 Hz、\(\dot V=50\sqrt3+j50\) V</p><p class="chk"><b>検算：</b>\(|\dot V|=\sqrt{(50\sqrt3)^2+50^2}=\sqrt{10000}=100\)、偏角 \(\tan^{-1}\frac{50}{50\sqrt3}=30°\)。</p></div></details></div>
+<div class="ex"><div class="q"><span class="no">前4</span>次を計算せよ。(1) \(\frac{1+j2}{1-j}\) を \(a+jb\) の形に　(2) \(1+j\sqrt3\) を極形式 \(r\angle\theta\) に <span class="pill">基礎数学 → 期末全部</span></div><details><summary>解答</summary><div class="a"><div class="use"><b>使う知識</b><ul><li>割り算は分母の共役を上下に掛ける：\(\frac{1}{a+jb}=\frac{a-jb}{a^2+b^2}\)</li><li>\(r=\sqrt{a^2+b^2}\)、\(\theta=\tan^{-1}\frac ba\)</li></ul></div><ol class="sol"><li>(1) 分母 \(1-j\) の共役 \(1+j\) を上下に掛ける：\(\frac{(1+j2)(1+j)}{(1-j)(1+j)}=\frac{1+j+j2+j^2\cdot2}{1+1}\)<span class="why">分母を実数にする</span></li><li>\(j^2=-1\) より分子は \(1-2+j3=-1+j3\)、よって \(\frac{-1+j3}{2}\)<span class="why"></span></li><li>(2) \(r=\sqrt{1+3}=2\)、\(\tan\theta=\sqrt3\) で第1象限なので \(\theta=60°\)<span class="why">実部・虚部とも正 → 第1象限</span></li></ol><p class="conc"><b>結論：</b>(1) \(-\frac12+j\frac32\)　(2) \(2\angle60°\)（\(=2\angle\frac{\pi}{3}\)）</p><p class="chk"><b>検算：</b>(1) \((1-j)\left(-\frac12+j\frac32\right)=-\frac12+j\frac32+j\frac12+\frac32=1+j2\) で元に戻る。</p></div></details></div>
+<div class="ex"><div class="q"><span class="no">前5</span>\(R=3\ \Omega\)、\(\omega L=4\ \Omega\) の RL 直列回路に \(\dot V=10\) V（位相0）を加えた。電流 \(\dot I\)、その大きさ、\(\dot V\) との位相差を求めよ。 <span class="pill">ec5・ec6 → 期末5章・6章</span></div><details><summary>解答</summary><div class="a"><div class="use"><b>使う知識</b><ul><li>直列はインピーダンスを足す：\(\dot Z=R+j\omega L\)</li><li>\(\dot I=\frac{\dot V}{\dot Z}\)、\(|\dot I|=\frac{V}{|\dot Z|}\)</li><li>L があると電流は電圧より遅れる</li></ul></div><ol class="sol"><li>\(\dot Z=3+j4\)、\(|\dot Z|=\sqrt{9+16}=5\ \Omega\)<span class="why"></span></li><li>\(\dot I=\frac{10}{3+j4}=\frac{10(3-j4)}{25}=1.2-j1.6\) A<span class="why">共役を上下に掛ける</span></li><li>\(|\dot I|=\frac{10}{5}=2\) A、位相 \(\tan^{-1}\frac{-1.6}{1.2}=-\tan^{-1}\frac43=-53.1°\)<span class="why">虚部が負 → 遅れ</span></li></ol><p class="conc"><b>結論：</b>\(\dot I=1.2-j1.6\) A、\(|\dot I|=2\) A、電流は電圧より \(53.1°\) 遅れる</p><p class="chk"><b>検算：</b>\(\sqrt{1.2^2+1.6^2}=\sqrt{4}=2\) で一致。</p></div></details></div>
+<div class="ex"><div class="q"><span class="no">前6</span>\(R=10\ \Omega\) と \(\frac{1}{\omega C}=10\ \Omega\) の RC 並列回路に \(\dot V=10\) V を加えた。アドミタンス \(\dot Y\) と電流 \(\dot I\)、位相差を求めよ。 <span class="pill">ec5・ec6 → 期末5章（演習8 問2）</span></div><details><summary>解答</summary><div class="a"><div class="use"><b>使う知識</b><ul><li>並列はアドミタンスを足す：\(\dot Y=\frac1R+j\omega C\)</li><li>\(\dot I=\dot Y\dot V\)</li><li>C があると電流は電圧より進む</li></ul></div><ol class="sol"><li>\(\frac1R=0.1\)、\(\omega C=\frac{1}{10}=0.1\) より \(\dot Y=0.1+j0.1\) S<span class="why">\(\frac{1}{1/\omega C}=\omega C\)</span></li><li>\(\dot I=(0.1+j0.1)\times10=1+j1\) A<span class="why"></span></li><li>実部＝虚部なので位相は \(+45°\)<span class="why">\(\tan^{-1}1=45°\)</span></li></ol><p class="conc"><b>結論：</b>\(\dot Y=0.1+j0.1\) S、\(\dot I=1+j\) A（\(|\dot I|=\sqrt2\) A）、電流が \(45°\) 進む</p><p class="chk"><b>検算：</b>R の電流 \(1\) A と C の電流 \(j1\) A の和。</p></div></details></div>
+
 </section>
 
 <section class="tab" id="k5" data-title="複素数を用いる計算" data-short="5. 複素数で計算" data-src="ec8">
   <h2>5. 複素数を用いる計算</h2>
   <p class="srcline">スライド ec8（2.5.1〜2.5.6）／演習8</p>
+  <p class="srcline">前提（中間）：<a href="../../kiso-math/">複素数の計算</a>、<a href="../#c2">R・L・C の位相</a>、<a href="../#c3">Ż・Ẏ</a>、<a href="../#c4">フェーザ</a>　→ <a href="#k0" data-go="k0">0章でまとめて復習</a></p>
 
   <p>回路が複雑になるとフェーザ図を描くのが大変。フェーザ図の本質は「縦成分と横成分に分けたベクトルの和」なので、それを<b>複素数の和</b>に置き換える。フェーザの計算 ⇔ 複素数の計算。</p>
 
@@ -336,6 +390,7 @@ svg.circ line.ph.cur { stroke: var(--cur); }
 <section class="tab" id="k6" data-title="交流回路の電力" data-short="6. 電力" data-src="ec9">
   <h2>6. 交流回路の電力</h2>
   <p class="srcline">スライド ec9（2.6.1〜2.6.4）／演習9</p>
+  <p class="srcline">前提（中間）：<a href="../#c2">実効値・瞬時値</a>、<a href="../#c3">Ż と位相差</a>　→ <a href="#k0" data-go="k0">0章でまとめて復習</a></p>
 
   <h3>2.6.1 有効電力と力率</h3>
   <p>\(v(t)=\sqrt2V\sin(\omega t+\phi_V)\)、\(i(t)=\sqrt2I\sin(\omega t+\phi_I)\) のとき、瞬時電力は</p>
@@ -383,6 +438,7 @@ svg.circ line.ph.cur { stroke: var(--cur); }
 <section class="tab" id="k7" data-title="合成インピーダンス・電源・キルヒホッフ" data-short="7. 合成Z・電源変換" data-src="ec10">
   <h2>7. 交流回路網の計算 ①</h2>
   <p class="srcline">スライド ec10（3.1〜3.6）／演習10、演習11 問2</p>
+  <p class="srcline">前提（中間）：<a href="../#c1">直並列の合成・分圧分流・キルヒホッフ（直流）</a>、<a href="../#c3">共振</a>　→ <a href="#k0" data-go="k0">0章でまとめて復習</a></p>
 
   <h3>3.1 合成インピーダンス、合成アドミタンス</h3>
   <div class="grid2">
@@ -474,6 +530,7 @@ svg.circ line.ph.cur { stroke: var(--cur); }
 <section class="tab" id="k8" data-title="重ね合わせ・テブナン・ノートン" data-short="8. 回路網の定理" data-src="ec11">
   <h2>8. 交流回路網の計算 ②（その他の定理）</h2>
   <p class="srcline">スライド ec11（3.7〜3.9）／演習11</p>
+  <p class="srcline">前提（中間）：<a href="../#ex">重ね合わせ・テブナンの直流版（中間 演習3・4）</a>　→ <a href="#k0" data-go="k0">0章でまとめて復習</a></p>
 
   <h3>3.7 重ね合わせの理</h3>
   <p>電源が2つ以上ある回路で、①\(\dot V_1\) だけ残した回路（\(\dot V_2\) は<b>短絡</b>）の電流、②\(\dot V_2\) だけ残した回路の電流、をそれぞれ求めて、③<b>向きを考えて</b>足し合わせる。</p>
@@ -500,6 +557,7 @@ svg.circ line.ph.cur { stroke: var(--cur); }
 <section class="tab" id="k9" data-title="交流ブリッジと回路網方程式" data-short="9. ブリッジ・回路網方程式" data-src="ec12">
   <h2>9. 交流ブリッジと回路網方程式</h2>
   <p class="srcline">スライド ec12（3.10、4.1〜4.4）／演習12</p>
+  <p class="srcline">前提（中間）：<a href="../#ex">ホイートストンブリッジ（中間 演習3）</a>、<a href="../#c1">キルヒホッフ</a>　→ <a href="#k0" data-go="k0">0章でまとめて復習</a></p>
 
   <h3>3.10 交流ブリッジ</h3>
   <figure><svg class="circ" viewBox="0 0 400 300" style="max-width:340px" role="img" aria-label="交流ブリッジ"><defs><marker id="f13ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahp"/></marker><marker id="f13ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahcp"/></marker></defs><line x1="60" y1="130" x2="112.7" y2="93.5"/><line x1="137.3" y1="76.5" x2="190" y2="40"/><g transform="translate(125,85) rotate(-34.7)"><rect x="-15" y="-7.5" width="30" height="15" class="part"/></g><text x="112.5" y="71.9" text-anchor="end">Z₁</text><line x1="190" y1="40" x2="242.7" y2="76.5"/><line x1="267.3" y1="93.5" x2="320" y2="130"/><g transform="translate(255,85) rotate(34.7)"><rect x="-15" y="-7.5" width="30" height="15" class="part"/></g><text x="267.5" y="71.9" text-anchor="start">Z₃</text><line x1="60" y1="130" x2="112.7" y2="166.5"/><line x1="137.3" y1="183.5" x2="190" y2="220"/><g transform="translate(125,175) rotate(34.7)"><rect x="-15" y="-7.5" width="30" height="15" class="part"/></g><text x="112.5" y="198.1" text-anchor="end">Z₂</text><line x1="190" y1="220" x2="242.7" y2="183.5"/><line x1="267.3" y1="166.5" x2="320" y2="130"/><g transform="translate(255,175) rotate(-34.7)"><rect x="-15" y="-7.5" width="30" height="15" class="part"/></g><text x="267.5" y="198.1" text-anchor="start">Z₄</text><line x1="190" y1="40" x2="190" y2="115"/><line x1="190" y1="145" x2="190" y2="220"/><g transform="translate(190,130) rotate(90)"><rect x="-15" y="-7.5" width="30" height="15" class="part"/></g><text x="212" y="135" text-anchor="start">Z₅</text><polyline points="60,130 60,275 320,275 320,130" fill="none"/><line x1="60" y1="275" x2="175" y2="275"/><line x1="205" y1="275" x2="320" y2="275"/><g transform="translate(190,275) rotate(0)"><circle cx="0" cy="0" r="15" class="part"/><path d="M-8,0 q4,-8 8,0 t8,0" fill="none"/></g><line x1="210" y1="252" x2="170" y2="252" class="va" marker-end="url(#f13ah)"/><text x="222" y="257" text-anchor="start">V</text><circle cx="60" cy="130" r="3.2" class="dot"/><circle cx="190" cy="40" r="3.2" class="dot"/><circle cx="320" cy="130" r="3.2" class="dot"/><circle cx="190" cy="220" r="3.2" class="dot"/><text x="48" y="134" text-anchor="middle">a</text><text x="190" y="28" text-anchor="middle">b</text><text x="334" y="134" text-anchor="middle">d</text><text x="190" y="240" text-anchor="middle">c</text></svg></figure>
