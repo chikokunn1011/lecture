@@ -16,6 +16,7 @@
     'joho-tsushin':   { count: '.q .done input', sheet: '.ans .fin', native: true },
     'physics':        { count: '#checks input', sheet: '.ans, .key mjx-container' },
     'denki-kairo':    { count: '#checks input', sheet: '.ans, .key mjx-container' },
+    'denki-final':    { count: '#checks input', sheet: '.ans, .key mjx-container' },
     'calculus':       { count: '#checks input', sheet: '.ans, .box .mk' },
     'eigo-hyogen':    { count: '#checks input', sheet: '.ans, table.vocab td.ja' },
     'chinese':        { count: '[data-mem]', sheet: '.ansline, table.vocab td.ja', unit: '問' },
