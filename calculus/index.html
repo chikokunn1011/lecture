@@ -189,6 +189,7 @@ html { scroll-behavior: smooth; }
     <div class="eyebrow">微分積分 ／ 第1〜5週</div>
     <h1>微分積分<br><span class="mk">テスト対策ノート</span></h1>
     <p class="lead">演習問題5回分から、使う公式・全問の解答と解き方・よく出る型をまとめた。解答は「＋解答」で開閉できるから、まず自力で解いてから確認しよう。</p>
+    <p class="lead"><b>期末（第7週以降：極値・定積分・重積分）は <a href="final/">期末対策ノート</a> へ。</b></p>
     <div class="scope"><span>導関数・高階導関数</span><span>テイラー展開</span><span>極限</span><span>増減表と極値</span><span>ロピタルの定理</span><span>グラフの概形</span><span>偏微分・ヤコビアン</span></div>
   </div>
 </header>
@@ -822,7 +823,7 @@ html { scroll-behavior: smooth; }
       <div class="prob"><div class="q"><span class="no">(1)</span><span class="ex">\((1+x)\log(1+x)\)（3次）</span></div>
         <details><summary>解答</summary><div class="sol"><p>\((1+x)\left(x - \frac{x^2}{2} + \frac{x^3}{3}\right)\)</p><p>\(x^2\)：\(-\frac12 + 1\)、\(x^3\)：\(\frac13 - \frac12\)</p><p class="ans">\(x + \dfrac12x^2 - \dfrac16x^3\)</p></div></details></div>
       <div class="prob"><div class="q"><span class="no">(2)</span><span class="ex">\(e^{x}\cos 2x\)（3次）</span></div>
-        <details><summary>解答</summary><div class="sol"><p>\(\left(1 + x + \frac{x^2}{2} + \frac{x^3}{6}\right)(1 - 2x^2)\)</p><p>\(x^2\)：\(\frac12 - 2\)、\(x^3\)：\(\frac16 - 2\)</p><p class="ans">\(1 + x - \dfrac32x^2 - \dfrac{11}{6}x^3\)</p><p class="note">第3週(8) \(e^{-x}\cos 2x\) と符号を比べてみよう。</p></div></details></div>
+        <details><summary>解答</summary><div class="sol"><p>\(\left(1 + x + \frac{x^2}{2} + \frac{x^3}{6}\right)(1 - 2x^2)\)</p><p>\(x^2\)：\(\frac12 - 2\)、\(x^3\)：\(\frac16 - 2\)</p><p class="ans">\(1 + x - \dfrac32x^2 - \dfrac{11}{6}x^3\)</p><p class="note">第3週1(8) \(e^{-x}\cos 2x\) と符号を比べてみよう。</p></div></details></div>
       <div class="prob"><div class="q"><span class="no">(3)</span><span class="ex">\(\sin x\cos x\)（3次）</span></div>
         <details><summary>解答</summary><div class="sol"><p>\(\left(x - \frac{x^3}{6}\right)\left(1 - \frac{x^2}{2}\right) = x - \frac{x^3}{2} - \frac{x^3}{6}\)</p><p class="ans">\(x - \dfrac23x^3\)</p><p class="note">検算：\(\frac12\sin 2x = \frac12\left(2x - \frac43x^3\right)\)。</p></div></details></div>
     </div>
@@ -900,7 +901,7 @@ html { scroll-behavior: smooth; }
     <li><b>増減表：f′ を因数分解して符号を調べる</b>重解の点は極値にならない。三角関数は cos の2次方程式に直す。<br><span class="src">第4週1</span></li>
     <li><b>「f′(a) = 0 ⇒ 極値」とは限らない</b>候補を出した後に、符号変化をチェックして絞る。<br><span class="src">第4週2(2)</span></li>
     <li><b>微分して f(0), f′(0), … を代入するテイラー展開</b>係数を \(k!\) で割る。\(\sin(\cdot+\frac\pi6)\) など三角比の値も必要。<br><span class="src">第1週2・第2週</span></li>
-    <li><b>n 階導関数は3〜4回微分して規則を見つける</b>\(\log\) 系は \((-1)^{n-1}(n-1)!\)、一次式の中身から \(a^n\) が出る。<br><span class="src">第1週4</span></li>
+    <li><b>n 階導関数は3〜4回微分して規則を見つける</b>\(\log(ax+b)\) 系（\(a>0\)）は \((-1)^{n-1}(n-1)!\)（\(\log(1-x)\) は符号が交互にならない）、一次式の中身から \(a^n\) が出る。<br><span class="src">第1週4</span></li>
     <li><b>グラフの概形：極限 → y′ → y″ → 表 → 描画</b>端の極限（\(x\to+0\)、\(x\to\infty\)）を先に求めるのが指定されている。<br><span class="src">第5週3</span></li>
   </ol>
 
