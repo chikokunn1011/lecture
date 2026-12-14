@@ -20,7 +20,7 @@
     'calculus':       { count: '#checks input', sheet: '.ans, .box .mk' },
     'calculus-final': { count: '#checks input', sheet: '.ans, .key mjx-container' },
     'eigo-hyogen':    { count: '#checks input', sheet: '.ans, table.vocab td.ja' },
-    'chinese':        { count: '[data-mem]', sheet: '.ansline, table.vocab td.ja', unit: '問' },
+    'chinese':        { count: '[data-mem]', sheet: '.ansline, table.vocab td.ja, table.wt td.m', unit: '問' },
     'rekishi':        { count: null, sheet: 'b.k, td.a span', unit: '問' }
   };
   var conf = CONF[id] || {};
