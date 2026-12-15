@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="ja" data-lec="eigo-final">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>英語表現 期末対策ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* 英語ノート風：深緑の見出し帯＋マスタード色アクセント。1タブ1週で表示 */
+:root {
+  --bg: #f4f3ee;
+  --card: #ffffff;
+  --ink: #1d2420;
+  --muted: #5f6862;
+  --line: #d9dbd2;
+  --accent: #b0740c;
+  --accent-soft: #f8efdc;
+  --head: #1f3b33;
+  --head-ink: #f1f5f2;
+  --key: #fff1bf;
+  --good: #22764a;
+  --good-soft: #e5f4ec;
+  --bad: #b3332b;
+  --bad-soft: #fbe9e7;
+  --blank: #e9ece4;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --f-en: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121614; --card: #1a201d; --ink: #e6ebe7; --muted: #a2aca5; --line: #2e3732;
+    --accent: #f0b955; --accent-soft: #33291a; --head: #0d1915; --head-ink: #e6ebe7;
+    --key: #3d3410; --good: #6fd39f; --good-soft: #17301f; --bad: #ff8b80; --bad-soft: #3a1d1a;
+    --blank: #2a322d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121614; --card: #1a201d; --ink: #e6ebe7; --muted: #a2aca5; --line: #2e3732;
+  --accent: #f0b955; --accent-soft: #33291a; --head: #0d1915; --head-ink: #e6ebe7;
+  --key: #3d3410; --good: #6fd39f; --good-soft: #17301f; --bad: #ff8b80; --bad-soft: #3a1d1a;
+  --blank: #2a322d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.8; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+
+.top { background: var(--head); color: var(--head-ink); }
+.top .wrap { padding-block: 14px 26px; }
+.back { color: var(--head-ink); opacity: .8; font-size: 14px; text-decoration: none; }
+.back:hover { opacity: 1; text-decoration: underline; }
+.top h1 { font-weight: 900; font-size: clamp(26px, 5vw, 38px); line-height: 1.25; margin: 14px 0 8px; letter-spacing: .01em; }
+.top h1 span { color: var(--accent); }
+.top p { margin: 0; opacity: .85; max-width: 60ch; }
+
+nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 8px; scrollbar-width: thin; }
+nav.tabs button { flex: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+nav.tabs button:hover { color: var(--ink); border-color: var(--ink); }
+nav.tabs button[aria-selected="true"] { background: var(--head); color: var(--head-ink); border-color: var(--head); }
+nav.tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+nav.tabs button .src { font-weight: 400; opacity: .75; font-size: 11.5px; margin-left: 4px; }
+
+main { padding-block: 24px 60px; }
+section.tab > h2 { font-weight: 900; font-size: 26px; line-height: 1.35; margin: 0 0 4px; }
+.srcline { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; }
+h3 { font-weight: 900; font-size: 19px; margin: 34px 0 10px; padding-left: 10px; border-left: 5px solid var(--accent); line-height: 1.4; }
+h3 .cat { display: inline-block; font-size: 11.5px; font-weight: 700; vertical-align: 3px; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+h4 { font-weight: 700; font-size: 16px; margin: 22px 0 6px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 1.4em; }
+li { margin-bottom: 4px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 14px; }
+.key { background: var(--key); border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; }
+.key b:first-child { display: block; font-size: 13px; letter-spacing: .05em; margin-bottom: 2px; }
+.warn { background: var(--bad-soft); border-left: 4px solid var(--bad); border-radius: 6px; padding: 10px 14px; margin: 0 0 14px; font-size: 14.5px; }
+.warn b:first-child { color: var(--bad); }
+.tip { background: var(--good-soft); border-left: 4px solid var(--good); border-radius: 6px; padding: 10px 14px; margin: 0 0 14px; font-size: 14.5px; }
+.tip b:first-child { color: var(--good); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 0 0 14px; }
+.tw { overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+.en { font-family: var(--f-en); font-size: 1.04em; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-bottom: 14px; }
+.grid2 .card { margin: 0; }
+
+/* 穴埋め：タップで答えを表示 */
+.bl { display: inline-block; min-width: 4.5em; padding: 0 6px; margin: 0 1px; border-bottom: 2px solid var(--accent); background: var(--blank); color: transparent; border-radius: 3px 3px 0 0; cursor: pointer; user-select: none; line-height: 1.5; text-align: center; font-family: var(--f-en); font-weight: 600; }
+.bl:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bl.show { color: var(--ink); background: var(--key); cursor: default; user-select: text; }
+.fill { list-style: none; padding: 0; counter-reset: q; }
+.fill > li { counter-increment: q; position: relative; padding-left: 2em; margin-bottom: 10px; font-family: var(--f-en); font-size: 1.04em; }
+.fill > li::before { content: counter(q) "."; position: absolute; left: 0; font-family: var(--f-body); font-weight: 700; color: var(--accent); font-size: .95em; }
+.fill .ja { display: block; font-family: var(--f-body); font-size: 13px; color: var(--muted); }
+.ctrl { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ctrl button, .btn { font: inherit; font-size: 13.5px; font-weight: 700; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.ctrl button:hover, .btn:hover { border-color: var(--ink); }
+.ctrl button[aria-pressed="true"] { background: var(--head); color: var(--head-ink); border-color: var(--head); }
+
+/* 単語表 */
+table.vocab td:first-child { font-family: var(--f-en); font-weight: 600; white-space: nowrap; width: 34%; }
+table.vocab td.ex { font-family: var(--f-en); font-size: 13.5px; color: var(--muted); }
+table.vocab.hide td.ja { color: transparent; background: var(--blank); cursor: pointer; }
+table.vocab.hide td.ja.show { color: var(--ink); background: transparent; }
+@media (max-width: 560px) { table.vocab td.ex, table.vocab th.ex { display: none; } table.vocab td:first-child { white-space: normal; } }
+
+/* 長文 */
+.passage { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 12px; font-family: var(--f-en); font-size: 16.5px; line-height: 1.75; }
+.passage p { margin: 0 0 12px; }
+.passage h4 { font-family: var(--f-body); margin: 18px 0 6px; }
+.passage h4:first-child { margin-top: 0; }
+.passage .sp { font-family: var(--f-body); font-weight: 700; font-size: 13px; color: var(--accent); margin-right: 6px; }
+.passage .tipline { font-size: 15px; color: var(--muted); }
+.passage mark { background: linear-gradient(transparent 58%, var(--key) 58%); color: inherit; padding: 0 1px; }
+.passage .note { font-family: var(--f-body); font-size: 13px; color: var(--muted); }
+details.ja { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; margin: 0 0 16px; }
+details.ja summary, .ex summary { cursor: pointer; padding: 8px 14px; font-weight: 700; color: var(--accent); list-style: none; font-size: 14.5px; }
+details.ja summary::-webkit-details-marker, .ex summary::-webkit-details-marker { display: none; }
+details.ja summary::before, .ex summary::before { content: "▶ "; font-size: 12px; }
+details.ja[open] summary::before, .ex details[open] summary::before { content: "▼ "; }
+details.ja > div { padding: 0 16px 10px; font-size: 14.5px; }
+
+/* 問題カード */
+.ex { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin: 0 0 12px; overflow: hidden; }
+.ex > .q { padding: 12px 18px 4px; }
+.ex > .q .no { display: inline-block; font-weight: 900; color: var(--accent); margin-right: 6px; font-family: var(--f-body); }
+.ex > .q .en { display: inline; }
+.ex details { border-top: 1px dashed var(--line); }
+.ex .a { padding: 0 18px 12px; }
+.ans { display: inline-block; background: var(--key); font-weight: 700; padding: 0 6px; border-radius: 4px; }
+.ans.en { font-family: var(--f-en); }
+
+/* マッチング表 */
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-family: var(--f-en); margin: 0 0 12px; }
+@media (max-width: 520px) { .match { grid-template-columns: 1fr; } }
+
+.pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 36px; }
+.pager button { font: inherit; font-size: 14px; font-weight: 700; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; max-width: 48%; text-align: left; }
+.pager button:hover { border-color: var(--ink); }
+.pager button[hidden] { visibility: hidden; display: block !important; }
+
+#checks label { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; cursor: pointer; }
+#checks label.done span { color: var(--muted); text-decoration: line-through; }
+#checks input { margin-top: 6px; accent-color: var(--accent); }
+.prog { font-weight: 700; color: var(--accent); }
+
+/* 単語クイズ */
+.quiz { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.quiz .opts-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.quiz select { font: inherit; font-size: 14px; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.quiz .qword { font-family: var(--f-en); font-size: 26px; font-weight: 600; margin: 10px 0 2px; line-height: 1.35; }
+.quiz .qword.jp { font-family: var(--f-body); font-size: 21px; }
+.quiz .qmeta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.quiz .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+.quiz .choices button { font: inherit; font-size: 15px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.quiz .choices button.en { font-family: var(--f-en); font-size: 16px; }
+.quiz .choices button:hover:not(:disabled) { border-color: var(--ink); }
+.quiz .choices button.ok { background: var(--good-soft); border-color: var(--good); }
+.quiz .choices button.ng { background: var(--bad-soft); border-color: var(--bad); }
+.quiz .choices button:disabled { cursor: default; }
+.quiz .status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 14px; }
+.quiz .score { font-weight: 700; color: var(--accent); }
+.quiz .miss { margin-top: 12px; font-size: 14px; }
+
+
+/* 読み上げ */
+.say { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-right: 6px; padding: 0; vertical-align: middle; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--accent); cursor: pointer; }
+.say:hover { border-color: var(--accent); }
+.say:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.say svg { width: 16px; height: 16px; fill: currentColor; }
+.say.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.passage p .say { float: right; margin: 2px 0 4px 8px; }
+.quiz .qword .say { width: 36px; height: 36px; margin-left: 8px; margin-right: 0; vertical-align: 4px; }
+.voicebar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; }
+.voicebar select { font: inherit; font-size: 14px; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); max-width: 100%; }
+.no-tts .say, .no-tts .voicebar { display: none; }
+#tts-none { display: none; }
+.no-tts #tts-none { display: block; }
+
+@media (max-width: 520px) { .card, .ex > .q, .ex .a, .passage { padding-left: 12px; padding-right: 12px; } .passage { font-size: 16px; } }
+@media print {
+  nav.tabs, .pager, .ctrl, #quizbox, .say { display: none; }
+  section.tab[hidden] { display: block !important; }
+  .bl { color: var(--ink); }
+  table.vocab.hide td.ja { color: var(--ink); }
+  details > * { display: block; }
+}
+
+/* 期末：フォーム形式の選択問題 */
+.note2 { font-size: 14px; color: var(--muted); }
+.note2 .btn { margin-left: 8px; }
+.mc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 0 0 12px; }
+.mc .mq { margin: 0 0 8px; font-weight: 500; }
+.mc .mq .no { display: inline-block; font-weight: 900; color: var(--accent); margin-right: 8px; font-family: var(--f-body); }
+.mc .mq .pt { float: right; font-size: 12px; color: var(--muted); margin-left: 8px; }
+.mc .mo { display: grid; gap: 6px; }
+.mc .mo button { display: flex; gap: 10px; align-items: center; font: inherit; font-family: var(--f-en); font-size: 15.5px; text-align: left; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.mc .mo button i { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted); }
+.mc .mo button.sel i { border: 5px solid var(--accent); }
+.mc .mo button:hover:not(:disabled) { border-color: var(--ink); }
+.mc .mo button:disabled { cursor: default; }
+.mc .mo button.ok { background: var(--good-soft); border-color: var(--good); }
+.mc .mo button.ng { background: var(--bad-soft); border-color: var(--bad); }
+.mc .mo button.ok::after { content: "✓"; margin-left: auto; color: var(--good); font-weight: 900; }
+.mc .mo button.ng::after { content: "✗"; margin-left: auto; color: var(--bad); font-weight: 900; }
+.mc.right { border-left: 4px solid var(--good); }
+.mc.wrong { border-left: 4px solid var(--bad); }
+.mc .mfb { margin: 8px 0 0; font-size: 14px; background: var(--bg); border-radius: 8px; padding: 8px 12px; }
+.mc .mfb:empty { display: none; }
+.mc .mfb .fbh { display: block; font-size: 12px; color: var(--muted); }
+.mscore { font-size: 15px; }
+.mscore .big { font-size: 28px; font-weight: 900; color: var(--accent); }
+.btn.big { font-size: 15px; padding: 8px 18px; background: var(--head); color: var(--head-ink); border-color: var(--head); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/theme.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../../">← 講義一覧</a>
+    <h1>英語表現<br><span>期末対策ノート</span></h1>
+    <p>Week 8〜12（救急の電話・環境・動物のネット売買・サメ・毎日同じ食事）の単語、長文と和訳、プリントの答え、Google フォーム形式の練習問題と期末模試。グレーの空欄はタップすると答えが出る。</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="週の切り替え">
+  <div class="wrap" role="tablist" id="tablist"></div>
+</nav>
+
+<main class="wrap">
+
+<section class="tab" id="home" data-title="期末対策の進め方" data-short="はじめに">
+  <h2>期末対策の進め方</h2>
+  <p class="srcline">範囲：Week 8〜12 のプリント（Medical emergencies／The environment／Tigers and gorillas／Shark!／The same meal every day）</p>
+
+  <div class="grid2">
+    <div class="card">
+      <b>中間テストの形式（Google フォーム）</b>
+      <ul>
+        <li><b>定義→単語</b>：Match the description to the word that defines best（選択肢は同じ単語リスト）</li>
+        <li><b>穴埋め</b>：文の空欄に入る語を選ぶ</li>
+        <li><b>True / False</b>：本文の内容と合うか（間違えると英語のフィードバックが出る）</li>
+        <li><b>Pick the best match</b>：組み合わせになる語（例：landfill ~ site）</li>
+        <li><b>本文の内容</b>：数字・人物・理由を選ぶ</li>
+        <li><b>短い記述</b>：Answer in at least one complete sentence</li>
+      </ul>
+      <p style="margin:0;font-size:13.5px;color:var(--muted)">中身は「各回の長文の内容と単語」。期末も同じ形と考えて作った。</p>
+    </div>
+    <div class="card">
+      <b>このノートの使い方</b>
+      <ul>
+        <li>各週のタブは「単語 → 長文（和訳つき）→ プリントの答え → フォーム形式の練習 → 記述」の順</li>
+        <li>グレーの空欄はタップで答え。「答えを全部表示」もある</li>
+        <li><a href="#quiz" data-go="quiz">単語クイズ</a>：Week 8〜12 の単語を4択でランダム出題</li>
+        <li><a href="#mock" data-go="mock">期末模試</a>：フォームと同じ選択式40問（100点）。最後に「採点する」</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>おすすめの勉強手順</h3>
+  <ol>
+    <li><b>単語表</b>を「意味を隠す」にして言えるかチェック。特に<b>英語の定義文</b>（プリントの Key words）とセットで覚える。フォームは英語の定義から単語を選ぶ形</li>
+    <li><b>長文</b>を読む → 和訳で確認 → もう一度英語だけで読む。<b>数字・人名・理由</b>に注意（Week 10・11 は数字が多い）</li>
+    <li><b>プリントの答え</b>をタップせずに頭の中で埋める</li>
+    <li><b>フォーム形式の練習</b>で、本文の細かいところまで確認</li>
+    <li><b>記述</b>は自分の答えを1文で言えるようにしておく</li>
+    <li>仕上げに <a href="#mock" data-go="mock">期末模試</a>。間違えた問題の週に戻る</li>
+  </ol>
+
+  <h3>発音を聞く</h3>
+  <div class="card">
+    <p style="margin-bottom:8px">単語表・長文・単語クイズの <b>🔊ボタン</b> で英語を読み上げる（ブラウザの読み上げ機能）。長文は段落ごと。もう一回押すと止まる。</p>
+    <div class="voicebar">
+      <label>速さ <select id="tts-rate"><option value="0.7">ゆっくり</option><option value="0.85">少しゆっくり</option><option value="1">ふつう</option></select></label>
+      <label>声 <select id="tts-voice"><option value="">端末の標準（英語）</option></select></label>
+      <button type="button" class="btn" id="tts-test">試しに聞く</button>
+    </div>
+    <p id="tts-none" class="warn" style="margin:8px 0 0"><b>このブラウザは読み上げに対応していない</b>　iPhone なら Safari、Android なら Chrome で開くと使える。</p>
+  </div>
+
+  <h3>週ごとの範囲</h3>
+  <div class="tw"><table>
+    <tr><th>タブ</th><th>テーマ</th><th>長文</th><th>主な単語・文法</th></tr>
+    <tr><td><a href="#w8" data-go="w8">Week 8</a></td><td>Medical emergencies</td><td>救急への4本の電話（手を切った・気絶・洗剤を飲んだ・心臓発作）</td><td>bleed / faint / swallow / conscious / swollen / pale / wound / symptom、過去形と過去進行形</td></tr>
+    <tr><td><a href="#w9" data-go="w9">Week 9</a></td><td>The environment</td><td>Derek と Lizzie の会話、Sylvia と Beth のコメント</td><td>compost / promote / mitigate / impact、landfill site などの2語フレーズ</td></tr>
+    <tr><td><a href="#w10" data-go="w10">Week 10</a></td><td>Tigers and gorillas for sale online</td><td>絶滅危惧動物のネット売買の記事</td><td>endangered species / primate / anonymous / taxidermy / prohibited / supposedly</td></tr>
+    <tr><td><a href="#w11" data-go="w11">Week 11</a></td><td>Shark!</td><td>フカヒレと乱獲でサメが絶滅の危機という記事（数字が多い）</td><td>predator / extinct / coalition / habitat、carry on / highly prized / wide-ranging</td></tr>
+    <tr><td><a href="#w12" data-go="w12">Week 12</a></td><td>The same meal every day</td><td>毎日同じ食事をする3人の女性の記事</td><td>resist / variety / convenience / substantial / adapt、eat out / day in, day out</td></tr>
+  </table></div>
+  <p style="font-size:13.5px;color:var(--muted)">中間範囲（Week 2〜6）は <a href="../">中間対策ノート</a> にそのまま残してある。</p>
+
+  <h3>チェックリスト</h3>
+  <p class="prog" id="prog"></p>
+  <div class="card" id="checks">
+    <label><input type="checkbox" id="ck-w8"><span>Week 8 Medical emergencies：単語・長文・プリント・練習を一周した</span></label>
+    <label><input type="checkbox" id="ck-w9"><span>Week 9 The environment：単語・長文・プリント・練習を一周した</span></label>
+    <label><input type="checkbox" id="ck-w10"><span>Week 10 Tigers and gorillas for sale online：単語・長文・プリント・練習を一周した</span></label>
+    <label><input type="checkbox" id="ck-w11"><span>Week 11 Shark!：単語・長文・プリント・練習を一周した</span></label>
+    <label><input type="checkbox" id="ck-w12"><span>Week 12 The same meal every day：単語・長文・プリント・練習を一周した</span></label>
+    <label><input type="checkbox" id="ck-quiz"><span>単語クイズ（全部の週・英→日／日→英）で9割とれた</span></label>
+    <label><input type="checkbox" id="ck-mock"><span>期末模試で9割（90点）以上とれた</span></label>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">チェックはこの端末のブラウザにだけ保存される。</p>
+</section>
+
+<section class="tab" id="w8" data-title="Week 8 Medical emergencies" data-short="Week 8" data-src="Medical">
+  <h2>Week 8 — Language for … Medical emergencies</h2>
+  <p class="srcline">出典：Week 8 assignment - Language for ... Medical emergencies</p>
+  <h3>ピックアップ単語 <span class="cat">単語</span></h3>
+  <div class="ctrl"><button type="button" data-hide="vw8" aria-pressed="false">意味を隠す</button></div>
+  <div class="tw"><table class="vocab" id="vw8">
+    <tr><th>英語</th><th>意味</th><th class="ex">本文・プリントでの使われ方</th></tr>
+    <tr data-w="w8"><td>bleed</td><td class="ja">出血する</td><td class="ex">is your hand bleeding? / 定義7：to have blood flowing from your body</td></tr>
+    <tr data-w="w8"><td>faint</td><td class="ja">気を失う、失神する</td><td class="ex">my sister has fainted / 定義11：suddenly become unconscious for a short time</td></tr>
+    <tr data-w="w8"><td>hit</td><td class="ja">（頭などを）ぶつける</td><td class="ex">did she hit her head when she fell? / 定義9</td></tr>
+    <tr data-w="w8"><td>swallow</td><td class="ja">飲み込む</td><td class="ex">she swallowed some washing powder / 定義12</td></tr>
+    <tr data-w="w8"><td>vomit</td><td class="ja">吐く、嘔吐する</td><td class="ex">if she starts to vomit, that's ok / 定義3</td></tr>
+    <tr data-w="w8"><td>conscious</td><td class="ja">意識がある</td><td class="ex">is she conscious now? / 定義4：awake and able to see, hear, and think</td></tr>
+    <tr data-w="w8"><td>unconscious</td><td class="ja">意識がない</td><td class="ex">She's completely unconscious. / 定義8</td></tr>
+    <tr data-w="w8"><td>swollen</td><td class="ja">腫れた</td><td class="ex">is her face swollen? / 定義2：gets bigger as a result of an injury</td></tr>
+    <tr data-w="w8"><td>pale</td><td class="ja">（顔色が）青白い</td><td class="ex">his face is very pale / 定義6</td></tr>
+    <tr data-w="w8"><td>wound</td><td class="ja">傷（出血をともなう深い傷）</td><td class="ex">How big is the wound? / 定義1</td></tr>
+    <tr data-w="w8"><td>heart attack</td><td class="ja">心臓発作</td><td class="ex">my friend is having a heart attack / 定義10</td></tr>
+    <tr data-w="w8"><td>symptom</td><td class="ja">症状</td><td class="ex">What are his symptoms? / 定義5：a sign that someone has an illness</td></tr>
+    <tr data-w="w8"><td>recovery position</td><td class="ja">回復体位（横向きに寝かせて呼吸しやすくする姿勢）</td><td class="ex">put her in the recovery position</td></tr>
+    <tr data-w="w8"><td>toxic substance</td><td class="ja">有毒な物質（毒など）</td><td class="ex">she ate a toxic substance</td></tr>
+    <tr data-w="w8"><td>allergic reaction</td><td class="ja">アレルギー反応</td><td class="ex">she's having an allergic reaction</td></tr>
+    <tr data-w="w8"><td>CPR</td><td class="ja">心肺蘇生（cardiopulmonary resuscitation）</td><td class="ex">there's no need for CPR</td></tr>
+    <tr data-w="w8"><td>burn</td><td class="ja">やけどさせる、やけどする</td><td class="ex">very hot tea will burn your mouth</td></tr>
+    <tr data-w="w8"><td>cut</td><td class="ja">切る、切り傷をつける</td><td class="ex">I cut my hand!</td></tr>
+    <tr data-w="w8"><td>breathe</td><td class="ja">呼吸する</td><td class="ex">Humans can't breathe under water</td></tr>
+    <tr data-w="w8"><td>stomach ache</td><td class="ja">腹痛</td><td class="ex">you will have a stomach ache</td></tr>
+    <tr data-w="w8"><td>fall down</td><td class="ja">（階段などから）落ちる、転ぶ</td><td class="ex">You'll fall down the stairs!</td></tr>
+    <tr data-w="w8"><td>injure</td><td class="ja">けがをする、痛める</td><td class="ex">you could injure your back</td></tr>
+    <tr data-w="w8"><td>chest pain</td><td class="ja">胸の痛み</td><td class="ex">very strong chest pain</td></tr>
+    <tr data-w="w8"><td>feel sick</td><td class="ja">吐き気がする、気分が悪い</td><td class="ex">now she feels sick</td></tr>
+    <tr data-w="w8"><td>stay calm</td><td class="ja">落ち着いている</td><td class="ex">Try to stay calm.</td></tr>
+    <tr data-w="w8"><td>ambulance</td><td class="ja">救急車</td><td class="ex">I'll send an ambulance to you</td></tr>
+    <tr data-w="w8"><td>operator</td><td class="ja">（緊急通報の）オペレーター</td><td class="ex">the Operator is the medical expert</td></tr>
+    <tr data-w="w8"><td>emergency</td><td class="ja">緊急事態</td><td class="ex">What's your emergency?</td></tr>
+    <tr data-w="w8"><td>blocked nose</td><td class="ja">鼻づまり</td><td class="ex">have a blocked nose because of a bad cold</td></tr>
+  </table></div>
+  <h3>長文：救急への4本の電話（Caller と Operator の会話） <span class="cat">長文</span></h3>
+  <div class="passage">
+    <h4>Conversation 1</h4>
+    <p><span class="sp">Operator</span>Can you describe the problem to me, please?</p>
+    <p><span class="sp">Caller</span>Yes. I was cutting some vegetables and I <mark>cut</mark> my hand!</p>
+    <p><span class="sp">Operator</span>Ok, and is your hand <mark>bleeding</mark>?</p>
+    <p><span class="sp">Caller</span>Yes, there's a lot of blood! I need help!</p>
+    <p><span class="sp">Operator</span>Ok. Try to stay calm. How big is the <mark>wound</mark>?</p>
+    <p><span class="sp">Caller</span>About two centimetres long and one centimetre deep. It's horrible!</p>
+    <p><span class="sp">Operator</span>Ok. I'll send an ambulance to you. But first, you need to try to stop the bleeding.</p>
+    <p><span class="sp">Caller</span>Ok, how?</p>
+    <p><span class="sp">Operator</span>I need you to find a clean T-shirt. Put it on the wound and push down very hard.</p>
+    <h4>Conversation 2</h4>
+    <p><span class="sp">Operator</span>Hello. What's your emergency, please?</p>
+    <p><span class="sp">Caller</span>Yes, my sister has <mark>fainted</mark>!</p>
+    <p><span class="sp">Operator</span>Ok. And is she <mark>conscious</mark> now?</p>
+    <p><span class="sp">Caller</span>No. She's completely <mark>unconscious</mark>.</p>
+    <p><span class="sp">Operator</span>And is she breathing?</p>
+    <p><span class="sp">Caller</span>Yes, she's breathing normally.</p>
+    <p><span class="sp">Operator</span>Ok. What exactly happened?</p>
+    <p><span class="sp">Caller</span>We were eating lunch. And suddenly she stopped talking and fell on the floor.</p>
+    <p><span class="sp">Operator</span>Ok. And did she <mark>hit</mark> her head when she fell?</p>
+    <p><span class="sp">Caller</span>No.</p>
+    <p><span class="sp">Operator</span>Ok. An ambulance will be there in a few minutes. But first, I need you to put her in the <mark>recovery position</mark>. So, make sure she's lying on her right side, with her left arm under her head.</p>
+    <h4>Conversation 3</h4>
+    <p><span class="sp">Operator</span>Could you tell me what the problem is, please?</p>
+    <p><span class="sp">Caller</span>Yes. My daughter was playing in the kitchen and she <mark>swallowed</mark> some washing powder. And now she feels sick.</p>
+    <p><span class="sp">Operator</span>Ok, so she ate a <mark>toxic substance</mark>.</p>
+    <p><span class="sp">Caller</span>Exactly.</p>
+    <p><span class="sp">Operator</span>Is she conscious and breathing?</p>
+    <p><span class="sp">Caller</span>Yes.</p>
+    <p><span class="sp">Operator</span>And is her face <mark>swollen</mark>?</p>
+    <p><span class="sp">Caller</span>No, her face is normal. But her neck is a little red, so I'm worried that she's having an <mark>allergic reaction</mark>.</p>
+    <p><span class="sp">Operator</span>Ok. I'll send an ambulance to you. But first, I want you to give her a glass of water. She needs to drink it slowly. And if she starts to <mark>vomit</mark>, that's ok.</p>
+    <h4>Conversation 4</h4>
+    <p><span class="sp">Operator</span>Hello. Can you tell me what your emergency is, please?</p>
+    <p><span class="sp">Caller</span>Yes, I think my friend is having a <mark>heart attack</mark>! He needs an ambulance quickly!</p>
+    <p><span class="sp">Operator</span>Ok. What are his <mark>symptoms</mark>?</p>
+    <p><span class="sp">Caller</span>He has very strong chest pain and he says he feels sick.</p>
+    <p><span class="sp">Operator</span>Is he conscious?</p>
+    <p><span class="sp">Caller</span>Yes, but his face is very <mark>pale</mark>.</p>
+    <p><span class="sp">Operator</span>Ok. The ambulance will be there very soon. I need you to stay with your friend until it arrives.</p>
+    <p><span class="sp">Caller</span>I know how to do <mark>CPR</mark>. Should I start it?</p>
+    <p><span class="sp">Operator</span>No. Your friend is conscious, and the ambulance will be there in two minutes. So there's no need for CPR – give him space so that he can breathe.</p>
+  </div>
+  <details class="ja"><summary>和訳を見る</summary><div>
+    <p><b>会話1（手を切った）</b>　オペレーター：どんな状況か説明してもらえますか？<br>通報者：はい。野菜を切っていて、手を切ってしまいました！<br>O：わかりました、手から血は出ていますか？<br>C：はい、たくさん出ています！助けて！<br>O：落ち着いてください。傷の大きさはどれくらいですか？<br>C：長さ2センチ、深さ1センチくらい。ひどいです！<br>O：救急車を送ります。でもまず、出血を止めてみてください。<br>C：どうやって？<br>O：きれいなTシャツを探して、傷に当てて強く押さえてください。</p>
+    <p><b>会話2（妹が気を失った）</b>　O：緊急の内容は何ですか？<br>C：妹が気を失いました！<br>O：今は意識がありますか？<br>C：いいえ、完全に意識がありません。<br>O：呼吸はしていますか？<br>C：はい、普通に息をしています。<br>O：何があったんですか？<br>C：お昼を食べていたら、急に話すのをやめて床に倒れました。<br>O：倒れたとき頭を打ちましたか？<br>C：いいえ。<br>O：数分で救急車が着きます。でもまず回復体位にしてください。右側を下にして横向きに寝かせ、左腕を頭の下に。</p>
+    <p><b>会話3（娘が洗剤を飲み込んだ）</b>　O：どうしましたか？<br>C：娘が台所で遊んでいて、粉洗剤を飲み込んでしまいました。今気持ち悪いと言っています。<br>O：つまり有毒な物を口にしたんですね。<br>C：その通りです。<br>O：意識と呼吸はありますか？<br>C：はい。<br>O：顔は腫れていますか？<br>C：いいえ、顔は普通です。でも首が少し赤いので、アレルギー反応が出ているんじゃないかと心配です。<br>O：救急車を送ります。でもまず、コップ1杯の水を飲ませてください。ゆっくり飲ませること。もし吐いても大丈夫です。</p>
+    <p><b>会話4（友人が心臓発作かも）</b>　O：緊急の内容を教えてもらえますか？<br>C：友達が心臓発作を起こしてると思います！すぐ救急車が必要です！<br>O：症状は？<br>C：胸がすごく痛くて、吐き気がすると言っています。<br>O：意識はありますか？<br>C：はい、でも顔が真っ青です。<br>O：救急車はすぐ着きます。着くまで友達のそばにいてください。<br>C：心肺蘇生のやり方を知っています。始めた方がいいですか？<br>O：いいえ。意識がありますし、救急車は2分で着きます。だから心肺蘇生は不要です。呼吸できるように、周りを空けてあげてください。</p>
+  </div></details>
+  <h3>プリント：Warmer：病気・けがの動詞（文字を埋める） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w8p0">答えを全部表示</button><button type="button" data-unreveal="w8p0">全部隠す</button></div>
+  <p class="note2">プリント冒頭の6つの動詞。書き込み済みのプリントから起こしたので、元の空欄の位置はプリントで確認して。</p>
+  <ol class="fill" data-group="w8p0">
+    <li>If you drink some very hot tea, it will <b class="bl">burn</b> your mouth.</li>
+    <li>When you are making a sandwich, don't <b class="bl">cut</b> your hand with the knife!</li>
+    <li>Humans can't <b class="bl">breathe</b> when they're under water!</li>
+    <li>If you eat too much chocolate, you will have a <b class="bl">stomach ache</b>.</li>
+    <li>Don't run in the house! You'll <b class="bl">fall</b> down the stairs!</li>
+    <li>If you try to pick up something very heavy, you could <b class="bl">injure</b> your back.</li>
+  </ol>
+  <h3>プリント：2a. True / False（各会話のあと） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w8p1">答えを全部表示</button><button type="button" data-unreveal="w8p1">全部隠す</button></div>
+  <p class="note2">本文のどこが根拠かも言えるように。</p>
+  <ol class="fill" data-group="w8p1">
+    <li>i. The caller seems quite calm. → <b class="bl">F</b>（It's horrible! / I need help! と動揺している）</li>
+    <li>ii. The caller needs to put a T-shirt on his hand. → <b class="bl">T</b>（Put it on the wound and push down）</li>
+    <li>iii. The caller's sister is not aware. → <b class="bl">T</b>（completely unconscious ＝意識がない）</li>
+    <li>iv. The operator tells the caller not to touch her sister. → <b class="bl">F</b>（回復体位にするよう指示している）</li>
+    <li>v. The child feels sick because she ate some bad food. → <b class="bl">F</b>（washing powder＝有毒な物を飲み込んだ）</li>
+    <li>vi. The child is having a very strong reaction. → <b class="bl">F</b>（顔は普通、首が少し赤いだけ）</li>
+    <li>vii. The situation is not really an emergency. → <b class="bl">F</b>（心臓発作の疑い＝緊急）</li>
+    <li>viii. The operator tells the caller not to touch her friend. → <b class="bl">F</b>（「触るな」ではなく「CPRは不要、呼吸できるよう空間を」）</li>
+  </ol>
+  <h3>プリント：2b. 12語と定義のマッチング <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w8p2">答えを全部表示</button><button type="button" data-unreveal="w8p2">全部隠す</button></div>
+  <p class="note2">品詞ごと：動詞 bleed / faint / hit / swallow / vomit、形容詞 conscious / unconscious / swollen / pale、名詞 wound / heart attack / symptom。</p>
+  <ol class="fill" data-group="w8p2">
+    <li><b class="bl">wound</b> = an injury on your skin, usually serious and with blood</li>
+    <li><b class="bl">swollen</b> = when an area of your body gets bigger as a result of an injury or an illness</li>
+    <li><b class="bl">vomit</b> = when food comes up from your stomach and out through your mouth because you are ill</li>
+    <li><b class="bl">conscious</b> = awake and able to see, hear, and think</li>
+    <li><b class="bl">symptom</b> = a sign that someone has an illness</li>
+    <li><b class="bl">pale</b> = when a person's skin is a lighter colour than usual because they are ill, shocked, or worried</li>
+    <li><b class="bl">bleed</b> = to have blood flowing from your body, for example from a cut in your skin</li>
+    <li><b class="bl">unconscious</b> = in a condition similar to sleep in which you do not see, feel, or think</li>
+    <li><b class="bl">hit</b> = to move quickly onto an object or surface, touching it with force</li>
+    <li><b class="bl">heart attack</b> = when someone suddenly has a lot of pain in their chest and their heart stops working</li>
+    <li><b class="bl">faint</b> = to suddenly become unconscious for a short time, and usually fall to the ground</li>
+    <li><b class="bl">swallow</b> = to make food or drink go from your mouth down through your throat and into your stomach</li>
+  </ol>
+  <h3>プリント：3. Language in Use（前のタスクの単語で1語補充） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w8p3">答えを全部表示</button><button type="button" data-unreveal="w8p3">全部隠す</button></div>
+  <p class="note2">プリントは空欄のまま。文の意味から決めた答え。</p>
+  <ol class="fill" data-group="w8p3">
+    <li>In hot weather, it's important to wear a hat, clothes and sun cream. That way, the sun can't burn your <b class="bl">skin</b>.（face も可）</li>
+    <li>If you have a pain in your <b class="bl">chest</b>, it doesn't always mean that you are having a heart attack!</li>
+    <li>If you're feeling extremely nervous, it's important to <b class="bl">breathe</b> slowly and try to take in as much air as you can.</li>
+    <li>Yesterday, I hit my finger against the wall. Now my finger is completely <b class="bl">swollen</b> – it's so big!</li>
+    <li>After you have an operation, it's important to wash the <b class="bl">wound</b> until your skin returns to normal.</li>
+    <li>The last time that I fainted, I was completely <b class="bl">unconscious</b> for about a minute.</li>
+    <li>If a person is having a heart attack, a common <b class="bl">symptom</b> is to feel pain in the left arm.</li>
+    <li>Mike can't eat some types of fish because they make him have an <b class="bl">allergic</b> reaction.</li>
+  </ol>
+  <h3>プリント：文法：Past Simple と Past Continuous <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w8p4">答えを全部表示</button><button type="button" data-unreveal="w8p4">全部隠す</button></div>
+  <p class="note2">本文の3文：I <u>was cutting</u> some vegetables and I <b>cut</b> my hand! / We <u>were eating</u> lunch. And suddenly, she <b>stopped</b> talking and <b>fell</b> on the floor. / My child <u>was playing</u> in the kitchen and she <b>swallowed</b> some washing powder.（下線＝過去進行形、太字＝過去形）</p>
+  <ol class="fill" data-group="w8p4">
+    <li>The <b class="bl">Past Continuous</b> describes an action or situation which was in progress in the past.（その時〜していた）</li>
+    <li>The <b class="bl">Past Simple</b> describes an action in the past which interrupted another action or situation.（割り込んできた出来事）</li>
+    <li>例：Maria <b class="bl">was playing</b> football when she <b class="bl">injured</b> her leg.</li>
+    <li>例：Ahmed <b class="bl">was cooking</b> dinner when he <b class="bl">started</b> to bleed.</li>
+    <li>例：The man <b class="bl">was waiting</b> for the bus when he <b class="bl">fainted</b>!</li>
+  </ol>
+  <h3>フォーム形式の練習（14問） <span class="cat">選択式</span></h3>
+  <p class="note2">中間の Google フォームと同じ形の選択問題。選ぶとすぐ正誤が出る。<button type="button" class="btn" data-mcreset>やり直す</button></p>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q1</span><span class="en">Match the description to the word that defines best - a sign that someone has an illness</span></p><div class="mo"><button type="button"><i></i><span>wound</span></button><button type="button"><i></i><span>symptom</span></button><button type="button"><i></i><span>swollen</span></button><button type="button"><i></i><span>pale</span></button><button type="button"><i></i><span>vomit</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q2</span><span class="en">Match the description to the word that defines best - awake and able to see, hear, and think</span></p><div class="mo"><button type="button"><i></i><span>conscious</span></button><button type="button"><i></i><span>unconscious</span></button><button type="button"><i></i><span>pale</span></button><button type="button"><i></i><span>swollen</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q3</span><span class="en">Match the description to the word that defines best - to suddenly become unconscious for a short time, and usually fall to the ground</span></p><div class="mo"><button type="button"><i></i><span>hit</span></button><button type="button"><i></i><span>faint</span></button><button type="button"><i></i><span>swallow</span></button><button type="button"><i></i><span>bleed</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q4</span><span class="en">Choose the word that completes the sentence. "Is your hand ______?" "Yes, there's a lot of blood!"</span></p><div class="mo"><button type="button"><i></i><span>bleeding</span></button><button type="button"><i></i><span>swallowing</span></button><button type="button"><i></i><span>vomiting</span></button><button type="button"><i></i><span>fainting</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q5</span><span class="en">In Conversation 1, how big is the wound?</span></p><div class="mo"><button type="button"><i></i><span>About one centimetre long and two centimetres deep</span></button><button type="button"><i></i><span>About two centimetres long and one centimetre deep</span></button><button type="button"><i></i><span>About two centimetres long and two centimetres deep</span></button><button type="button"><i></i><span>It isn't a big wound.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q6</span><span class="en">The operator tells the caller in Conversation 2 to put her sister in the recovery position. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>make sure she's lying on her right side, with her left arm under her head.</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q7</span><span class="en">In Conversation 2, the sister hit her head when she fell. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>Did she hit her head? — No.</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q8</span><span class="en">What did the daughter swallow in Conversation 3?</span></p><div class="mo"><button type="button"><i></i><span>some bad food</span></button><button type="button"><i></i><span>some washing powder</span></button><button type="button"><i></i><span>some medicine</span></button><button type="button"><i></i><span>some hot tea</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q9</span><span class="en">Why is the caller in Conversation 3 worried about an allergic reaction?</span></p><div class="mo"><button type="button"><i></i><span>Her daughter's face is swollen.</span></button><button type="button"><i></i><span>Her daughter is unconscious.</span></button><button type="button"><i></i><span>Her daughter's neck is a little red.</span></button><button type="button"><i></i><span>Her daughter is vomiting.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q10</span><span class="en">What does the operator tell the caller in Conversation 3 to do first?</span></p><div class="mo"><button type="button"><i></i><span>Make her vomit.</span></button><button type="button"><i></i><span>Give her a glass of water to drink slowly.</span></button><button type="button"><i></i><span>Start CPR.</span></button><button type="button"><i></i><span>Put her in the recovery position.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q11</span><span class="en">Why does the operator say there is no need for CPR in Conversation 4?</span></p><div class="mo"><button type="button"><i></i><span>The friend is conscious and the ambulance will arrive in two minutes.</span></button><button type="button"><i></i><span>The caller doesn't know how to do CPR.</span></button><button type="button"><i></i><span>It isn't a heart attack.</span></button><button type="button"><i></i><span>The friend is not breathing.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q12</span><span class="en">Choose the correct tense. "We ______ lunch. And suddenly she stopped talking."</span></p><div class="mo"><button type="button"><i></i><span>ate</span></button><button type="button"><i></i><span>were eating</span></button><button type="button"><i></i><span>are eating</span></button><button type="button"><i></i><span>have eaten</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>途中だった動作＝Past Continuous</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q13</span><span class="en">Choose the correct tense. "I was cutting some vegetables and I ______ my hand!"</span></p><div class="mo"><button type="button"><i></i><span>was cutting</span></button><button type="button"><i></i><span>cut</span></button><button type="button"><i></i><span>am cutting</span></button><button type="button"><i></i><span>cuts</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>割り込んだ出来事＝Past Simple</p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q14</span><span class="en">What does CPR stand for?</span></p><div class="mo"><button type="button"><i></i><span>cardiopulmonary resuscitation</span></button><button type="button"><i></i><span>chest pain relief</span></button><button type="button"><i></i><span>central patient recovery</span></button><button type="button"><i></i><span>careful patient response</span></button></div><p class="mfb" hidden></p></div>
+  <h3>記述：1文以上で答える <span class="cat">記述</span></h3>
+  <p class="note2">中間では「Answer in at least one complete sentence or phrase.」の形で出た。主語と動詞のある文で、理由（because …）までつけると安心。</p>
+  <div class="ex"><div class="q"><span class="no">W1</span><span class="en">What should you do if you touch something hot and burn your finger?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">I should put my finger under cold water for a few minutes.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W2</span><span class="en">What should you do if you cut your finger when you're cooking?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">I should wash it, put a clean cloth on the wound and push down to stop the bleeding.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W3</span><span class="en">In your country, what phone number do people call if they need an ambulance?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">In Japan, people call 119 if they need an ambulance.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W4</span><span class="en">Describe a time when you injured yourself.</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">When I was ten, I fell off my bike and injured my leg. It was swollen for a week.</span></div></details></div>
+</section>
+
+<section class="tab" id="w9" data-title="Week 9 The environment" data-short="Week 9" data-src="Environment">
+  <h2>Week 9 — Language for … the environment</h2>
+  <p class="srcline">出典：Week 9 assignment - Language for … the environment</p>
+  <h3>ピックアップ単語 <span class="cat">単語</span></h3>
+  <div class="ctrl"><button type="button" data-hide="vw9" aria-pressed="false">意味を隠す</button></div>
+  <div class="tw"><table class="vocab" id="vw9">
+    <tr><th>英語</th><th>意味</th><th class="ex">本文・プリントでの使われ方</th></tr>
+    <tr data-w="w9"><td>recycle</td><td class="ja">リサイクルする</td><td class="ex">Do you recycle your rubbish?</td></tr>
+    <tr data-w="w9"><td>rubbish</td><td class="ja">ごみ（イギリス英語。米 = trash, garbage）</td><td class="ex">recycle your rubbish</td></tr>
+    <tr data-w="w9"><td>compost</td><td class="ja">（生ごみを）堆肥にする</td><td class="ex">Do you compost your food waste?</td></tr>
+    <tr data-w="w9"><td>food waste</td><td class="ja">生ごみ、食品ロス</td><td class="ex">separate out my typical food waste from paper</td></tr>
+    <tr data-w="w9"><td>separate out</td><td class="ja">分別する、分ける</td><td class="ex">I separate out my typical food waste</td></tr>
+    <tr data-w="w9"><td>bin</td><td class="ja">ごみ箱</td><td class="ex">there's just one bin for recycling</td></tr>
+    <tr data-w="w9"><td>general waste</td><td class="ja">一般ごみ（燃えるごみなど）</td><td class="ex">a separate bin for your recycling products to your general waste</td></tr>
+    <tr data-w="w9"><td>first-floor flat</td><td class="ja">（英）2階のアパートの部屋</td><td class="ex">I live in a first-floor flat</td></tr>
+    <tr data-w="w9"><td>block of flats</td><td class="ja">集合住宅、マンションの建物</td><td class="ex">In the block of flats where I live</td></tr>
+    <tr data-w="w9"><td>provision</td><td class="ja">設備、用意（そのための仕組み）</td><td class="ex">there's no provision for that</td></tr>
+    <tr data-w="w9"><td>promote</td><td class="ja">促進する、推進する（= encourage）</td><td class="ex">particularly good at promoting recycling</td></tr>
+    <tr data-w="w9"><td>straightforward</td><td class="ja">わかりやすい、簡単な（= easy）</td><td class="ex">relatively straightforward and simple</td></tr>
+    <tr data-w="w9"><td>ecological footprint</td><td class="ja">エコロジカル・フットプリント（生活が環境にかける負荷）</td><td class="ex">think about your ecological footprint</td></tr>
+    <tr data-w="w9"><td>public transport</td><td class="ja">公共交通機関</td><td class="ex">I use public transport</td></tr>
+    <tr data-w="w9"><td>packaging</td><td class="ja">包装、梱包材</td><td class="ex">a huge amount of packaging</td></tr>
+    <tr data-w="w9"><td>reduce</td><td class="ja">減らす</td><td class="ex">do a bit more to reduce that</td></tr>
+    <tr data-w="w9"><td>debate</td><td class="ja">議論（= discussion）</td><td class="ex">the whole debate around the amount of plastic</td></tr>
+    <tr data-w="w9"><td>local council</td><td class="ja">地方自治体（英）</td><td class="ex">local councils in the UK need to step up</td></tr>
+    <tr data-w="w9"><td>step up</td><td class="ja">（もっと）積極的に取り組む</td><td class="ex">need to step up</td></tr>
+    <tr data-w="w9"><td>mindful of</td><td class="ja">〜に気を配る、〜を意識する</td><td class="ex">be more mindful of their recycling policies</td></tr>
+    <tr data-w="w9"><td>policy</td><td class="ja">方針、政策（= plan）</td><td class="ex">recycling policies</td></tr>
+    <tr data-w="w9"><td>combined effort</td><td class="ja">協力（みんなで取り組むこと）</td><td class="ex">it needs to be a combined effort</td></tr>
+    <tr data-w="w9"><td>throwaway</td><td class="ja">使い捨ての</td><td class="ex">continual throwaway plastic</td></tr>
+    <tr data-w="w9"><td>mitigate</td><td class="ja">和らげる、軽減する（= reduce）</td><td class="ex">mitigate any of the negative effects</td></tr>
+    <tr data-w="w9"><td>impact</td><td class="ja">影響（= effect）</td><td class="ex">the impact of throwing that away</td></tr>
+    <tr data-w="w9"><td>greener</td><td class="ja">より環境にやさしい</td><td class="ex">trying to be much greener</td></tr>
+    <tr data-w="w9"><td>landfill site</td><td class="ja">ごみ埋立地</td><td class="ex">dumped in the local landfill site</td></tr>
+    <tr data-w="w9"><td>global warming</td><td class="ja">地球温暖化</td><td class="ex">a major cause of global warming</td></tr>
+    <tr data-w="w9"><td>renewable energy</td><td class="ja">再生可能エネルギー</td><td class="ex">renewable energy such as wind and solar power</td></tr>
+    <tr data-w="w9"><td>household waste</td><td class="ja">家庭ごみ</td><td class="ex">recycling almost all of our household waste</td></tr>
+    <tr data-w="w9"><td>ozone layer</td><td class="ja">オゾン層</td><td class="ex">holes to appear in the ozone layer</td></tr>
+    <tr data-w="w9"><td>climate change</td><td class="ja">気候変動</td><td class="ex">global warming / climate change</td></tr>
+    <tr data-w="w9"><td>natural resources</td><td class="ja">天然資源</td><td class="ex">Wood, oil and other natural resources</td></tr>
+    <tr data-w="w9"><td>petrol</td><td class="ja">ガソリン（英。米 = gas）</td><td class="ex">has to buy petrol regularly</td></tr>
+  </table></div>
+  <h3>長文①：Derek と Lizzie の会話（環境のために何をしてる？） <span class="cat">長文</span></h3>
+  <div class="passage">
+    <h4>1. Do you recycle your rubbish?</h4>
+    <p><span class="sp">Derek</span>I do try. I <mark>separate out</mark> my typical <mark>food waste</mark> from paper, and that sort of thing.</p>
+    <p><span class="sp">Lizzie</span>I try to recycle as much as I can, but sometimes it's confusing about what can be recycled and what can't be recycled. But, mainly plastics and glass, yeah.</p>
+    <h4>2. Are you happy with what you're doing or could you do more?</h4>
+    <p><span class="sp">Lizzie</span>I'm quite happy with what I do. When I go to the supermarket I try not to take those little plastic bags if you're selecting fruit and vegetables, I try not to use them.</p>
+    <h4>3. Do you 'compost' your food waste?</h4>
+    <p><span class="sp">Derek</span>The short answer is no. I think it might be easier if you're, say, living in a house with a garden – I live in a <mark>first-floor flat</mark>, so I think that's not the ideal environment for composting. I don't think my neighbours would particularly like me for that!</p>
+    <p><span class="sp">Lizzie</span>I don't compost my food waste. There's nowhere to do it.</p>
+    <h4>4. Where you live, is it easy or difficult to recycle?</h4>
+    <p><span class="sp">Derek</span>I think it's difficult. In the <mark>block of flats</mark> where I live there's just one <mark>bin</mark> for recycling and everything goes in that. I think it should be separated out, but there's no <mark>provision</mark> for that. I don't think the area where I live is particularly good at <mark>promoting</mark> recycling.</p>
+    <p><span class="sp">Lizzie</span>I think on the surface it's quite easy to recycle. You've got a separate bin for your recycling products to your <mark>general waste</mark>, so from that aspect it's relatively <mark>straightforward</mark> and simple.</p>
+    <h4>5. Do you ever think about your ecological footprint? Does this affect what you buy? Or what you do?</h4>
+    <p><span class="sp">Derek</span>I do think about it, yes. I think about it in terms of travelling into work – I use <mark>public transport</mark>. I like to walk, so I would probably walk rather than, say, take a taxi or something like that. I think companies can do a lot to try and help us, as well. And I'm thinking about some companies who when they do send you products that you've bought online there's a huge amount of <mark>packaging</mark>. I think they could do a bit more to reduce that.</p>
+    <p><span class="sp">Lizzie</span>I certainly don't make big life changes, so for example I will continue to travel by plane, but I do think about it on an everyday scale. I try not to waste food, for example. I try not to take loads of plastic bags at a supermarket. I try not to waste water. I try not to do all of those things.</p>
+    <h4>6. Do you think attitudes to recycling are changing, and why? Are we doing enough?</h4>
+    <p><span class="sp">Derek</span>I think attitudes are changing. There's the whole <mark>debate</mark> around the amount of plastic that ends up in the oceans now as well, and there's a lot being said about that. There's a lot still to be done, though, I think. Like, <mark>local councils</mark> in the UK need to <mark>step up</mark> and be more <mark>mindful of</mark> their recycling <mark>policies</mark> and helping residents to recycle better. So it needs to be a <mark>combined effort</mark>. I think people are more concerned about it and trying to do more about it, but we need help.</p>
+    <p><span class="sp">Lizzie</span>I think there are lots of things that are happening, we've got the revolution against coffee cups and continual <mark>throwaway</mark> plastic that's used everyday. But it will, I think, obviously take a long time to kind of <mark>mitigate</mark> any of the negative effects that we've seen over the previous years where we've happily used plastic and not really thought about the <mark>impact</mark> of throwing that away every day.</p>
+    <h4>長文②：Sylvia と Beth のコメント</h4>
+    <p><span class="sp">Sylvia</span>I love going on holiday abroad, and all that stuff about climate change is not going to stop me buying cheap flights. There's also no way I would cycle or walk to work – I live quite near to the office but a five-minute journey by car is so much quicker and more convenient. I also buy exactly what I want from the supermarket. I really enjoy cooking, so I just get the things I need, whatever the time of year – the fact that a vegetable travelled right across the world really doesn't worry me. I do my best to recycle stuff but, I have to be honest, sometimes I'm lazy and things end up in the bin. One thing I really must do though is stop leaving lights on everywhere ...</p>
+    <p><span class="sp">Beth</span>My flatmate and I are trying to be much <mark>greener</mark>. We're throwing much less food and rubbish away and trying to recycle and reuse as much as possible. We're also trying to remember to switch lights and our laptops off when we're not using them, which saves us money, too! When I go to the supermarket, I try not to use plastic bags and I've started to think a bit more carefully about packaging and where food comes from. It's too far for me to walk to work, so I usually cycle, and if the weather is bad I get the bus – in fact I'm thinking of selling my car because I don't use it very much these days.</p>
+  </div>
+  <details class="ja"><summary>和訳を見る</summary><div>
+    <p><b>1. ごみをリサイクルしてる？</b>　Derek：努力はしてる。いつもの生ごみを紙なんかと分けてる。<br>Lizzie：できるだけリサイクルしようとしてるけど、何がリサイクルできて何ができないのか、ときどき混乱する。でも主にプラスチックとガラスかな。</p>
+    <p><b>2. 今やってることに満足？もっとできる？</b>　Lizzie：今やってることにはわりと満足してる。スーパーで果物や野菜を選ぶときの小さいポリ袋は取らないようにしてる、使わないようにしてるの。</p>
+    <p><b>3. 生ごみを堆肥にしてる？</b>　Derek：ひとことで言うと、してない。庭つきの家に住んでいれば楽かもしれないけど、僕は2階のフラット（英国の first floor ＝日本の2階）に住んでいるから、堆肥づくりに理想的な環境じゃない。近所の人もそれをあまり喜ばないと思う！<br>Lizzie：生ごみは堆肥にしてない。する場所がないから。</p>
+    <p><b>4. 住んでいる所ではリサイクルは簡単？難しい？</b>　Derek：難しいと思う。僕の住む集合住宅にはリサイクル用のごみ箱が1つしかなくて、全部そこに入れる。分別すべきだと思うけど、そのための設備がない。僕の住む地域はリサイクルの推進があまり上手じゃないと思う。<br>Lizzie：表面上はわりと簡単だと思う。リサイクル用と一般ごみ用で別々のごみ箱があるから、その点では比較的わかりやすくて簡単。</p>
+    <p><b>5. 自分のエコロジカル・フットプリントを考える？買う物ややることに影響する？</b>　Derek：考えるよ。通勤については公共交通機関を使ってる。歩くのが好きだから、タクシーに乗るより歩くと思う。企業も僕たちを助けるためにできることがたくさんあると思う。ネットで買った物を送ってくるとき、ものすごい量の梱包材がついてくる会社のことを考えてるんだけど。それを減らすためにもう少し何かできると思う。<br>Lizzie：確かに生活を大きく変えたりはしていない。たとえばこれからも飛行機で旅行する。でも日常の範囲では考えてる。食べ物を無駄にしないようにしてるし、スーパーでポリ袋を大量に取らないようにしてる。水を無駄にしないようにしてる。そういうことは全部しないようにしてる。</p>
+    <p><b>6. リサイクルへの意識は変わってきてる？なぜ？十分やれてる？</b>　Derek：意識は変わってきてると思う。今は海に流れ着くプラスチックの量をめぐる議論もあって、それについていろいろ言われている。でもまだやるべきことはたくさんあると思う。たとえばイギリスの自治体はもっと積極的に取り組んで、リサイクル方針にもっと気を配り、住民がうまくリサイクルできるよう手助けする必要がある。だからみんなで協力して取り組む必要がある。人々の関心は高まってもっと何かしようとしてるけど、助けが必要だ。<br>Lizzie：いろんなことが起きてると思う。コーヒーカップや毎日使われる使い捨てプラスチックに反対する革命みたいな動きもある。でも、これまでの何年もの間、気楽にプラスチックを使い、毎日それを捨てる影響をあまり考えてこなかったことによる悪い影響を和らげるには、当然長い時間がかかると思う。</p>
+    <p><b>Sylvia と Beth</b>　Sylvia：海外旅行が大好きで、気候変動の話があっても安い航空券を買うのはやめない。自転車や徒歩で通勤するなんてありえない。会社のかなり近くに住んでるけど、車で5分の方がずっと速くて便利。スーパーでは欲しい物をそのまま買う。料理が大好きだから、季節に関係なく必要な物を買う。野菜が世界の反対側から運ばれてきたことなんて全然気にならない。リサイクルは頑張ってるけど、正直言うと面倒になって結局ごみ箱行きになることもある。でも本当にやらなきゃいけないのは、あちこちの電気をつけっぱなしにするのをやめること……<br>Beth：ルームメイトと私は、もっと環境にやさしくしようとしてる。捨てる食べ物やごみをずっと減らして、できるだけリサイクル・再利用しようとしてる。使ってないときは電気やノートパソコンを消すように心がけていて、お金の節約にもなる！スーパーではポリ袋を使わないようにしていて、包装や食べ物の産地についても少し慎重に考えるようになった。職場まで歩くには遠すぎるから普段は自転車で、天気が悪いときはバス。実は最近あまり使わないから車を売ろうかと思ってる。</p>
+  </div></details>
+  <h3>プリント：Earth Day の調べ学習（参考） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w9p0">答えを全部表示</button><button type="button" data-unreveal="w9p0">全部隠す</button></div>
+  <p class="note2">自分で調べた内容。試験でこのまま問われるかは不明。</p>
+  <ol class="fill" data-group="w9p0">
+    <li>Earth Day is on <b class="bl">April 22</b> every year.</li>
+    <li>The first Earth Day was in <b class="bl">1970</b>, in the United States.</li>
+  </ol>
+  <h3>プリント：True / False（Derek と Lizzie） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w9p1">答えを全部表示</button><button type="button" data-unreveal="w9p1">全部隠す</button></div>
+  <p class="note2">What do neither of them do? → <b class="bl">Neither of them composts their food waste.</b>（2人とも生ごみを堆肥にしていない）</p>
+  <ol class="fill" data-group="w9p1">
+    <li>Lizzie is sometimes unsure about what can and can't be recycled. → <b class="bl">T</b>（sometimes it's confusing）</li>
+    <li>Derek lives in a house with a garden. → <b class="bl">F</b>（first-floor flat）</li>
+    <li>Derek and Lizzie both think recycling is easy where they live. → <b class="bl">F</b>（Derek は difficult）</li>
+    <li>Derek drives to work. → <b class="bl">F</b>（public transport / walk）</li>
+    <li>Lizzie will book flights in the future. → <b class="bl">T</b>（I will continue to travel by plane）</li>
+    <li>Derek thinks that local governments should do more to help people recycle. → <b class="bl">T</b>（local councils need to step up）</li>
+    <li>Lizzie thinks that the effects of plastic pollution can be dealt with quickly. → <b class="bl">F</b>（take a long time to mitigate）</li>
+  </ol>
+  <h3>プリント：本文スキャン：空欄の語を埋める <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w9p2">答えを全部表示</button><button type="button" data-unreveal="w9p2">全部隠す</button></div>
+  <ol class="fill" data-group="w9p2">
+    <li>Derek: 'I separate out my typical <b class="bl">food waste</b> from paper, and that sort of thing.'</li>
+    <li>Lizzie: 'When I go to the supermarket I try not to take those little <b class="bl">plastic bags</b> …'</li>
+    <li>Derek: '... there's just one <b class="bl">bin</b> for recycling and everything goes in that.'</li>
+    <li>Lizzie: 'You've got a separate bin for your recycling products to your <b class="bl">general waste</b>.'</li>
+    <li>Derek: '... when they do send you products that you've bought online there's a huge amount of <b class="bl">packaging</b>.'</li>
+    <li>Lizzie: '... we've happily used plastic and not really thought about the <b class="bl">impact</b> of throwing that away every day.'</li>
+  </ol>
+  <h3>プリント：似た意味の語のマッチング <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w9p3">答えを全部表示</button><button type="button" data-unreveal="w9p3">全部隠す</button></div>
+  <ol class="fill" data-group="w9p3">
+    <li>promote = <b class="bl">encourage</b></li>
+    <li>straightforward = <b class="bl">easy</b></li>
+    <li>debate = <b class="bl">discussion</b></li>
+    <li>policy = <b class="bl">plan</b></li>
+    <li>mitigate = <b class="bl">reduce</b></li>
+    <li>impact = <b class="bl">effect</b></li>
+  </ol>
+  <h3>プリント：Beth か Sylvia か <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w9p4">答えを全部表示</button><button type="button" data-unreveal="w9p4">全部隠す</button></div>
+  <p class="note2">Who has the biggest environmental footprint? → <b class="bl">Sylvia</b></p>
+  <ol class="fill" data-group="w9p4">
+    <li><b class="bl">Sylvia</b> has to buy petrol regularly.（5分でも車通勤）</li>
+    <li><b class="bl">Beth</b> has reduced her electricity bill.（電気を消して saves us money）</li>
+    <li><b class="bl">Beth</b> takes her own shopping bags to the supermarket.（ポリ袋を使わない）</li>
+    <li><b class="bl">Beth</b> often uses public transport.（天気が悪いとバス）</li>
+    <li><b class="bl">Sylvia</b> thinks that air travel is more important than the environment.（安い航空券はやめない）</li>
+    <li><b class="bl">Sylvia</b> buys vegetables that are grown in other countries.（世界の反対側から来た野菜も気にしない）</li>
+    <li><b class="bl">Beth</b> doesn't usually throw reusable things, like plastic bottles, away.（recycle and reuse）</li>
+  </ol>
+  <h3>プリント：環境のフレーズ（2語の組み合わせ） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w9p5">答えを全部表示</button><button type="button" data-unreveal="w9p5">全部隠す</button></div>
+  <ol class="fill" data-group="w9p5">
+    <li>landfill → <b class="bl">site</b></li>
+    <li>global → <b class="bl">warming</b></li>
+    <li>renewable → <b class="bl">energy</b></li>
+    <li>household → <b class="bl">waste</b></li>
+    <li>ozone → <b class="bl">layer</b></li>
+    <li>climate → <b class="bl">change</b></li>
+    <li>natural → <b class="bl">resources</b></li>
+  </ol>
+  <h3>プリント：フレーズで文を完成 <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w9p6">答えを全部表示</button><button type="button" data-unreveal="w9p6">全部隠す</button></div>
+  <p class="note2">6は2通り正解。</p>
+  <ol class="fill" data-group="w9p6">
+    <li>More than 80 per cent of the city's plastics, paper and general rubbish is still dumped in the local <b class="bl">landfill site</b>.</li>
+    <li>We've made a real effort to be more green and are now recycling almost all of our <b class="bl">household waste</b>.</li>
+    <li>Wood, oil and other <b class="bl">natural resources</b> are rapidly running out and cannot easily be replaced.</li>
+    <li>Could <b class="bl">renewable energy</b> such as wind and solar power be the solution to the problem?</li>
+    <li>Pollution in the air has caused holes to appear in the <b class="bl">ozone layer</b>.</li>
+    <li>Scientists universally agree that carbon dioxide pollution is a major cause of <b class="bl">global warming / climate change</b>.</li>
+  </ol>
+  <h3>フォーム形式の練習（14問） <span class="cat">選択式</span></h3>
+  <p class="note2">中間の Google フォームと同じ形の選択問題。選ぶとすぐ正誤が出る。<button type="button" class="btn" data-mcreset>やり直す</button></p>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q1</span><span class="en">Neither Derek nor Lizzie ______ their food waste.</span></p><div class="mo"><button type="button"><i></i><span>recycles</span></button><button type="button"><i></i><span>composts</span></button><button type="button"><i></i><span>separates</span></button><button type="button"><i></i><span>throws</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q2</span><span class="en">Why doesn't Derek compost his food waste?</span></p><div class="mo"><button type="button"><i></i><span>He lives in a first-floor flat, not a house with a garden.</span></button><button type="button"><i></i><span>He thinks composting is not useful.</span></button><button type="button"><i></i><span>His local council doesn't allow it.</span></button><button type="button"><i></i><span>He doesn't produce food waste.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q3</span><span class="en">Derek thinks it is easy to recycle where he lives. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>I think it's difficult. ... just one bin for recycling</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q4</span><span class="en">What does Lizzie mainly recycle?</span></p><div class="mo"><button type="button"><i></i><span>paper and food waste</span></button><button type="button"><i></i><span>plastics and glass</span></button><button type="button"><i></i><span>coffee cups</span></button><button type="button"><i></i><span>cans and bottles</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q5</span><span class="en">How does Derek travel into work?</span></p><div class="mo"><button type="button"><i></i><span>by car</span></button><button type="button"><i></i><span>by taxi</span></button><button type="button"><i></i><span>by public transport</span></button><button type="button"><i></i><span>by plane</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q6</span><span class="en">What does Derek think companies could do?</span></p><div class="mo"><button type="button"><i></i><span>Use more plastic bags.</span></button><button type="button"><i></i><span>Reduce the packaging of products sold online.</span></button><button type="button"><i></i><span>Build more landfill sites.</span></button><button type="button"><i></i><span>Stop selling online.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q7</span><span class="en">Find the word with a similar meaning: mitigate</span></p><div class="mo"><button type="button"><i></i><span>plan</span></button><button type="button"><i></i><span>encourage</span></button><button type="button"><i></i><span>reduce</span></button><button type="button"><i></i><span>effect</span></button><button type="button"><i></i><span>easy</span></button><button type="button"><i></i><span>discussion</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="4"><p class="mq"><span class="no">Q8</span><span class="en">Find the word with a similar meaning: straightforward</span></p><div class="mo"><button type="button"><i></i><span>plan</span></button><button type="button"><i></i><span>encourage</span></button><button type="button"><i></i><span>reduce</span></button><button type="button"><i></i><span>effect</span></button><button type="button"><i></i><span>easy</span></button><button type="button"><i></i><span>discussion</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q9</span><span class="en">Find the word with a similar meaning: policy</span></p><div class="mo"><button type="button"><i></i><span>plan</span></button><button type="button"><i></i><span>encourage</span></button><button type="button"><i></i><span>reduce</span></button><button type="button"><i></i><span>effect</span></button><button type="button"><i></i><span>easy</span></button><button type="button"><i></i><span>discussion</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q10</span><span class="en">Pick the best match for the following word. ozone ~</span></p><div class="mo"><button type="button"><i></i><span>site</span></button><button type="button"><i></i><span>layer</span></button><button type="button"><i></i><span>energy</span></button><button type="button"><i></i><span>waste</span></button><button type="button"><i></i><span>resources</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q11</span><span class="en">Pick the best match for the following word. renewable ~</span></p><div class="mo"><button type="button"><i></i><span>site</span></button><button type="button"><i></i><span>layer</span></button><button type="button"><i></i><span>energy</span></button><button type="button"><i></i><span>warming</span></button><button type="button"><i></i><span>change</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q12</span><span class="en">Who often uses public transport?</span></p><div class="mo"><button type="button"><i></i><span>Beth</span></button><button type="button"><i></i><span>Sylvia</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>if the weather is bad I get the bus</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q13</span><span class="en">Who thinks that air travel is more important than the environment?</span></p><div class="mo"><button type="button"><i></i><span>Beth</span></button><button type="button"><i></i><span>Sylvia</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>climate change is not going to stop me buying cheap flights</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q14</span><span class="en">Why is Beth thinking of selling her car?</span></p><div class="mo"><button type="button"><i></i><span>It is too expensive.</span></button><button type="button"><i></i><span>She doesn't use it very much these days.</span></button><button type="button"><i></i><span>It uses too much petrol.</span></button><button type="button"><i></i><span>Her flatmate has a car.</span></button></div><p class="mfb" hidden></p></div>
+  <h3>記述：1文以上で答える <span class="cat">記述</span></h3>
+  <p class="note2">中間では「Answer in at least one complete sentence or phrase.」の形で出た。主語と動詞のある文で、理由（because …）までつけると安心。</p>
+  <div class="ex"><div class="q"><span class="no">W1</span><span class="en">Do you recycle your rubbish? If yes, what do you recycle?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">Yes, I do. I recycle plastic bottles, cans and paper.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W2</span><span class="en">Do you compost your food waste? If no, why not?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">No, I don't, because I live in a small flat and there's nowhere to do it.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W3</span><span class="en">Where you live, is it easy or difficult to recycle?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">It's easy, because there are separate bins for burnable rubbish, plastic and cans.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W4</span><span class="en">Do you think we're doing enough to protect the environment?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">No, I don't think so. Companies should reduce plastic packaging and the government should promote renewable energy.</span></div></details></div>
+</section>
+
+<section class="tab" id="w10" data-title="Week 10 Tigers and gorillas for sale online" data-short="Week 10" data-src="Tigers">
+  <h2>Week 10 — Tigers and gorillas for sale online</h2>
+  <p class="srcline">出典：Week 10 assignment - Tigers and gorillas for sale online（The Guardian Weekly 2005 の記事）</p>
+  <h3>ピックアップ単語 <span class="cat">単語</span></h3>
+  <div class="ctrl"><button type="button" data-hide="vw10" aria-pressed="false">意味を隠す</button></div>
+  <div class="tw"><table class="vocab" id="vw10">
+    <tr><th>英語</th><th>意味</th><th class="ex">本文・プリントでの使われ方</th></tr>
+    <tr data-w="w10"><td>endangered species</td><td class="ja">絶滅危惧種</td><td class="ex">a type of animal that may soon become extinct</td></tr>
+    <tr data-w="w10"><td>primate</td><td class="ja">霊長類（サル・類人猿など）</td><td class="ex">belongs to the same group as humans</td></tr>
+    <tr data-w="w10"><td>adolescent</td><td class="ja">思春期の、まだ成獣でない</td><td class="ex">an adolescent gorilla ($8,100)</td></tr>
+    <tr data-w="w10"><td>anonymous</td><td class="ja">匿名の（名前が知られていない）</td><td class="ex">said the anonymous owner</td></tr>
+    <tr data-w="w10"><td>predominantly</td><td class="ja">主に（= mainly, mostly）</td><td class="ex">predominantly from species protected by law</td></tr>
+    <tr data-w="w10"><td>taxidermy</td><td class="ja">剥製（はくせい）術</td><td class="ex">taxidermy specimens of lions</td></tr>
+    <tr data-w="w10"><td>unperturbed</td><td class="ja">動じない、気にしない</td><td class="ex">Many seemed unperturbed</td></tr>
+    <tr data-w="w10"><td>unaware</td><td class="ja">気づいていない、知らない</td><td class="ex">unaware of the law</td></tr>
+    <tr data-w="w10"><td>supposedly</td><td class="ja">〜とされている、建前上は（as some people believe or say）</td><td class="ex">supposedly protected by law（para 1）</td></tr>
+    <tr data-w="w10"><td>exotic pet</td><td class="ja">珍しい（外国産の）ペット</td><td class="ex">sold as "exotic pets"</td></tr>
+    <tr data-w="w10"><td>investigator</td><td class="ja">調査員</td><td class="ex">wildlife crime investigators</td></tr>
+    <tr data-w="w10"><td>charity</td><td class="ja">慈善団体</td><td class="ex">an international animal charity</td></tr>
+    <tr data-w="w10"><td>rare</td><td class="ja">珍しい、まれな（↔ common）</td><td class="ex">rare and endangered animals（para 2）</td></tr>
+    <tr data-w="w10"><td>hand-reared</td><td class="ja">人の手で育てられた</td><td class="ex">a hand-reared Siberian tiger ($70,000)</td></tr>
+    <tr data-w="w10"><td>sweet-natured</td><td class="ja">性格のやさしい（↔ bad-tempered）</td><td class="ex">a "sweet-natured" two-year-old giraffe（para 2）</td></tr>
+    <tr data-w="w10"><td>bad-tempered</td><td class="ja">怒りっぽい、機嫌の悪い</td><td class="ex">He has never been bad-tempered with me.</td></tr>
+    <tr data-w="w10"><td>revolutionize</td><td class="ja">革命的に変える</td><td class="ex">The internet has revolutionized shopping</td></tr>
+    <tr data-w="w10"><td>deal in</td><td class="ja">〜を売買する、扱う</td><td class="ex">opportunities to deal in illegal wildlife</td></tr>
+    <tr data-w="w10"><td>illegal</td><td class="ja">違法な</td><td class="ex">illegal wildlife</td></tr>
+    <tr data-w="w10"><td>rival</td><td class="ja">〜に匹敵する</td><td class="ex">now rivals the arms and drug trades in scale</td></tr>
+    <tr data-w="w10"><td>specimen</td><td class="ja">標本</td><td class="ex">wild animal products and specimens</td></tr>
+    <tr data-w="w10"><td>unspecified</td><td class="ja">特定されていない（↔ specific）</td><td class="ex">an unnamed, unspecified number of items（para 4 → 実際は para 3）</td></tr>
+    <tr data-w="w10"><td>wild</td><td class="ja">野生の（↔ domestic）</td><td class="ex">wild animals for sale / wild cats</td></tr>
+    <tr data-w="w10"><td>captured</td><td class="ja">捕獲された</td><td class="ex">captured from a Southeast Asian rainforest</td></tr>
+    <tr data-w="w10"><td>prohibited</td><td class="ja">禁止された（= illegal, not permitted）</td><td class="ex">either prohibited or subject to strict controls（para 5）</td></tr>
+    <tr data-w="w10"><td>subject to strict controls</td><td class="ja">厳しい規制の対象である</td><td class="ex">Commercial trade in any primate species is ...</td></tr>
+    <tr data-w="w10"><td>to order</td><td class="ja">注文に応じて</td><td class="ex">capture an animal to order</td></tr>
+    <tr data-w="w10"><td>stuffed</td><td class="ja">剥製にされた</td><td class="ex">a stuffed polar bear</td></tr>
+    <tr data-w="w10"><td>suspiciously</td><td class="ja">怪しいほど（何かおかしいと思わせるように）</td><td class="ex">looked suspiciously fresh（para 5）</td></tr>
+    <tr data-w="w10"><td>steep decline</td><td class="ja">急激な減少（falling in number rapidly）</td><td class="ex">thousands of species are in steep decline（para 6）</td></tr>
+    <tr data-w="w10"><td>one-off</td><td class="ja">一回限りの</td><td class="ex">a one-off exotic pet</td></tr>
+    <tr data-w="w10"><td>trade in</td><td class="ja">〜の取引をする</td><td class="ex">illegal to trade in the species</td></tr>
+  </table></div>
+  <h3>長文：Tigers and gorillas for sale online（By John Vidal） <span class="cat">長文</span></h3>
+  <div class="passage">
+    <h4>Para 1</h4>
+    <p>Thousands of <mark>endangered</mark> animals <mark>supposedly</mark> protected by law are being traded openly on the internet and sold as "<mark>exotic pets</mark>", say wildlife crime <mark>investigators</mark> working with an international animal <mark>charity</mark>.</p>
+    <h4>Para 2</h4>
+    <p>An investigation of nearly 100 websites based around the world found a "shocking" selection of <mark>rare</mark> and endangered animals for sale. They included a <mark>hand-reared</mark> Siberian tiger ($70,000), an <mark>adolescent</mark> gorilla ($8,100) advertised as being in London, and other rare <mark>primates</mark>, falcons, seahorses and whole shells of turtles. One of the most expensive was a "<mark>sweet-natured</mark>" two-year-old giraffe being sold for $15,500 in the US. "He has never been <mark>bad-tempered</mark> with me. A loving home is a must," said the <mark>anonymous</mark> owner.</p>
+    <h4>Para 3</h4>
+    <p>The internet has <mark>revolutionized</mark> shopping for books, DVDs and airline tickets, but it has also opened up great opportunities to <mark>deal in</mark> <mark>illegal</mark> wildlife which, according to the United Nations, is worth billions of dollars a year and now <mark>rivals</mark> the arms and drug trades in scale. "Within one week we found over 9,000 <mark>wild</mark> animal products and <mark>specimens</mark>, and wild animals for sale, <mark>predominantly</mark> from species protected by law," says the report for the International Fund for Animal Welfare (IFAW). "More than 100 traders were identified, each advertising an unnamed, <mark>unspecified</mark> number of items," said the authors of the report.</p>
+    <h4>Para 4</h4>
+    <p>The range of live endangered animals for sale could have set up whole zoos, and the parts of dead animals found on the web would have stocked streets of Chinese pharmacies. "They included some of the world's most endangered species," the report says. "There were live Amazonian parrots, wild cats, a green turtle which the seller claimed was <mark>captured</mark> from a Southeast Asian rainforest; even a live pet lion."</p>
+    <h4>Para 5</h4>
+    <p>A total of 146 live primates were found in a week, some being advertised before they were even born. Commercial trade in any primate species is either <mark>prohibited</mark> or <mark>subject to strict controls</mark>. The gorilla for sale in London might not have actually existed, said an IFAW spokeswoman on Monday. "Possibly it was a Congo-based operation which would capture an animal <mark>to order</mark>." Guaranteed to be real, however, were the hawksbill turtle shells, shahtoosh shawls from the Tibetan antelope and <mark>taxidermy</mark> specimens of lions and peregrine falcons - the last a protected British species - which were all found, along with a <mark>stuffed</mark> polar bear that was billed as being Victorian but looked <mark>suspiciously</mark> fresh.</p>
+    <h4>Para 6</h4>
+    <p>Although thousands of species are in <mark>steep decline</mark> worldwide, quantity does not appear to be a problem for the sellers, who IFAW found ranged from individuals hoping to make money on a <mark>one-off</mark> exotic pet to professional traders who appeared to have access to a regular supply. Neither did the fact that it is illegal to <mark>trade in</mark> the species worry the sellers. Many seemed <mark>unperturbed</mark> or <mark>unaware</mark> of the law.</p>
+  </div>
+  <details class="ja"><summary>和訳を見る</summary><div>
+    <p><b>段落1</b>　法律で保護されているはずの何千頭もの絶滅危惧動物が、インターネット上で公然と取引され「エキゾチックペット」として売られている。国際的な動物保護団体と協力する野生生物犯罪の調査員たちがこう述べている。</p>
+    <p><b>段落2</b>　世界中の約100のウェブサイトを調べたところ、珍しい動物や絶滅危惧動物が「衝撃的な」品ぞろえで売りに出されていた。その中には、人の手で育てられたシベリアトラ（7万ドル）、ロンドンにいると宣伝された若いゴリラ（8,100ドル）、その他の珍しい霊長類、ハヤブサ、タツノオトシゴ、カメの甲羅まるごとが含まれていた。最も高価なものの1つは、アメリカで15,500ドルで売られていた「性格のやさしい」2歳のキリンだった。「私に機嫌を悪くしたことは一度もありません。愛情ある家庭が必須です」と匿名の飼い主は書いていた。</p>
+    <p><b>段落3</b>　インターネットは本やDVD、航空券の買い物に革命を起こしたが、違法な野生生物を売買する大きな機会も生んだ。国連によればその取引は年に数十億ドル規模で、今や武器や麻薬の取引に匹敵する規模になっている。「1週間で9,000点を超える野生動物の製品・標本、そして売りに出された野生動物を見つけた。その大部分は法律で保護された種だった」と国際動物福祉基金（IFAW）の報告書は述べる。「100を超える業者が特定され、それぞれが名前も数も明かさない品物を宣伝していた」と報告書の著者は述べた。</p>
+    <p><b>段落4</b>　売りに出ていた生きた絶滅危惧動物の種類は動物園がまるごと作れるほどで、ネット上で見つかった死んだ動物の部位は中国の薬屋の通りを埋め尽くせるほどだった。「世界で最も絶滅の危機にある種もいくつか含まれていた」と報告書は言う。「生きたアマゾンのオウム、野生のネコ科動物、売り手が東南アジアの熱帯雨林で捕まえたと主張するアオウミガメ、さらには生きたペットのライオンまでいた。」</p>
+    <p><b>段落5</b>　1週間で合計146頭の生きた霊長類が見つかり、中には生まれる前から宣伝されているものもいた。霊長類の商取引は、どの種であれ禁止されているか厳しい規制の対象である。ロンドンで売られていたゴリラは実在しなかったかもしれない、とIFAWの広報担当者は月曜日に述べた。「おそらくコンゴを拠点とする業者が、注文に応じて動物を捕獲するというものだったのでしょう。」一方で本物だと確実だったのは、タイマイの甲羅、チベットカモシカのシャトゥーシュのショール、ライオンとハヤブサ（ハヤブサはイギリスの保護種）の剥製標本で、これらがすべて見つかった。さらに、ビクトリア朝時代のものとうたわれながら怪しいほど新しく見えるホッキョクグマの剥製もあった。</p>
+    <p><b>段落6</b>　世界中で何千もの種が急激に数を減らしているにもかかわらず、売り手にとって数は問題ではないようだ。IFAWによると、売り手は一度きりの珍しいペットで稼ぎたい個人から、定期的な仕入れルートを持っているらしいプロの業者までさまざまだった。また、その種の取引が違法だという事実も売り手を悩ませてはいなかった。多くは法律を気にしていないか、知らないようだった。</p>
+  </div></details>
+  <h3>プリント：キーワードで空欄補充 <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w10p0">答えを全部表示</button><button type="button" data-unreveal="w10p0">全部隠す</button></div>
+  <ol class="fill" data-group="w10p0">
+    <li>The practice of preserving dead animals by filling their skins with material so they look as if they are still alive is called <b class="bl">taxidermy</b>.</li>
+    <li>An <b class="bl">adolescent</b> animal is one which has not yet become a fully grown adult.</li>
+    <li>If you are <b class="bl">unperturbed</b> about something, you are not worried about it at all.</li>
+    <li>If you are <b class="bl">unaware</b> of something, you don't realize that it exists or is happening.</li>
+    <li><b class="bl">Predominantly</b> is another word for 'mainly' or 'mostly'.</li>
+    <li>An <b class="bl">endangered species</b> is a type of animal that may soon become extinct.</li>
+    <li>If someone is <b class="bl">anonymous</b>, no-one knows their name.</li>
+    <li>Any animal, including monkeys and apes, which belongs to the same group as humans is known as a <b class="bl">primate</b>.</li>
+  </ol>
+  <h3>プリント：True / False <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w10p1">答えを全部表示</button><button type="button" data-unreveal="w10p1">全部隠す</button></div>
+  <ol class="fill" data-group="w10p1">
+    <li>Trading in exotic animals is legal. → <b class="bl">False</b>（illegal wildlife）</li>
+    <li>Trading in exotic animals is worth billions of dollars a year. → <b class="bl">True</b></li>
+    <li>It is possible to buy a gorilla on the internet. → <b class="bl">True</b>（an adolescent gorilla ($8,100)）</li>
+    <li>It costs around $700,000 to buy a Siberian tiger. → <b class="bl">False</b>（$70,000）</li>
+    <li>Parts of dead animals are also advertised on the internet. → <b class="bl">True</b></li>
+    <li>Most exotic animals are sold to taxidermists. → <b class="bl">False</b>（そんなことは書いていない）</li>
+  </ol>
+  <h3>プリント：本文から語を探す <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w10p2">答えを全部表示</button><button type="button" data-unreveal="w10p2">全部隠す</button></div>
+  <p class="note2">プリントの段落番号は印刷のまま（unspecified は実際には第3段落にある）。</p>
+  <ol class="fill" data-group="w10p2">
+    <li>the opposite of 'common'（para 2）→ <b class="bl">rare</b></li>
+    <li>the opposite of 'bad-tempered'（para 2）→ <b class="bl">sweet-natured</b></li>
+    <li>the same as 'illegal' or 'not permitted'（para 5）→ <b class="bl">prohibited</b></li>
+    <li>the opposite of 'specific'（para 4）→ <b class="bl">unspecified</b></li>
+    <li>the opposite of 'domestic'（para 3）→ <b class="bl">wild</b></li>
+    <li>'as some people believe or say'（para 1）→ <b class="bl">supposedly</b></li>
+    <li>'in a way that makes you think there is something wrong'（para 5）→ <b class="bl">suspiciously</b></li>
+    <li>'falling in number rapidly'（para 6）→ <b class="bl">steep decline</b></li>
+  </ol>
+  <h3>プリント：内容理解（3択） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w10p3">答えを全部表示</button><button type="button" data-unreveal="w10p3">全部隠す</button></div>
+  <ol class="fill" data-group="w10p3">
+    <li>How has the internet affected the trade in endangered animals? → <b class="bl">b. It has opened up great opportunities to dealers in illegal wildlife.</b></li>
+    <li>What was strange about the gorilla advertised as being in London? → <b class="bl">c. It probably didn't exist.</b></li>
+    <li>What types of creatures are mentioned in the text? → <b class="bl">c. mammals, birds, fish and reptiles</b>（タツノオトシゴ＝魚、カメ＝爬虫類）</li>
+    <li>What items are advertised for sale on the internet? → <b class="bl">a. live animals, parts of dead animals and stuffed animals</b></li>
+  </ol>
+  <h3>フォーム形式の練習（13問） <span class="cat">選択式</span></h3>
+  <p class="note2">中間の Google フォームと同じ形の選択問題。選ぶとすぐ正誤が出る。<button type="button" class="btn" data-mcreset>やり直す</button></p>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q1</span><span class="en">How much was the hand-reared Siberian tiger?</span></p><div class="mo"><button type="button"><i></i><span>$8,100</span></button><button type="button"><i></i><span>$15,500</span></button><button type="button"><i></i><span>$70,000</span></button><button type="button"><i></i><span>$700,000</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q2</span><span class="en">How much was the adolescent gorilla advertised as being in London?</span></p><div class="mo"><button type="button"><i></i><span>$8,100</span></button><button type="button"><i></i><span>$15,500</span></button><button type="button"><i></i><span>$70,000</span></button><button type="button"><i></i><span>$81,000</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q3</span><span class="en">Which animal was described as "sweet-natured"?</span></p><div class="mo"><button type="button"><i></i><span>a Siberian tiger</span></button><button type="button"><i></i><span>a gorilla</span></button><button type="button"><i></i><span>a two-year-old giraffe</span></button><button type="button"><i></i><span>a pet lion</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q4</span><span class="en">How many websites were investigated?</span></p><div class="mo"><button type="button"><i></i><span>nearly 10</span></button><button type="button"><i></i><span>nearly 100</span></button><button type="button"><i></i><span>over 9,000</span></button><button type="button"><i></i><span>146</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q5</span><span class="en">According to the United Nations, the illegal wildlife trade now rivals ______ in scale.</span></p><div class="mo"><button type="button"><i></i><span>the book and DVD trades</span></button><button type="button"><i></i><span>the arms and drug trades</span></button><button type="button"><i></i><span>the airline industry</span></button><button type="button"><i></i><span>Chinese pharmacies</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q6</span><span class="en">How many live primates were found in a week?</span></p><div class="mo"><button type="button"><i></i><span>100</span></button><button type="button"><i></i><span>146</span></button><button type="button"><i></i><span>9,000</span></button><button type="button"><i></i><span>15,500</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q7</span><span class="en">The stuffed polar bear was billed as Victorian, but it looked ______ fresh.</span></p><div class="mo"><button type="button"><i></i><span>supposedly</span></button><button type="button"><i></i><span>predominantly</span></button><button type="button"><i></i><span>suspiciously</span></button><button type="button"><i></i><span>anonymously</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q8</span><span class="en">If you are ______ about something, you are not worried about it at all.</span></p><div class="mo"><button type="button"><i></i><span>unaware</span></button><button type="button"><i></i><span>unperturbed</span></button><button type="button"><i></i><span>anonymous</span></button><button type="button"><i></i><span>adolescent</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q9</span><span class="en">Find the word that means the opposite of 'domestic'.</span></p><div class="mo"><button type="button"><i></i><span>rare</span></button><button type="button"><i></i><span>wild</span></button><button type="button"><i></i><span>endangered</span></button><button type="button"><i></i><span>prohibited</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q10</span><span class="en">Find the word that means 'mainly' or 'mostly'.</span></p><div class="mo"><button type="button"><i></i><span>supposedly</span></button><button type="button"><i></i><span>suspiciously</span></button><button type="button"><i></i><span>predominantly</span></button><button type="button"><i></i><span>openly</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q11</span><span class="en">Peregrine falcons are a protected British species. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>the last a protected British species</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q12</span><span class="en">The sellers were worried because trading in the species is illegal. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>Many seemed unperturbed or unaware of the law.</p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q13</span><span class="en">Who were the sellers?</span></p><div class="mo"><button type="button"><i></i><span>only professional traders</span></button><button type="button"><i></i><span>only zoos</span></button><button type="button"><i></i><span>individuals and professional traders</span></button><button type="button"><i></i><span>Chinese pharmacies</span></button></div><p class="mfb" hidden></p></div>
+  <h3>記述：1文以上で答える <span class="cat">記述</span></h3>
+  <p class="note2">中間では「Answer in at least one complete sentence or phrase.」の形で出た。主語と動詞のある文で、理由（because …）までつけると安心。</p>
+  <div class="ex"><div class="q"><span class="no">W1</span><span class="en">Do you think it is ok to sell/buy exotic or endangered animals online? What problems might this cause?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">No, I don't. It is illegal, and endangered species could become extinct.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W2</span><span class="en">Do you want to have a "special pet"? What animal would you have?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">No, I don't. I would like to have a dog because it is friendly.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W3</span><span class="en">What is your favorite wild animal? Would it be ok for you to have this animal as a pet?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">My favorite wild animal is the tiger, but it wouldn't be ok to have one as a pet because it is dangerous and endangered.</span></div></details></div>
+</section>
+
+<section class="tab" id="w11" data-title="Week 11 Shark!" data-short="Week 11" data-src="Shark">
+  <h2>Week 11 — Shark!</h2>
+  <p class="srcline">出典：Week 11 assignment - Shark!（The Guardian Weekly 2008 の記事）</p>
+  <h3>ピックアップ単語 <span class="cat">単語</span></h3>
+  <div class="ctrl"><button type="button" data-hide="vw11" aria-pressed="false">意味を隠す</button></div>
+  <div class="tw"><table class="vocab" id="vw11">
+    <tr><th>英語</th><th>意味</th><th class="ex">本文・プリントでの使われ方</th></tr>
+    <tr data-w="w11"><td>predator</td><td class="ja">捕食者（他の動物を殺して食べる動物）</td><td class="ex">A fall in numbers of predators such as sharks</td></tr>
+    <tr data-w="w11"><td>extinct</td><td class="ja">絶滅した</td><td class="ex">marine fishes that could go extinct</td></tr>
+    <tr data-w="w11"><td>endangered</td><td class="ja">絶滅の危機にある</td><td class="ex">the list of endangered species</td></tr>
+    <tr data-w="w11"><td>devastating</td><td class="ja">壊滅的な（causing a lot of harm or damage）</td><td class="ex">devastating consequences</td></tr>
+    <tr data-w="w11"><td>scallop</td><td class="ja">ホタテ貝（二枚貝）</td><td class="ex">bay scallop populations</td></tr>
+    <tr data-w="w11"><td>coalition</td><td class="ja">連合（共通の目的で協力する団体の集まり）</td><td class="ex">a coalition of 50 scientific and conservation groups</td></tr>
+    <tr data-w="w11"><td>explode</td><td class="ja">爆発的に増える</td><td class="ex">allowed populations of the sharks' prey ... to explode</td></tr>
+    <tr data-w="w11"><td>migration</td><td class="ja">（動物の）移動、回遊</td><td class="ex">hotspots where sharks gather during migrations</td></tr>
+    <tr data-w="w11"><td>conservation</td><td class="ja">（自然）保護</td><td class="ex">conservation measures such as limits on catches</td></tr>
+    <tr data-w="w11"><td>habitat</td><td class="ja">生息地</td><td class="ex">view sharks in their natural habitat</td></tr>
+    <tr data-w="w11"><td>overfishing</td><td class="ja">乱獲</td><td class="ex">overfishing and the practice of catching sharks for their fins</td></tr>
+    <tr data-w="w11"><td>fin</td><td class="ja">ひれ（フカヒレ）</td><td class="ex">Their fins are highly prized in China</td></tr>
+    <tr data-w="w11"><td>finning</td><td class="ja">フィニング（ひれだけ取って捨てる漁）</td><td class="ex">known as 'finning'</td></tr>
+    <tr data-w="w11"><td>population</td><td class="ja">（動物の）個体数</td><td class="ex">reducing shark populations rapidly</td></tr>
+    <tr data-w="w11"><td>carry on</td><td class="ja">続ける（= continue）</td><td class="ex">If we carry on the way that we are（para 2）</td></tr>
+    <tr data-w="w11"><td>mature</td><td class="ja">成熟する（大人の大きさになる）</td><td class="ex">16 years in the case of a scalloped hammerhead（para 5）</td></tr>
+    <tr data-w="w11"><td>highly prized</td><td class="ja">非常に価値が高いとされる</td><td class="ex">Their fins are highly prized in China（para 5）</td></tr>
+    <tr data-w="w11"><td>until recently</td><td class="ja">つい最近まで</td><td class="ex">Until recently only the rich ate shark fin（para 5）</td></tr>
+    <tr data-w="w11"><td>intensive fishing</td><td class="ja">集中的な（過度な）漁業</td><td class="ex">Intensive fishing has caused a 90% fall</td></tr>
+    <tr data-w="w11"><td>prey</td><td class="ja">獲物</td><td class="ex">the sharks' prey, cownose rays</td></tr>
+    <tr data-w="w11"><td>ray</td><td class="ja">エイ</td><td class="ex">cownose rays（ウシバナトビエイ）</td></tr>
+    <tr data-w="w11"><td>fishery</td><td class="ja">漁業、漁場</td><td class="ex">There was a fishery for bay scallops</td></tr>
+    <tr data-w="w11"><td>restriction</td><td class="ja">制限、規制</td><td class="ex">There are no restrictions on fishing for sharks</td></tr>
+    <tr data-w="w11"><td>resolution</td><td class="ja">決議（会議で投票される正式な提案）</td><td class="ex">a recent UN resolution（para 7）</td></tr>
+    <tr data-w="w11"><td>ban</td><td class="ja">禁止</td><td class="ex">a ban on shark finning</td></tr>
+    <tr data-w="w11"><td>wide-ranging</td><td class="ja">広範囲を回遊する（found everywhere）</td><td class="ex">these wide-ranging, fast sharks（para 7）</td></tr>
+    <tr data-w="w11"><td>enforce</td><td class="ja">（法律などを）守らせる、施行する</td><td class="ex">enforcing reserves around these areas（para 8）</td></tr>
+    <tr data-w="w11"><td>reserve</td><td class="ja">保護区</td><td class="ex">enforcing reserves</td></tr>
+    <tr data-w="w11"><td>hotspot</td><td class="ja">（集まる）重要地点</td><td class="ex">newly identified hotspots</td></tr>
+    <tr data-w="w11"><td>marine</td><td class="ja">海の</td><td class="ex">marine fishes / the local marine ecology</td></tr>
+    <tr data-w="w11"><td>consequence</td><td class="ja">結果、影響</td><td class="ex">devastating consequences</td></tr>
+  </table></div>
+  <h3>長文：Shark species face extinction amid overfishing and appetite for fins（Alok Jha, 2008） <span class="cat">長文</span></h3>
+  <div class="passage">
+    <h4>1</h4>
+    <p>Scientists are warning that <mark>overfishing</mark> and the practice of catching sharks for their <mark>fins</mark>, known as '<mark>finning</mark>', are reducing shark <mark>populations</mark> rapidly. Nine more species of shark will soon be added to the list of <mark>endangered</mark> species. The scalloped hammerhead shark, whose numbers have fallen by 99% over the past 30 years in some parts of the world, is particularly at risk and will be declared globally endangered on the World Conservation Union (IUCN) list.</p>
+    <h4>2</h4>
+    <p>"Sharks are definitely at the top of the list for <mark>marine</mark> fishes that could go <mark>extinct</mark> in our lifetimes," said Julia Baum of the Scripps Institution of Oceanography in California and a member of IUCN shark specialist group. "If we <mark>carry on</mark> the way that we are, we're looking at a really high risk of extinction for some of these shark species within the next few decades."</p>
+    <h4>3</h4>
+    <p>At the American Association for the Advancement of Science annual meeting in Boston, Baum said that in addition to the scalloped hammerhead, other shark species that will be added to the IUCN endangered list later this year are the smooth hammerhead, short-fin mako, common thresher, big-eye thresher, silky, tiger, bull and dusky. There are already 126 species of shark on the IUCN's list.</p>
+    <h4>4</h4>
+    <p>"People think that worldwide species can't become endangered because if they are threatened in one area, surely they'll be fine in another area," said Baum. "But fisheries now cover all corners of the earth and the fishing is so intensive that these species are in danger everywhere."</p>
+    <h4>5</h4>
+    <p>Recent studies have shown that all shark populations in the north-west Atlantic Ocean have fallen by an average of 50% since the early 1970s. Numbers of sharks can fall very quickly because they take a long time to <mark>mature</mark> - 16 years in the case of a scalloped hammerhead. Their fins are <mark>highly prized</mark> in China and can sell for as much as £140 a kilogram. <mark>Until recently</mark> only the rich ate shark fin in China, said Baum, but in the last 25 years the country's middle class has grown and so has the market for shark fins. <mark>Intensive fishing</mark> has caused a 90% fall in shark populations in the oceans of the world and up to 99% along the US east coast, which are some of the best-managed waters in the world, according to Baum.</p>
+    <h4>6</h4>
+    <p>A fall in numbers of <mark>predators</mark> such as sharks can have <mark>devastating</mark> <mark>consequences</mark> for the local marine ecology. In a case study published last year, Baum found that a major fall in the numbers of predatory sharks in the north Atlantic after 2000 had allowed populations of the sharks' <mark>prey</mark>, cownose <mark>rays</mark>, to <mark>explode</mark>. In turn the rays destroyed the bay <mark>scallop</mark> populations around North Carolina. "There was a <mark>fishery</mark> for bay scallops in North Carolina that lasted over a century but it closed down in 2004 because of cownose rays."</p>
+    <h4>7</h4>
+    <p>There are no <mark>restrictions</mark> on fishing for sharks in international waters, but Baum supports a recent UN <mark>resolution</mark> calling for immediate limits on catching sharks and a <mark>ban</mark> on shark finning. Sonja Fordham, of the Shark Alliance, a <mark>coalition</mark> of 50 scientific and <mark>conservation</mark> groups, said: "People think these <mark>wide-ranging</mark>, fast sharks are not affected by fishing but this shows this is not the case. Worried citizens can really help by making their fisheries ministers aware that they support conservation measures such as limits on catches."</p>
+    <h4>8</h4>
+    <p>Some conservation efforts for sharks will focus on newly identified <mark>hotspots</mark> where sharks gather during <mark>migrations</mark>. Peter Klimley of the University of California found that scalloped hammerhead sharks migrate along fixed 'superhighways' in the oceans, speeding between a series of sites near coastal islands from Mexico to Ecuador.</p>
+    <p>"Hammerhead sharks are not evenly spread throughout the seas, but concentrated at underwater mountains and offshore islands," he said. "So, <mark>enforcing</mark> <mark>reserves</mark> around these areas will help to protect these species and will provide the public with places where they can view sharks in their natural <mark>habitat</mark>."</p>
+    <h4>9</h4>
+    <p>One site between Hawaii and Mexico attracts so many sharks that scientists call it 'the white shark cafe', Klimley says. "We started calling it the cafe because that is where you might go to have a snack or maybe just to 'see and be seen'. We are not sure which," said Salvador Jorgensen, a researcher at Stanford University's Hopkins Marine Station. "Once they leave the cafe they return year after year to the same exact spot along the coast, just as people return to a favourite fishing hole."</p>
+  </div>
+  <details class="ja"><summary>和訳を見る</summary><div>
+    <p><b>1</b>　科学者たちは、乱獲と、ひれを取るためにサメを捕る「フィニング」という行為がサメの個体数を急速に減らしていると警告している。さらに9種のサメがまもなく絶滅危惧種のリストに加えられる。世界の一部の地域で過去30年間に数が99%減ったアカシュモクザメ（scalloped hammerhead）は特に危険な状態にあり、国際自然保護連合（IUCN）のリストで世界的な絶滅危惧種に指定される予定だ。</p>
+    <p><b>2</b>　「サメは間違いなく、私たちが生きている間に絶滅しうる海の魚のリストの最上位にいる」と、カリフォルニアのスクリップス海洋研究所のジュリア・バウム（IUCNサメ専門家グループの一員）は言う。「今のやり方を続ければ、これらのサメのいくつかは今後数十年のうちに絶滅する非常に高い危険がある。」</p>
+    <p><b>3</b>　ボストンで開かれた米国科学振興協会の年次総会で、バウムは、アカシュモクザメに加えて今年中にIUCNの絶滅危惧リストに加えられる種として、シロシュモクザメ、アオザメ、マオナガ、ハチワレ、クロトガリザメ、イタチザメ、オオメジロザメ、ドタブカを挙げた。IUCNのリストにはすでに126種のサメが載っている。</p>
+    <p><b>4</b>　「世界中にいる種は絶滅の危機にならないと人々は思っている。ある地域で脅かされても、きっと別の地域では大丈夫だろうと」とバウムは言う。「でも今や漁業は地球の隅々にまで及んでいて、漁があまりに集中的なので、これらの種はどこにいても危険にさらされている。」</p>
+    <p><b>5</b>　最近の研究で、北西大西洋のサメの個体数は1970年代初めから平均50%減ったことがわかった。サメは成熟するまでに長い時間がかかる（アカシュモクザメの場合は16年）ので、数があっという間に減りうる。ひれは中国で非常に珍重され、1キロあたり最大140ポンドで売れる。バウムによると、つい最近まで中国でフカヒレを食べるのはお金持ちだけだったが、この25年で中流階級が増え、フカヒレの市場も大きくなった。バウムによれば、集中的な漁業によって世界の海のサメの個体数は90%減り、世界で最もよく管理された水域のひとつであるアメリカ東海岸沿いでは最大99%も減った。</p>
+    <p><b>6</b>　サメのような捕食者の数が減ると、その地域の海の生態系に壊滅的な影響が出ることがある。昨年発表された事例研究でバウムは、2000年以降に北大西洋で捕食性のサメが大きく減ったことで、サメの獲物であるウシバナトビエイの数が爆発的に増えたことを発見した。今度はそのエイがノースカロライナ周辺のホタテ貝を壊滅させた。「ノースカロライナには1世紀以上続いたホタテ漁があったが、ウシバナトビエイのせいで2004年に閉鎖された。」</p>
+    <p><b>7</b>　公海でのサメ漁には制限がないが、バウムは、サメの捕獲量の即時制限とフィニングの禁止を求める最近の国連決議を支持している。50の科学・保護団体の連合であるシャーク・アライアンスのソーニャ・フォーダムはこう言う。「広い範囲を回遊する速いサメは漁業の影響を受けないと人々は思っているが、これはそうではないことを示している。心配している市民は、捕獲制限などの保護策を支持していることを水産大臣に伝えることで、大きな助けになれる。」</p>
+    <p><b>8</b>　サメの保護活動の一部は、回遊中にサメが集まる新たに特定された重要地点に焦点を当てる。カリフォルニア大学のピーター・クリムリーは、アカシュモクザメが海の中の決まった「高速道路」に沿って移動し、メキシコからエクアドルまでの沿岸の島々の近くにある一連の場所の間を高速で行き来していることを発見した。「シュモクザメは海全体に均等に散らばっているのではなく、海山や沖合の島に集中している」と彼は言う。「だからこれらの地域の周りに保護区を設けて守らせれば、この種を守る助けになり、人々が自然の生息地でサメを見られる場所にもなる。」</p>
+    <p><b>9</b>　ハワイとメキシコの間のある場所にはとても多くのサメが集まるので、科学者たちはそこを「ホホジロザメのカフェ」と呼んでいる、とクリムリーは言う。「カフェと呼び始めたのは、そこが軽食をとりに、あるいはただ『見たり見られたり』しに行く場所かもしれないから。どちらなのかはわからない」と、スタンフォード大学ホプキンス海洋研究所の研究者サルバドール・ヨルゲンセンは言う。「カフェを離れると、サメは毎年、海岸沿いのまったく同じ場所に戻ってくる。人がお気に入りの釣り場に戻るのと同じように。」</p>
+  </div></details>
+  <h3>プリント：キーワードで空欄補充 <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w11p0">答えを全部表示</button><button type="button" data-unreveal="w11p0">全部隠す</button></div>
+  <ol class="fill" data-group="w11p0">
+    <li>A <b class="bl">predator</b> is an animal that kills and eats other animals.</li>
+    <li>An <b class="bl">extinct</b> animal, plant or language no longer exists.</li>
+    <li>An <b class="bl">endangered</b> species is one that may soon become extinct.</li>
+    <li><b class="bl">Devastating</b> means 'causing a lot of harm or damage'.</li>
+    <li>A <b class="bl">scallop</b> is a type of shellfish that many people like to eat.</li>
+    <li>A <b class="bl">coalition</b> is a temporary union of different groups who agree to work together to achieve a common aim.</li>
+    <li>If a population <b class="bl">explodes</b>, it increases very rapidly.</li>
+    <li><b class="bl">Migration</b> is a period when animals, fish or birds travel in large numbers to a different part of the world to seek warmer or cooler weather.</li>
+    <li><b class="bl">Conservation</b> is the protection of the environment and the animals and other creatures in it.</li>
+    <li>An animal's natural <b class="bl">habitat</b> is the place it normally lives in.</li>
+  </ol>
+  <h3>プリント：数字をすばやく探す（スキャニング） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w11p1">答えを全部表示</button><button type="button" data-unreveal="w11p1">全部隠す</button></div>
+  <ol class="fill" data-group="w11p1">
+    <li>How many species of shark are on the IUCN's list of endangered species? → <b class="bl">126</b></li>
+    <li>How much do shark fins sell for in China? → <b class="bl">up to £140 a kilogram</b></li>
+    <li>How many years does it take a scalloped hammerhead shark to mature? → <b class="bl">16 years</b></li>
+    <li>By how much have shark populations fallen along the US east coast? → <b class="bl">up to 99%</b></li>
+    <li>How many groups are in the Shark Alliance? → <b class="bl">50</b></li>
+    <li>Worldwide, by how much have shark populations fallen as a result of fishing? → <b class="bl">90%</b></li>
+  </ol>
+  <h3>プリント：True / False <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w11p2">答えを全部表示</button><button type="button" data-unreveal="w11p2">全部隠す</button></div>
+  <ol class="fill" data-group="w11p2">
+    <li>The bay scallop fishery in North Carolina closed because sharks ate all the cownose rays. → <b class="bl">False</b>（サメが減ってエイが増え、エイがホタテを食べた）</li>
+    <li>Only rich people eat shark fin in China. → <b class="bl">False</b>（中流階級も食べるようになった）</li>
+    <li>Intensive fishing is the main reason the shark population is falling. → <b class="bl">True</b></li>
+    <li>Hammerhead sharks are spread evenly around the world's oceans. → <b class="bl">False</b>（not evenly spread）</li>
+    <li>Fishing for sharks in international waters is not permitted. → <b class="bl">False</b>（no restrictions）</li>
+    <li>Migrating sharks often return to the same places along the coast. → <b class="bl">True</b></li>
+    <li>The scalloped hammerhead is the only endangered species of shark. → <b class="bl">False</b>（すでに126種）</li>
+    <li>Fisheries now cover all corners of the earth. → <b class="bl">True</b></li>
+  </ol>
+  <h3>プリント：本文から語・表現を探す <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w11p3">答えを全部表示</button><button type="button" data-unreveal="w11p3">全部隠す</button></div>
+  <ol class="fill" data-group="w11p3">
+    <li>two-word phrasal verb meaning continue（para 2）→ <b class="bl">carry on</b></li>
+    <li>verb meaning to grow to full adult size（para 5）→ <b class="bl">mature</b></li>
+    <li>two-word expression meaning considered to be very important or valuable（para 5）→ <b class="bl">highly prized</b></li>
+    <li>two-word expression meaning up to a short time ago（para 5）→ <b class="bl">until recently</b></li>
+    <li>verb meaning to increase very rapidly（para 6）→ <b class="bl">explode</b></li>
+    <li>noun meaning a formal proposal considered by an organisation and voted on at a meeting（para 7）→ <b class="bl">resolution</b></li>
+    <li>two-word adjective meaning found everywhere（para 7）→ <b class="bl">wide-ranging</b></li>
+    <li>verb meaning making sure the law is obeyed by people（para 8）→ <b class="bl">enforcing</b></li>
+  </ol>
+  <h3>フォーム形式の練習（13問） <span class="cat">選択式</span></h3>
+  <p class="note2">中間の Google フォームと同じ形の選択問題。選ぶとすぐ正誤が出る。<button type="button" class="btn" data-mcreset>やり直す</button></p>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q1</span><span class="en">How many years does it take a scalloped hammerhead shark to mature?</span></p><div class="mo"><button type="button"><i></i><span>6 years</span></button><button type="button"><i></i><span>16 years</span></button><button type="button"><i></i><span>25 years</span></button><button type="button"><i></i><span>30 years</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q2</span><span class="en">How much can shark fins sell for in China?</span></p><div class="mo"><button type="button"><i></i><span>up to £14 a kilogram</span></button><button type="button"><i></i><span>up to £140 a kilogram</span></button><button type="button"><i></i><span>up to $140 a kilogram</span></button><button type="button"><i></i><span>up to £1,400 a kilogram</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q3</span><span class="en">How many groups are in the Shark Alliance?</span></p><div class="mo"><button type="button"><i></i><span>9</span></button><button type="button"><i></i><span>50</span></button><button type="button"><i></i><span>99</span></button><button type="button"><i></i><span>126</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q4</span><span class="en">By how much have shark populations fallen in the world's oceans because of intensive fishing?</span></p><div class="mo"><button type="button"><i></i><span>50%</span></button><button type="button"><i></i><span>90%</span></button><button type="button"><i></i><span>99%</span></button><button type="button"><i></i><span>126%</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q5</span><span class="en">Why did the bay scallop fishery in North Carolina close in 2004?</span></p><div class="mo"><button type="button"><i></i><span>Sharks ate all the scallops.</span></button><button type="button"><i></i><span>Cownose rays destroyed the scallop populations.</span></button><button type="button"><i></i><span>People stopped eating scallops.</span></button><button type="button"><i></i><span>The UN banned it.</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>サメ減少 → エイ（獲物）が爆発的に増加 → エイがホタテを壊滅</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q6</span><span class="en">Match the description to the word that defines best - an animal that kills and eats other animals</span></p><div class="mo"><button type="button"><i></i><span>prey</span></button><button type="button"><i></i><span>predator</span></button><button type="button"><i></i><span>scallop</span></button><button type="button"><i></i><span>habitat</span></button><button type="button"><i></i><span>coalition</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q7</span><span class="en">Match the description to the word that defines best - the place an animal normally lives in</span></p><div class="mo"><button type="button"><i></i><span>migration</span></button><button type="button"><i></i><span>conservation</span></button><button type="button"><i></i><span>habitat</span></button><button type="button"><i></i><span>coalition</span></button><button type="button"><i></i><span>extinct</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q8</span><span class="en">Match the description to the word that defines best - a temporary union of different groups who agree to work together</span></p><div class="mo"><button type="button"><i></i><span>coalition</span></button><button type="button"><i></i><span>conservation</span></button><button type="button"><i></i><span>resolution</span></button><button type="button"><i></i><span>fishery</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q9</span><span class="en">Find the two-word phrasal verb meaning 'continue'.</span></p><div class="mo"><button type="button"><i></i><span>carry on</span></button><button type="button"><i></i><span>step up</span></button><button type="button"><i></i><span>give up</span></button><button type="button"><i></i><span>come true</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q10</span><span class="en">Find the two-word expression meaning 'considered to be very important or valuable'.</span></p><div class="mo"><button type="button"><i></i><span>wide-ranging</span></button><button type="button"><i></i><span>highly prized</span></button><button type="button"><i></i><span>until recently</span></button><button type="button"><i></i><span>steep decline</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q11</span><span class="en">Fishing for sharks in international waters is not permitted. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>There are no restrictions on fishing for sharks in international waters</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q12</span><span class="en">Why do scientists call one site between Hawaii and Mexico 'the white shark cafe'?</span></p><div class="mo"><button type="button"><i></i><span>Many people eat shark there.</span></button><button type="button"><i></i><span>So many sharks gather there, maybe for a snack or to 'see and be seen'.</span></button><button type="button"><i></i><span>There is a cafe on an island there.</span></button><button type="button"><i></i><span>White sharks are born there.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q13</span><span class="en">Why has the market for shark fins in China grown?</span></p><div class="mo"><button type="button"><i></i><span>Shark fins became cheaper.</span></button><button type="button"><i></i><span>The middle class has grown in the last 25 years.</span></button><button type="button"><i></i><span>Rich people eat more shark fin.</span></button><button type="button"><i></i><span>The UN supports it.</span></button></div><p class="mfb" hidden></p></div>
+  <h3>記述：1文以上で答える <span class="cat">記述</span></h3>
+  <p class="note2">中間では「Answer in at least one complete sentence or phrase.」の形で出た。主語と動詞のある文で、理由（because …）までつけると安心。</p>
+  <div class="ex"><div class="q"><span class="no">W1</span><span class="en">Are you scared of sharks? Why or why not?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">Yes, I am, because some sharks attack people and they have sharp teeth.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W2</span><span class="en">If most sharks become extinct, is this a good thing or bad thing for the ocean ecosystems?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">It is a bad thing, because their prey would explode and destroy other species, like the scallops in North Carolina.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W3</span><span class="en">Is it important to keep sharks in our oceans? Why or why not?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">Yes, it is. Sharks are predators, so they keep the balance of the marine ecology.</span></div></details></div>
+</section>
+
+<section class="tab" id="w12" data-title="Week 12 The simple joy of eating the same meal every day" data-short="Week 12" data-src="Same meal">
+  <h2>Week 12 — The simple joy of eating the same meal every day</h2>
+  <p class="srcline">出典：Week 12 Assignment - The simple joy of eating the same meal every day（The Guardian 2021 の記事）</p>
+  <h3>ピックアップ単語 <span class="cat">単語</span></h3>
+  <div class="ctrl"><button type="button" data-hide="vw12" aria-pressed="false">意味を隠す</button></div>
+  <div class="tw"><table class="vocab" id="vw12">
+    <tr><th>英語</th><th>意味</th><th class="ex">本文・プリントでの使われ方</th></tr>
+    <tr data-w="w12"><td>resist</td><td class="ja">（みんながすることを）しない、逆らう</td><td class="ex">resists a food culture which sees variety as being good（para 2）</td></tr>
+    <tr data-w="w12"><td>variety</td><td class="ja">多様性、いろいろあること</td><td class="ex">sees variety as being good and important（para 2）</td></tr>
+    <tr data-w="w12"><td>convenience</td><td class="ja">便利さ、手間がかからないこと</td><td class="ex">For some it is the convenience（para 3）</td></tr>
+    <tr data-w="w12"><td>dough</td><td class="ja">（パンの）生地</td><td class="ex">I make the dough the night before（para 6）</td></tr>
+    <tr data-w="w12"><td>ingredients</td><td class="ja">材料</td><td class="ex">the same basic three ingredients every day（para 11）</td></tr>
+    <tr data-w="w12"><td>pleasure</td><td class="ja">喜び、楽しみ</td><td class="ex">there is a pleasure to it（para 11）</td></tr>
+    <tr data-w="w12"><td>substantial</td><td class="ja">（食事が）たっぷりした、腹持ちのいい</td><td class="ex">having a substantial lunch（para 12）</td></tr>
+    <tr data-w="w12"><td>reset</td><td class="ja">リセットする（休んで頭をすっきりさせる）</td><td class="ex">a time to reset（para 13）</td></tr>
+    <tr data-w="w12"><td>demands</td><td class="ja">やらなければならないこと、負担</td><td class="ex">a time without demands or decisions（para 13）</td></tr>
+    <tr data-w="w12"><td>adapt</td><td class="ja">（新しい状況に合わせて）変える、適応させる</td><td class="ex">Carrillo had to adapt her breakfast（para 15）</td></tr>
+    <tr data-w="w12"><td>mindfulness</td><td class="ja">マインドフルネス（今に意識を向けること）</td><td class="ex">find relief, and even mindfulness</td></tr>
+    <tr data-w="w12"><td>relief</td><td class="ja">安心、ほっとすること</td><td class="ex">People who find relief</td></tr>
+    <tr data-w="w12"><td>wholemeal</td><td class="ja">全粒粉の</td><td class="ex">home-made wholemeal seeded bread</td></tr>
+    <tr data-w="w12"><td>greedy</td><td class="ja">食いしん坊な、欲張りな</td><td class="ex">Jam if she's feeling "greedy"</td></tr>
+    <tr data-w="w12"><td>portrait artist</td><td class="ja">肖像画家</td><td class="ex">The portrait artist</td></tr>
+    <tr data-w="w12"><td>psychological association</td><td class="ja">心理的な結びつき</td><td class="ex">There's a psychological association with morning</td></tr>
+    <tr data-w="w12"><td>first thing</td><td class="ja">朝いちばんに（起きてすぐ）</td><td class="ex">my toast and coffee absolutely first thing</td></tr>
+    <tr data-w="w12"><td>self-care</td><td class="ja">自分をいたわること</td><td class="ex">Baking your own bread feels like self-care</td></tr>
+    <tr data-w="w12"><td>develop a love for</td><td class="ja">〜をだんだん好きになる</td><td class="ex">developed a love for it while living in Italy</td></tr>
+    <tr data-w="w12"><td>curriculum coordinator</td><td class="ja">カリキュラム・コーディネーター（教育課程の調整役）</td><td class="ex">Curriculum coordinator Jane Newton</td></tr>
+    <tr data-w="w12"><td>carbs</td><td class="ja">炭水化物（carbohydrates の略）</td><td class="ex">some carbs to get me through the day</td></tr>
+    <tr data-w="w12"><td>vegetarian</td><td class="ja">ベジタリアン、菜食主義者</td><td class="ex">before she went vegetarian</td></tr>
+    <tr data-w="w12"><td>eat out</td><td class="ja">外食する</td><td class="ex">She enjoys eating out.</td></tr>
+    <tr data-w="w12"><td>imaginative</td><td class="ja">想像力豊かな、工夫に富んだ</td><td class="ex">more imaginative in other meals</td></tr>
+    <tr data-w="w12"><td>remain constant</td><td class="ja">変わらないままである</td><td class="ex">her breakfast has remained constant</td></tr>
+    <tr data-w="w12"><td>day in, day out</td><td class="ja">来る日も来る日も（退屈なほど毎日）</td><td class="ex">eat the same meals day in, day out</td></tr>
+    <tr data-w="w12"><td>sourdough</td><td class="ja">サワードウ（酸味のあるパン）</td><td class="ex">Everything in this country is sourdough</td></tr>
+    <tr data-w="w12"><td>rush</td><td class="ja">急がせる</td><td class="ex">her mother would rush her through breakfast</td></tr>
+    <tr data-w="w12"><td>meditation</td><td class="ja">瞑想</td><td class="ex">It's almost like a meditation</td></tr>
+    <tr data-w="w12"><td>on autopilot</td><td class="ja">自動操縦で（何も考えずに）</td><td class="ex">Sometimes it's good to be on autopilot</td></tr>
+    <tr data-w="w12"><td>endless choice</td><td class="ja">無限の選択肢</td><td class="ex">With this endless choice</td></tr>
+  </table></div>
+  <h3>長文：People who find relief, and even mindfulness, in eating the same dish over and over（Celina Ribeiro, 2021） <span class="cat">長文</span></h3>
+  <div class="passage">
+    <h4>1–4　Anastasia Pollard</h4>
+    <p>1 Every morning, while it is still dark, Anastasia Pollard is woken up by her dogs. She lets them out and immediately makes herself a coffee and toasts her home-made <mark>wholemeal</mark> seeded bread. She adds only butter. Honey if she's sick. Jam if she's feeling "<mark>greedy</mark>". She has done this every day for years and years and years.</p>
+    <p>2 The <mark>portrait artist</mark> is one of many people around the world who <mark>resists</mark> a food culture which sees <mark>variety</mark> as being good and important.</p>
+    <p>3 For some it is the <mark>convenience</mark>, or not needing to decide. For others, it is about connection and memories.</p>
+    <p>4 "There's a <mark>psychological association</mark> with morning, with getting up, with balancing myself for the day ahead," she says. "I always do that ... I know some people go to the shower first – but no. I have to have my toast and coffee absolutely <mark>first thing</mark>."</p>
+    <h4>5–8</h4>
+    <p>5 Pollard bakes her bread weekly. Baking your own bread, she says, feels like <mark>self-care</mark>.</p>
+    <p>6 "I make the <mark>dough</mark> the night before," she says. "It's a process. I have to be very organized about it. I don't feel as fed with someone's bread as with my bread."</p>
+    <p>7 The coffee has to be Lavazza. Pollard <mark>developed a love for</mark> it while living in Italy. Though she's been in the UK for a long time now, "it connects me with the time I spent in Italy."</p>
+    <p>8 Pollard does not have her breakfast with her young son and her husband. The meal is time alone. "I like getting up while it's still dark. I like how it gently gets lighter and lighter ... I really love sitting in the kitchen in the quiet and looking at the garden with my coffee and my toast. I love having this little time to myself."</p>
+    <h4>9–13　'Three things in a bowl'　Jane Newton</h4>
+    <p>9 <mark>Curriculum coordinator</mark> Jane Newton, who lives in Sydney, decided eight years ago to eat a three part lunch every day.</p>
+    <p>10 "Protein, something green, and some <mark>carbs</mark> to get me through the day," she says. "I didn't research it much. I just said: 'I'm going to put these three things in a bowl.'"</p>
+    <p>11 Her daily lunch consists of a microwavable rice bowl, green vegetables (broccolini usually), and tofu. It used to be tinned tuna before she went <mark>vegetarian</mark> a few years ago: "Although it's the same basic three <mark>ingredients</mark> every day, there is a <mark>pleasure</mark> to it."</p>
+    <p>12 Newton does not enjoy cooking. She enjoys <mark>eating out</mark>. She says that having a <mark>substantial</mark> lunch in the middle of the day, she can be more <mark>imaginative</mark> in other meals.</p>
+    <p>13 Although she eats at her desk while working, the few minutes she takes to put her dish together – always at midday – has become a time to <mark>reset</mark>, a time without <mark>demands</mark> or decisions.</p>
+    <h4>14–18　'It is good to be on autopilot'　Sara Carrillo</h4>
+    <p>14 "A lot has changed in my life," says medical researcher Sara Carrillo. Over the years she has lived in Spain, the UK, Sydney and now Melbourne. But her breakfast has <mark>remained constant</mark>. Every day she has coffee with milk and two slices of toast with butter and raspberry jam: "That is the one thing I keep the same."</p>
+    <p>15 Carrillo had to <mark>adapt</mark> her breakfast when she moved between countries. The jam had to change between the UK and Australia. The butter and bread had to change, too. It is now a wholemeal pane di casa: "Everything in this country is <mark>sourdough</mark>, and I don't like it."</p>
+    <p>16 Carrillo says that when growing up in Spain, her mother would <mark>rush</mark> her through breakfast. Now she takes it slower – but there's still a connection to history. When her mother was growing up after the war, it was natural that everyone would eat the same meals <mark>day in, day out</mark>: "All this variety that we have now is quite new."</p>
+    <p>17 With this <mark>endless choice</mark>, having the same breakfast each morning is, for Carrillo, about waking up slowly.</p>
+    <p>18 "It's almost like a <mark>meditation</mark>, really. Having that extra time to yourself without having to think about anything. Sometimes it's good to be <mark>on autopilot</mark>."</p>
+  </div>
+  <details class="ja"><summary>和訳を見る</summary><div>
+    <p><b>1–4</b>　1 毎朝、まだ暗いうちに、アナスタシア・ポラードは飼い犬に起こされる。犬を外に出すと、すぐにコーヒーをいれ、自家製の全粒粉の種入りパンをトーストする。塗るのはバターだけ。体調が悪ければはちみつ。「食いしん坊な気分」ならジャム。これを何年も何年も毎日続けている。<br>2 この肖像画家は、多様性を良いこと・大切なことと考える食文化に逆らう、世界中の多くの人のひとりだ。<br>3 便利さ、つまり決めなくていいことが理由の人もいれば、つながりや思い出が理由の人もいる。<br>4 「朝、起きること、その日に向けて自分を整えることと心理的に結びついているの」と彼女は言う。「いつもそうしてる……先にシャワーを浴びる人もいるのは知ってるけど、私は違う。何よりもまず最初にトーストとコーヒーじゃないとだめ。」</p>
+    <p><b>5–8</b>　5 ポラードは毎週パンを焼く。自分でパンを焼くのは自分をいたわることのように感じる、と彼女は言う。<br>6 「前の晩に生地を作るの。それがひとつの工程。とてもきちんと段取りしなきゃいけない。他人のパンだと、自分のパンほど満たされた気がしない。」<br>7 コーヒーはラバッツァでなければならない。イタリアに住んでいたときに好きになった。もう長くイギリスに住んでいるが、「イタリアで過ごした時間とつながっている気がする」。<br>8 ポラードは幼い息子や夫とは一緒に朝食をとらない。この食事はひとりの時間だ。「まだ暗いうちに起きるのが好き。だんだん明るくなっていく感じが好き……静かな台所に座って、コーヒーとトーストを手に庭を眺めるのが大好き。この小さな自分だけの時間が大好きなの。」</p>
+    <p><b>9–13</b>　9 シドニーに住むカリキュラム・コーディネーターのジェーン・ニュートンは、8年前、毎日3つの要素の昼食を食べることに決めた。<br>10 「タンパク質、緑のもの、それから1日もたせるための炭水化物」と彼女は言う。「たいして調べたわけじゃない。ただ『この3つをボウルに入れよう』って決めただけ。」<br>11 毎日の昼食は、電子レンジで温めるご飯、緑の野菜（たいていブロッコリーニ）、豆腐。数年前にベジタリアンになる前は、豆腐ではなくツナ缶だった。「毎日同じ基本の3つの材料だけど、そこには楽しみがある。」<br>12 ニュートンは料理が好きではない。外食が好きだ。昼間にしっかりした昼食をとることで、ほかの食事ではもっと工夫できるのだと言う。<br>13 仕事をしながら机で食べるが、料理を用意する数分間（いつも正午）は、リセットする時間、やるべきことも決めることもない時間になっている。</p>
+    <p><b>14–18</b>　14 「私の人生ではいろんなことが変わった」と医学研究者のサラ・カリージョは言う。これまでにスペイン、イギリス、シドニー、そして今はメルボルンに住んできた。でも朝食は変わらない。毎日ミルク入りコーヒーと、バターとラズベリージャムを塗ったトースト2枚。「それが私が同じままにしているただ1つのこと。」<br>15 カリージョは国を移るとき朝食を合わせなければならなかった。ジャムはイギリスとオーストラリアで変えなければならなかった。バターとパンも変えた。今は全粒粉のパーネ・ディ・カーザ。「この国では何でもサワードウで、それが好きじゃないの。」<br>16 スペインで育ったころ、母親には朝食を急かされていたという。今はゆっくり食べるが、それでも歴史とのつながりはある。母親が戦後に育ったころは、みんなが来る日も来る日も同じ食事をするのは当たり前だった。「今あるこの多様さは、かなり新しいものなのよ。」<br>17 選択肢が無限にある中で、毎朝同じ朝食をとることは、カリージョにとってゆっくり目を覚ますためのものだ。<br>18 「本当に瞑想みたいなもの。何も考えなくていい、自分のための余分な時間。ときには自動操縦（何も考えずにいる）のもいいものよ。」</p>
+  </div></details>
+  <h3>プリント：Key Words a：定義に合う語（段落番号つき） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w12p0">答えを全部表示</button><button type="button" data-unreveal="w12p0">全部隠す</button></div>
+  <ol class="fill" data-group="w12p0">
+    <li>not do something even though others do it → <b class="bl">resist</b>（para 2）</li>
+    <li>the fact that something consists of different things → <b class="bl">variety</b>（para 2）</li>
+    <li>a condition that makes it easier to do something and helps you to avoid wasting time → <b class="bl">convenience</b>（para 3）</li>
+    <li>a mixture of flour, water, fat, etc. that is baked to make bread or pastry → <b class="bl">dough</b>（para 6）</li>
+    <li>the separate foods or liquids that you use in making a particular meal → <b class="bl">ingredients</b>（para 11）</li>
+    <li>a feeling of happiness, enjoyment, or satisfaction → <b class="bl">pleasure</b>（para 11）</li>
+    <li>food that makes you feel full and satisfied → <b class="bl">substantial</b>（para 12）</li>
+    <li>taking a break and clearing your mind to feel better → <b class="bl">reset</b>（para 13）</li>
+    <li>things that need to be done → <b class="bl">demands</b>（para 13）</li>
+    <li>change something so that you can deal with a new situation → <b class="bl">adapt</b>（para 15）</li>
+  </ol>
+  <h3>プリント：Key Words b：文を完成 <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w12p1">答えを全部表示</button><button type="button" data-unreveal="w12p1">全部隠す</button></div>
+  <p class="note2">解答プリントは1と4の答えがずれているので、文の意味から直した。</p>
+  <ol class="fill" data-group="w12p1">
+    <li>Many people enjoy the pleasures and <b class="bl">convenience</b> of living in a city centre.</li>
+    <li>She gets great <b class="bl">pleasure</b> from spending time in her garden.</li>
+    <li>He was always tired in the evening after the <b class="bl">demands</b> of running the company.</li>
+    <li>The French market stand has a great <b class="bl">variety</b> of different cheeses.</li>
+    <li>Mix all the <b class="bl">ingredients</b> together and put them in a cake tin.</li>
+  </ol>
+  <h3>プリント：3人の情報を整理（表） <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w12p2">答えを全部表示</button><button type="button" data-unreveal="w12p2">全部隠す</button></div>
+  <ol class="fill" data-group="w12p2">
+    <li>Anastasia Pollard：住んでいる所 <b class="bl">UK</b>／職業 <b class="bl">portrait artist</b>／食事 <b class="bl">coffee (Lavazza) and toast (home-made wholemeal seeded bread) with butter</b>／いつ・どこで <b class="bl">early morning (while it's still dark), in the kitchen, alone</b>／バリエーション <b class="bl">honey if she's sick, jam if she's feeling greedy</b>／良いこと <b class="bl">psychological association with morning, balancing herself for the day, time to herself, connection with Italy</b></li>
+    <li>Jane Newton：住んでいる所 <b class="bl">Sydney</b>／職業 <b class="bl">curriculum coordinator</b>／食事 <b class="bl">protein, something green and some carbs (rice bowl, broccolini, tofu)</b>／いつ・どこで <b class="bl">always at midday, at her desk while working</b>／変えたこと <b class="bl">tinned tuna → tofu (because she went vegetarian)</b>／良いこと <b class="bl">a time to reset without demands or decisions, pleasure, more imaginative in other meals</b></li>
+    <li>Sara Carrillo：住んでいる所 <b class="bl">Melbourne</b>（Spain → UK → Sydney → Melbourne）／職業 <b class="bl">medical researcher</b>／食事 <b class="bl">coffee with milk and two slices of toast with butter and raspberry jam</b>／変えたこと <b class="bl">jam, butter and bread changed when she moved countries (now wholemeal pane di casa, because she doesn't like sourdough)</b>／良いこと <b class="bl">waking up slowly, like a meditation, being on autopilot</b></li>
+  </ol>
+  <h3>プリント：multi-word phrases と意味 <span class="cat">穴埋め</span></h3>
+  <div class="ctrl"><button type="button" data-reveal="w12p3">答えを全部表示</button><button type="button" data-unreveal="w12p3">全部隠す</button></div>
+  <ol class="fill" data-group="w12p3">
+    <li>first thing → <b class="bl">early in the morning, directly after you get up</b></li>
+    <li>develop a love for (something) → <b class="bl">find out gradually how much you like something</b></li>
+    <li>eat out → <b class="bl">have a meal in a restaurant or cafe</b></li>
+    <li>remain constant → <b class="bl">not change; stay the same</b></li>
+    <li>day in, day out → <b class="bl">every day for a long time, especially in a way that is boring or unpleasant</b></li>
+  </ol>
+  <h3>フォーム形式の練習（14問） <span class="cat">選択式</span></h3>
+  <p class="note2">中間の Google フォームと同じ形の選択問題。選ぶとすぐ正誤が出る。<button type="button" class="btn" data-mcreset>やり直す</button></p>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q1</span><span class="en">Who wakes Anastasia Pollard up every morning?</span></p><div class="mo"><button type="button"><i></i><span>her son</span></button><button type="button"><i></i><span>her husband</span></button><button type="button"><i></i><span>her dogs</span></button><button type="button"><i></i><span>her alarm clock</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q2</span><span class="en">What does Anastasia add to her toast if she's sick?</span></p><div class="mo"><button type="button"><i></i><span>butter</span></button><button type="button"><i></i><span>honey</span></button><button type="button"><i></i><span>jam</span></button><button type="button"><i></i><span>nothing</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>Honey if she's sick. Jam if she's feeling "greedy".</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q3</span><span class="en">Why does the coffee have to be Lavazza?</span></p><div class="mo"><button type="button"><i></i><span>It is the cheapest.</span></button><button type="button"><i></i><span>It connects her with the time she spent in Italy.</span></button><button type="button"><i></i><span>Her husband likes it.</span></button><button type="button"><i></i><span>It is made in the UK.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q4</span><span class="en">Anastasia has breakfast with her young son and her husband. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>The meal is time alone.</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q5</span><span class="en">What does Jane Newton's daily lunch consist of?</span></p><div class="mo"><button type="button"><i></i><span>tinned tuna, rice and salad</span></button><button type="button"><i></i><span>a rice bowl, green vegetables and tofu</span></button><button type="button"><i></i><span>toast, butter and jam</span></button><button type="button"><i></i><span>soup and bread</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q6</span><span class="en">Why did Jane change from tinned tuna to tofu?</span></p><div class="mo"><button type="button"><i></i><span>Tuna became expensive.</span></button><button type="button"><i></i><span>She went vegetarian.</span></button><button type="button"><i></i><span>She doesn't like fish.</span></button><button type="button"><i></i><span>Tofu is easier to cook.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q7</span><span class="en">Jane Newton enjoys cooking. True or False?</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>Newton does not enjoy cooking. She enjoys eating out.</p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q8</span><span class="en">Where has Sara Carrillo NOT lived?</span></p><div class="mo"><button type="button"><i></i><span>Spain</span></button><button type="button"><i></i><span>the UK</span></button><button type="button"><i></i><span>Italy</span></button><button type="button"><i></i><span>Melbourne</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>Spain, the UK, Sydney and now Melbourne（イタリアに住んでいたのは Anastasia）</p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q9</span><span class="en">Why doesn't Sara Carrillo eat sourdough?</span></p><div class="mo"><button type="button"><i></i><span>She is allergic to it.</span></button><button type="button"><i></i><span>She doesn't like it.</span></button><button type="button"><i></i><span>It is too expensive in Australia.</span></button><button type="button"><i></i><span>Her mother told her not to.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q10</span><span class="en">Match the description to the word that defines best - food that makes you feel full and satisfied</span></p><div class="mo"><button type="button"><i></i><span>substantial</span></button><button type="button"><i></i><span>variety</span></button><button type="button"><i></i><span>dough</span></button><button type="button"><i></i><span>reset</span></button><button type="button"><i></i><span>demands</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q11</span><span class="en">Match the description to the word that defines best - change something so that you can deal with a new situation</span></p><div class="mo"><button type="button"><i></i><span>resist</span></button><button type="button"><i></i><span>adapt</span></button><button type="button"><i></i><span>reset</span></button><button type="button"><i></i><span>remain constant</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="2"><p class="mq"><span class="no">Q12</span><span class="en">Choose the phrase that means 'every day for a long time, especially in a way that is boring'.</span></p><div class="mo"><button type="button"><i></i><span>first thing</span></button><button type="button"><i></i><span>eat out</span></button><button type="button"><i></i><span>day in, day out</span></button><button type="button"><i></i><span>remain constant</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="0"><p class="mq"><span class="no">Q13</span><span class="en">The French market stand has a great ______ of different cheeses.</span></p><div class="mo"><button type="button"><i></i><span>variety</span></button><button type="button"><i></i><span>demands</span></button><button type="button"><i></i><span>convenience</span></button><button type="button"><i></i><span>pleasure</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc" data-a="1"><p class="mq"><span class="no">Q14</span><span class="en">For Sara Carrillo, having the same breakfast each morning is about ______.</span></p><div class="mo"><button type="button"><i></i><span>saving money</span></button><button type="button"><i></i><span>waking up slowly</span></button><button type="button"><i></i><span>eating healthily</span></button><button type="button"><i></i><span>being with her family</span></button></div><p class="mfb" hidden></p></div>
+  <h3>記述：1文以上で答える <span class="cat">記述</span></h3>
+  <p class="note2">中間では「Answer in at least one complete sentence or phrase.」の形で出た。主語と動詞のある文で、理由（because …）までつけると安心。</p>
+  <div class="ex"><div class="q"><span class="no">W1</span><span class="en">What did you have for breakfast this morning? Where did you eat it?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">I had rice, miso soup and natto. I ate it in the kitchen at home.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W2</span><span class="en">What is your morning routine?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">I get up at seven, wash my face and have breakfast. Then I take the train to university.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W3</span><span class="en">How would your life be better if you ate the same thing for lunch every day?</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">I wouldn't need to decide what to eat, so I could save time and money.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">W4</span><span class="en">Write down two meals that you could eat every day for a year.</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">I could eat rice balls for breakfast and curry for lunch every day.</span></div></details></div>
+</section>
+
+<section class="tab" id="quiz" data-title="単語クイズ" data-short="単語クイズ">
+  <h2>単語クイズ（4択）</h2>
+  <p class="srcline">各週の「ピックアップ単語」表から自動で出題。間違えた単語は最後にまとめて表示される。</p>
+  <div class="quiz" id="quizbox">
+    <div class="opts-row">
+      <label>範囲 <select id="qz-range">
+        <option value="all">全部の週</option>
+        <option value="w8">Week 8 Medical emergencies</option>
+        <option value="w9">Week 9 The environment</option>
+        <option value="w10">Week 10 Tigers and gorillas for sale online</option>
+        <option value="w11">Week 11 Shark!</option>
+        <option value="w12">Week 12 The same meal every day</option>
+      </select></label>
+      <label>方向 <select id="qz-dir">
+        <option value="e2j">英 → 日</option>
+        <option value="j2e">日 → 英</option>
+      </select></label>
+      <label>問題数 <select id="qz-num">
+        <option value="10">10問</option>
+        <option value="20">20問</option>
+        <option value="0">全部</option>
+      </select></label>
+      <button type="button" class="btn" id="qz-start">スタート</button>
+    </div>
+    <div id="qz-body"><p style="color:var(--muted);margin:8px 0 0">範囲と方向を選んで「スタート」。</p></div>
+  </div>
+</section>
+
+<section class="tab" id="mock" data-title="期末模試（フォーム形式）" data-short="期末模試">
+  <h2>期末模試（Google フォーム形式・40問）</h2>
+  <p class="srcline">選択式40問×2.5点＝100点。全部選んでから一番下の「採点する」。採点すると正解とフィードバックが出る。</p>
+  <div class="mscore card" id="mscore" hidden></div>
+  <div class="mc mock" data-a="0" data-w="w8"><p class="mq"><span class="no">1</span><span class="en">Match the description to the word that defines best - an injury on your skin, usually serious and with blood</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>wound</span></button><button type="button"><i></i><span>swollen</span></button><button type="button"><i></i><span>vomit</span></button><button type="button"><i></i><span>conscious</span></button><button type="button"><i></i><span>symptom</span></button><button type="button"><i></i><span>pale</span></button><button type="button"><i></i><span>bleed</span></button><button type="button"><i></i><span>faint</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="5" data-w="w8"><p class="mq"><span class="no">2</span><span class="en">Match the description to the word that defines best - when a person's skin is a lighter colour than usual because they are ill, shocked, or worried</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>wound</span></button><button type="button"><i></i><span>swollen</span></button><button type="button"><i></i><span>vomit</span></button><button type="button"><i></i><span>conscious</span></button><button type="button"><i></i><span>symptom</span></button><button type="button"><i></i><span>pale</span></button><button type="button"><i></i><span>bleed</span></button><button type="button"><i></i><span>faint</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w8"><p class="mq"><span class="no">3</span><span class="en">Match the description to the word that defines best - when an area of your body gets bigger as a result of an injury or an illness</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>wound</span></button><button type="button"><i></i><span>swollen</span></button><button type="button"><i></i><span>vomit</span></button><button type="button"><i></i><span>conscious</span></button><button type="button"><i></i><span>symptom</span></button><button type="button"><i></i><span>pale</span></button><button type="button"><i></i><span>bleed</span></button><button type="button"><i></i><span>faint</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w8"><p class="mq"><span class="no">4</span><span class="en">"I was cutting some vegetables and I cut my hand!" The caller in Conversation 1 seems quite calm.</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>It's horrible! I need help! — 落ち着いていない</p></div>
+  <div class="mc mock" data-a="1" data-w="w8"><p class="mq"><span class="no">5</span><span class="en">What does the operator tell the caller to do with a clean T-shirt?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>Wash the wound with it.</span></button><button type="button"><i></i><span>Put it on the wound and push down very hard.</span></button><button type="button"><i></i><span>Put it under the patient's head.</span></button><button type="button"><i></i><span>Wrap it around the patient's arm.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w8"><p class="mq"><span class="no">6</span><span class="en">In the recovery position, the patient is lying on ______.</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>her back, with her arms by her side</span></button><button type="button"><i></i><span>her right side, with her left arm under her head</span></button><button type="button"><i></i><span>her left side, with her right arm under her head</span></button><button type="button"><i></i><span>her front</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w8"><p class="mq"><span class="no">7</span><span class="en">Choose the correct options to complete the sentence. "My daughter ______ in the kitchen and she swallowed some washing powder."</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>played</span></button><button type="button"><i></i><span>was playing</span></button><button type="button"><i></i><span>is playing</span></button><button type="button"><i></i><span>plays</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w8"><p class="mq"><span class="no">8</span><span class="en">If a person is having a heart attack, a common ______ is to feel pain in the left arm.</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>wound</span></button><button type="button"><i></i><span>symptom</span></button><button type="button"><i></i><span>reaction</span></button><button type="button"><i></i><span>substance</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="0" data-w="w9"><p class="mq"><span class="no">9</span><span class="en">Neither Derek nor Lizzie composts their food waste. True or False?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w9"><p class="mq"><span class="no">10</span><span class="en">Lizzie will stop travelling by plane in the future. True or False?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>I will continue to travel by plane</p></div>
+  <div class="mc mock" data-a="0" data-w="w9"><p class="mq"><span class="no">11</span><span class="en">Who thinks local councils in the UK need to step up and help residents recycle better?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>Derek</span></button><button type="button"><i></i><span>Lizzie</span></button><button type="button"><i></i><span>Sylvia</span></button><button type="button"><i></i><span>Beth</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w9"><p class="mq"><span class="no">12</span><span class="en">Lizzie thinks that the effects of plastic pollution can be dealt with quickly. True or False?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>it will ... take a long time to kind of mitigate any of the negative effects</p></div>
+  <div class="mc mock" data-a="1" data-w="w9"><p class="mq"><span class="no">13</span><span class="en">Find the word with a similar meaning: promote</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>plan</span></button><button type="button"><i></i><span>encourage</span></button><button type="button"><i></i><span>reduce</span></button><button type="button"><i></i><span>effect</span></button><button type="button"><i></i><span>easy</span></button><button type="button"><i></i><span>discussion</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="3" data-w="w9"><p class="mq"><span class="no">14</span><span class="en">Find the word with a similar meaning: impact</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>plan</span></button><button type="button"><i></i><span>encourage</span></button><button type="button"><i></i><span>reduce</span></button><button type="button"><i></i><span>effect</span></button><button type="button"><i></i><span>easy</span></button><button type="button"><i></i><span>discussion</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="0" data-w="w9"><p class="mq"><span class="no">15</span><span class="en">Pick the best match for the following word. landfill ~</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>site</span></button><button type="button"><i></i><span>layer</span></button><button type="button"><i></i><span>energy</span></button><button type="button"><i></i><span>warming</span></button><button type="button"><i></i><span>resources</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w9"><p class="mq"><span class="no">16</span><span class="en">Wood, oil and other ______ are rapidly running out and cannot easily be replaced.</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>household waste</span></button><button type="button"><i></i><span>natural resources</span></button><button type="button"><i></i><span>renewable energy</span></button><button type="button"><i></i><span>landfill sites</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w9"><p class="mq"><span class="no">17</span><span class="en">Who has the biggest environmental footprint?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>Beth</span></button><button type="button"><i></i><span>Sylvia</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="0" data-w="w9"><p class="mq"><span class="no">18</span><span class="en">Who has reduced her electricity bill?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>Beth</span></button><button type="button"><i></i><span>Sylvia</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>switch lights and our laptops off ... which saves us money</p></div>
+  <div class="mc mock" data-a="3" data-w="w10"><p class="mq"><span class="no">19</span><span class="en">Match the description to the word that defines best - if someone is ______, no-one knows their name</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>endangered species</span></button><button type="button"><i></i><span>primate</span></button><button type="button"><i></i><span>adolescent</span></button><button type="button"><i></i><span>anonymous</span></button><button type="button"><i></i><span>predominantly</span></button><button type="button"><i></i><span>taxidermy</span></button><button type="button"><i></i><span>unperturbed</span></button><button type="button"><i></i><span>unaware</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="2" data-w="w10"><p class="mq"><span class="no">20</span><span class="en">Match the description to the word that defines best - an animal which has not yet become a fully grown adult</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>endangered species</span></button><button type="button"><i></i><span>primate</span></button><button type="button"><i></i><span>adolescent</span></button><button type="button"><i></i><span>anonymous</span></button><button type="button"><i></i><span>predominantly</span></button><button type="button"><i></i><span>taxidermy</span></button><button type="button"><i></i><span>unperturbed</span></button><button type="button"><i></i><span>unaware</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="5" data-w="w10"><p class="mq"><span class="no">21</span><span class="en">Match the description to the word that defines best - preserving dead animals by filling their skins with material so they look alive</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>endangered species</span></button><button type="button"><i></i><span>primate</span></button><button type="button"><i></i><span>adolescent</span></button><button type="button"><i></i><span>anonymous</span></button><button type="button"><i></i><span>predominantly</span></button><button type="button"><i></i><span>taxidermy</span></button><button type="button"><i></i><span>unperturbed</span></button><button type="button"><i></i><span>unaware</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w10"><p class="mq"><span class="no">22</span><span class="en">Trading in exotic animals is legal. True or False?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w10"><p class="mq"><span class="no">23</span><span class="en">It costs around $700,000 to buy a Siberian tiger. True or False?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>$70,000</p></div>
+  <div class="mc mock" data-a="2" data-w="w10"><p class="mq"><span class="no">24</span><span class="en">What was strange about the gorilla advertised as being in London?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>It was comparatively cheap.</span></button><button type="button"><i></i><span>It probably came from the Congo.</span></button><button type="button"><i></i><span>It probably didn't exist.</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="0" data-w="w10"><p class="mq"><span class="no">25</span><span class="en">Find the word that means the same as 'illegal' or 'not permitted'.</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>prohibited</span></button><button type="button"><i></i><span>unspecified</span></button><button type="button"><i></i><span>supposedly</span></button><button type="button"><i></i><span>wild</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="2" data-w="w10"><p class="mq"><span class="no">26</span><span class="en">What types of creatures are mentioned in the text?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>mammals and birds</span></button><button type="button"><i></i><span>mammals, birds and fish</span></button><button type="button"><i></i><span>mammals, birds, fish and reptiles</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="7" data-w="w11"><p class="mq"><span class="no">27</span><span class="en">Match the description to the word that defines best - the protection of the environment and the animals and other creatures in it</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>predator</span></button><button type="button"><i></i><span>extinct</span></button><button type="button"><i></i><span>devastating</span></button><button type="button"><i></i><span>scallop</span></button><button type="button"><i></i><span>coalition</span></button><button type="button"><i></i><span>explode</span></button><button type="button"><i></i><span>migration</span></button><button type="button"><i></i><span>conservation</span></button><button type="button"><i></i><span>habitat</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="2" data-w="w11"><p class="mq"><span class="no">28</span><span class="en">Match the description to the word that defines best - causing a lot of harm or damage</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>predator</span></button><button type="button"><i></i><span>extinct</span></button><button type="button"><i></i><span>devastating</span></button><button type="button"><i></i><span>scallop</span></button><button type="button"><i></i><span>coalition</span></button><button type="button"><i></i><span>explode</span></button><button type="button"><i></i><span>migration</span></button><button type="button"><i></i><span>conservation</span></button><button type="button"><i></i><span>habitat</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="6" data-w="w11"><p class="mq"><span class="no">29</span><span class="en">Match the description to the word that defines best - a period when animals travel in large numbers to a different part of the world</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>predator</span></button><button type="button"><i></i><span>extinct</span></button><button type="button"><i></i><span>devastating</span></button><button type="button"><i></i><span>scallop</span></button><button type="button"><i></i><span>coalition</span></button><button type="button"><i></i><span>explode</span></button><button type="button"><i></i><span>migration</span></button><button type="button"><i></i><span>conservation</span></button><button type="button"><i></i><span>habitat</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="2" data-w="w11"><p class="mq"><span class="no">30</span><span class="en">How many species of shark are already on the IUCN's list?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>9</span></button><button type="button"><i></i><span>50</span></button><button type="button"><i></i><span>126</span></button><button type="button"><i></i><span>146</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="2" data-w="w11"><p class="mq"><span class="no">31</span><span class="en">By how much have shark populations fallen along the US east coast?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>up to 50%</span></button><button type="button"><i></i><span>up to 90%</span></button><button type="button"><i></i><span>up to 99%</span></button><button type="button"><i></i><span>up to 16%</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w11"><p class="mq"><span class="no">32</span><span class="en">Hammerhead sharks are spread evenly around the world's oceans. True or False?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden><span class="fbh">フィードバック</span>not evenly spread ... but concentrated at underwater mountains and offshore islands</p></div>
+  <div class="mc mock" data-a="0" data-w="w11"><p class="mq"><span class="no">33</span><span class="en">Migrating sharks often return to the same places along the coast. True or False?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>True</span></button><button type="button"><i></i><span>False</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w11"><p class="mq"><span class="no">34</span><span class="en">Find the two-word adjective meaning 'found everywhere'.</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>highly prized</span></button><button type="button"><i></i><span>wide-ranging</span></button><button type="button"><i></i><span>until recently</span></button><button type="button"><i></i><span>well-managed</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="3" data-w="w12"><p class="mq"><span class="no">35</span><span class="en">Match the description to the word that defines best - a mixture of flour, water, fat, etc. that is baked to make bread</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>resist</span></button><button type="button"><i></i><span>variety</span></button><button type="button"><i></i><span>convenience</span></button><button type="button"><i></i><span>dough</span></button><button type="button"><i></i><span>ingredients</span></button><button type="button"><i></i><span>pleasure</span></button><button type="button"><i></i><span>substantial</span></button><button type="button"><i></i><span>reset</span></button><button type="button"><i></i><span>demands</span></button><button type="button"><i></i><span>adapt</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="7" data-w="w12"><p class="mq"><span class="no">36</span><span class="en">Match the description to the word that defines best - taking a break and clearing your mind to feel better</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>resist</span></button><button type="button"><i></i><span>variety</span></button><button type="button"><i></i><span>convenience</span></button><button type="button"><i></i><span>dough</span></button><button type="button"><i></i><span>ingredients</span></button><button type="button"><i></i><span>pleasure</span></button><button type="button"><i></i><span>substantial</span></button><button type="button"><i></i><span>reset</span></button><button type="button"><i></i><span>demands</span></button><button type="button"><i></i><span>adapt</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="0" data-w="w12"><p class="mq"><span class="no">37</span><span class="en">Match the description to the word that defines best - not do something even though others do it</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>resist</span></button><button type="button"><i></i><span>variety</span></button><button type="button"><i></i><span>convenience</span></button><button type="button"><i></i><span>dough</span></button><button type="button"><i></i><span>ingredients</span></button><button type="button"><i></i><span>pleasure</span></button><button type="button"><i></i><span>substantial</span></button><button type="button"><i></i><span>reset</span></button><button type="button"><i></i><span>demands</span></button><button type="button"><i></i><span>adapt</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="0" data-w="w12"><p class="mq"><span class="no">38</span><span class="en">Mix all the ______ together and put them in a cake tin.</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>ingredients</span></button><button type="button"><i></i><span>demands</span></button><button type="button"><i></i><span>variety</span></button><button type="button"><i></i><span>dough</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="2" data-w="w12"><p class="mq"><span class="no">39</span><span class="en">Where does Jane Newton eat her lunch?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>in a restaurant</span></button><button type="button"><i></i><span>in the kitchen at home</span></button><button type="button"><i></i><span>at her desk while working</span></button><button type="button"><i></i><span>in the garden</span></button></div><p class="mfb" hidden></p></div>
+  <div class="mc mock" data-a="1" data-w="w12"><p class="mq"><span class="no">40</span><span class="en">Which phrase means 'have a meal in a restaurant or cafe'?</span><span class="pt">2.5点</span></p><div class="mo"><button type="button"><i></i><span>first thing</span></button><button type="button"><i></i><span>eat out</span></button><button type="button"><i></i><span>remain constant</span></button><button type="button"><i></i><span>day in, day out</span></button></div><p class="mfb" hidden></p></div>
+  <div class="ctrl" style="margin-top:16px"><button type="button" class="btn big" id="mgrade">採点する</button><button type="button" class="btn" id="mreset">リセット</button></div>
+  <h3>記述（自己採点） <span class="cat">記述</span></h3>
+  <p class="note2">フォームの最後にある「Answer in at least one complete sentence or phrase.」の練習。自分で1文書いてから解答例と比べる。</p>
+  <div class="ex"><div class="q"><span class="no">記述1</span><span class="en">Describe a time when you were ill.</span> <span class="note2">（Week 8）</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">Last winter I had a bad cold. I had a headache and a blocked nose, so I stayed in bed for two days.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">記述2</span><span class="en">Do you think about your environmental footprint? Does this affect what you buy or do?</span> <span class="note2">（Week 9）</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">Yes, I do. I use public transport and I try not to take plastic bags at the supermarket.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">記述3</span><span class="en">Do you want to have a "special pet"? What animal would you have?</span> <span class="note2">（Week 10）</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">No, I don't. Exotic animals should live in the wild.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">記述4</span><span class="en">Is it important to keep sharks in our oceans? Why or why not?</span> <span class="note2">（Week 11）</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">Yes. Sharks are predators, so without them their prey would explode and damage the marine ecology.</span></div></details></div>
+  <div class="ex"><div class="q"><span class="no">記述5</span><span class="en">What is your morning routine?</span> <span class="note2">（Week 12）</span></div><details><summary>解答例</summary><div class="a"><span class="ans en">I get up at seven and have toast and coffee first thing. Then I go to university by train.</span></div></details></div>
+</section>
+
+<div class="pager"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
+</main>
+
+<script>
+(function () {
+  // ---- タブ ----
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('section.tab'));
+  var list = document.getElementById('tablist');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var buttons = tabs.map(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.id = s.id;
+    b.textContent = s.dataset.short;
+    if (s.dataset.src) { var sp = document.createElement('span'); sp.className = 'src'; sp.textContent = s.dataset.src; b.appendChild(sp); }
+    b.addEventListener('click', function () { show(s.id, true); });
+    list.appendChild(b);
+    return b;
+  });
+  function show(id, push) {
+    var idx = tabs.findIndex(function (s) { return s.id === id; });
+    if (idx < 0) idx = 0;
+    tabs.forEach(function (s, i) { s.hidden = i !== idx; });
+    buttons.forEach(function (b, i) { b.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
+    buttons[idx].scrollIntoView({ block: 'nearest', inline: 'center' });
+    prev.hidden = idx === 0; next.hidden = idx === tabs.length - 1;
+    if (idx > 0) { prev.textContent = '← ' + tabs[idx - 1].dataset.title; prev.onclick = function () { show(tabs[idx - 1].id, true); }; }
+    if (idx < tabs.length - 1) { next.textContent = tabs[idx + 1].dataset.title + ' →'; next.onclick = function () { show(tabs[idx + 1].id, true); }; }
+    if (push) { history.replaceState(null, '', '#' + tabs[idx].id); window.scrollTo(0, 0); }
+    document.title = (idx === 0 ? '' : tabs[idx].dataset.title + '｜') + '英語表現 期末対策ノート';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-go]');
+    if (a) { e.preventDefault(); show(a.dataset.go, true); }
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+  show(location.hash.slice(1), false);
+
+  // ---- 穴埋め：タップで表示 ----
+  document.querySelectorAll('.bl').forEach(function (b) {
+    b.setAttribute('tabindex', '0'); b.setAttribute('role', 'button'); b.setAttribute('aria-label', '答えを表示');
+    function reveal() { b.classList.add('show'); b.removeAttribute('aria-label'); }
+    b.addEventListener('click', reveal);
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
+  });
+  // data-reveal="w4" → その節の .bl（data-group 指定があればそのグループだけ）
+  function blanksFor(btn, key) {
+    var sec = btn.closest('section.tab');
+    var groups = sec.querySelectorAll('[data-group="' + key + '"] .bl');
+    if (groups.length) return groups;
+    return Array.prototype.filter.call(sec.querySelectorAll('.bl'), function (b) { return !b.closest('[data-group]'); });
+  }
+  document.querySelectorAll('[data-reveal]').forEach(function (btn) {
+    btn.addEventListener('click', function () { Array.prototype.forEach.call(blanksFor(btn, btn.dataset.reveal), function (b) { b.classList.add('show'); }); });
+  });
+  document.querySelectorAll('[data-unreveal]').forEach(function (btn) {
+    btn.addEventListener('click', function () { Array.prototype.forEach.call(blanksFor(btn, btn.dataset.unreveal), function (b) { b.classList.remove('show'); }); });
+  });
+
+  // ---- 単語表：意味を隠す ----
+  document.querySelectorAll('[data-hide]').forEach(function (btn) {
+    var t = document.getElementById(btn.dataset.hide);
+    btn.addEventListener('click', function () {
+      var on = !t.classList.contains('hide');
+      t.classList.toggle('hide', on);
+      t.querySelectorAll('td.ja').forEach(function (td) { td.classList.remove('show'); });
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '意味を表示' : '意味を隠す';
+    });
+    t.addEventListener('click', function (e) {
+      var td = e.target.closest('td.ja');
+      if (td && t.classList.contains('hide')) td.classList.add('show');
+    });
+  });
+
+  // ---- チェックリスト（この端末のブラウザにだけ保存）----
+  var KEY = 'eigo-final-checklist-v1', state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  var boxes = document.querySelectorAll('#checks input');
+  function render() {
+    var n = 0;
+    boxes.forEach(function (b) { b.parentNode.classList.toggle('done', b.checked); if (b.checked) n++; });
+    document.getElementById('prog').textContent = n + ' / ' + boxes.length + ' できた';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.id];
+    b.addEventListener('change', function () {
+      state[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      render();
+    });
+  });
+  render();
+
+  // ---- 単語クイズ ----
+  var WEEK = { w8: 'Week 8', w9: 'Week 9', w10: 'Week 10', w11: 'Week 11', w12: 'Week 12' };
+  var bank = Array.prototype.map.call(document.querySelectorAll('table.vocab tr[data-w]'), function (tr) {
+    return { w: tr.dataset.w, en: tr.cells[0].textContent.trim(), ja: tr.cells[1].textContent.trim() };
+  });
+  var body = document.getElementById('qz-body');
+  var qs = [], cur = 0, score = 0, missed = [], dir = 'e2j', pool = [];
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  document.getElementById('qz-start').addEventListener('click', function () {
+    var range = document.getElementById('qz-range').value;
+    var num = +document.getElementById('qz-num').value;
+    dir = document.getElementById('qz-dir').value;
+    pool = range === 'all' ? bank : bank.filter(function (x) { return x.w === range; });
+    qs = shuffle(pool); if (num) qs = qs.slice(0, num);
+    cur = 0; score = 0; missed = [];
+    ask();
+  });
+  function ask() {
+    body.innerHTML = '';
+    if (cur >= qs.length) return finish();
+    var q = qs[cur];
+    // 選択肢：同じ週から優先して3つ（足りなければ全体から）
+    var same = shuffle(bank.filter(function (x) { return x !== q && x.w === q.w; }));
+    var other = shuffle(bank.filter(function (x) { return x !== q && x.w !== q.w; }));
+    var opts = shuffle([q].concat(same.concat(other).slice(0, 3)));
+    var qw = el('div', 'qword' + (dir === 'j2e' ? ' jp' : ''), dir === 'e2j' ? q.en : q.ja);
+    if (dir === 'e2j' && window.__eigoSay) qw.appendChild(window.__eigoSay(q.en));
+    body.appendChild(qw);
+    body.appendChild(el('div', 'qmeta', (cur + 1) + ' / ' + qs.length + '　' + WEEK[q.w]));
+    var box = el('div', 'choices');
+    opts.forEach(function (o) {
+      var b = el('button', dir === 'j2e' ? 'en' : '', dir === 'e2j' ? o.ja : o.en);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q;
+        if (ok) score++; else missed.push(q);
+        Array.prototype.forEach.call(box.children, function (c, i) { c.disabled = true; if (opts[i] === q) c.classList.add('ok'); });
+        if (!ok) b.classList.add('ng');
+        if (dir === 'j2e' && window.__eigoSay) { var ok2 = box.children[opts.indexOf(q)]; ok2.insertBefore(window.__eigoSay(q.en), ok2.firstChild); }
+        nx.hidden = false; nx.focus();
+      });
+      box.appendChild(b);
+    });
+    body.appendChild(box);
+    var st = el('div', 'status');
+    st.appendChild(el('span', 'score', '正解 ' + score));
+    var nx = el('button', 'btn', cur + 1 < qs.length ? '次へ →' : '結果を見る');
+    nx.type = 'button'; nx.hidden = true;
+    nx.addEventListener('click', function () { cur++; ask(); });
+    st.appendChild(nx);
+    body.appendChild(st);
+  }
+  function finish() {
+    var pct = qs.length ? Math.round(score / qs.length * 100) : 0;
+    body.appendChild(el('div', 'qword jp', score + ' / ' + qs.length + '（' + pct + '%）'));
+    body.appendChild(el('div', 'qmeta', pct >= 90 ? 'いい感じ。方向を変えてもう一回やってみよう。' : '間違えた単語を単語表で確認して、もう一回。'));
+    if (missed.length) {
+      var m = el('div', 'miss');
+      m.appendChild(el('b', '', '間違えた単語'));
+      var t = el('table'); t.className = 'vocab';
+      missed.forEach(function (x) {
+        var tr = el('tr'); tr.appendChild(el('td', '', x.en)); tr.appendChild(el('td', 'ja', x.ja)); t.appendChild(tr);
+      });
+      m.appendChild(t);
+      body.appendChild(m);
+    }
+  }
+
+  // ---- フォーム形式の選択問題（練習＝すぐ正誤、模試＝採点ボタンで）----
+  function mcMark(box, chosen) {
+    var a = +box.dataset.a, bs = box.querySelectorAll('.mo button');
+    bs.forEach(function (b, i) { b.disabled = true; if (i === a) b.classList.add('ok'); });
+    var ok = chosen === a;
+    if (!ok && chosen >= 0) bs[chosen].classList.add('ng');
+    box.classList.add(ok ? 'right' : 'wrong');
+    var fb = box.querySelector('.mfb');
+    if (fb) {
+      var head = fb.querySelector('.mres');
+      if (!head) { head = document.createElement('b'); head.className = 'mres'; fb.insertBefore(head, fb.firstChild); }
+      head.textContent = ok ? '正解！ ' : (chosen < 0 ? '未回答。正解は「' : '不正解。正解は「') + (ok ? '' : bs[a].textContent + '」 ');
+      head.style.color = ok ? 'var(--good)' : 'var(--bad)';
+      fb.hidden = false;
+    }
+    return ok;
+  }
+  function mcClear(box) {
+    box.classList.remove('right', 'wrong');
+    box.querySelectorAll('.mo button').forEach(function (b) { b.disabled = false; b.classList.remove('ok', 'ng', 'sel'); });
+    var fb = box.querySelector('.mfb'); if (fb) { var h = fb.querySelector('.mres'); if (h) h.remove(); fb.hidden = true; }
+  }
+  document.querySelectorAll('.mc').forEach(function (box) {
+    var bs = box.querySelectorAll('.mo button');
+    bs.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        if (box.classList.contains('mock')) { bs.forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); }
+        else { b.classList.add('sel'); mcMark(box, i); }
+      });
+    });
+  });
+  document.querySelectorAll('[data-mcreset]').forEach(function (btn) {
+    btn.addEventListener('click', function () { btn.closest('section.tab').querySelectorAll('.mc').forEach(mcClear); });
+  });
+  var mg = document.getElementById('mgrade');
+  if (mg) {
+    var WN = { w8: 'Week 8', w9: 'Week 9', w10: 'Week 10', w11: 'Week 11', w12: 'Week 12' };
+    mg.addEventListener('click', function () {
+      var boxes = document.querySelectorAll('.mc.mock'), n = 0, per = {};
+      boxes.forEach(function (box) {
+        var bs = Array.prototype.slice.call(box.querySelectorAll('.mo button'));
+        var ch = bs.findIndex(function (b) { return b.classList.contains('sel'); });
+        mcClear(box); if (ch >= 0) bs[ch].classList.add('sel');
+        var ok = mcMark(box, ch); if (ok) n++;
+        var w = box.dataset.w; per[w] = per[w] || [0, 0]; per[w][1]++; if (ok) per[w][0]++;
+      });
+      var sc = document.getElementById('mscore'), pts = n * 100 / boxes.length;
+      var weak = Object.keys(per).filter(function (w) { return per[w][0] < per[w][1]; });
+      sc.innerHTML = '合計点 <span class="big">' + (Math.round(pts * 10) / 10) + ' / 100 点</span>（' + n + ' / ' + boxes.length + ' 問正解）<br>' +
+        Object.keys(per).map(function (w) { return WN[w] + '：' + per[w][0] + '/' + per[w][1]; }).join('　') +
+        (weak.length ? '<br>間違えた問題のある週：' + weak.map(function (w) { return '<a href="#' + w + '" data-go="' + w + '">' + WN[w] + '</a>'; }).join('、') : '<br>全問正解！');
+      sc.hidden = false; sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('mreset').addEventListener('click', function () {
+      document.querySelectorAll('.mc.mock').forEach(mcClear);
+      document.getElementById('mscore').hidden = true; window.scrollTo(0, 0);
+    });
+  }
+
+  // ---- 読み上げ（Web Speech API）----
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { document.documentElement.classList.add('no-tts'); return; }
+  var TKEY = 'eigo-hyogen-tts-v1', tts = { rate: '0.85', voice: '' };
+  try { var sv = JSON.parse(localStorage.getItem(TKEY) || '{}'); if (sv && typeof sv === 'object') { if (sv.rate) tts.rate = sv.rate; if (sv.voice) tts.voice = sv.voice; } } catch (e) {}
+  function saveTts() { try { localStorage.setItem(TKEY, JSON.stringify(tts)); } catch (e) {} }
+  var rateSel = document.getElementById('tts-rate'), voiceSel = document.getElementById('tts-voice');
+  rateSel.value = tts.rate;
+  rateSel.addEventListener('change', function () { tts.rate = rateSel.value; saveTts(); });
+  var voices = [];
+  function loadVoices() {
+    var all = synth.getVoices().filter(function (v) { return /^en[-_]/i.test(v.lang); });
+    if (!all.length) return;
+    // イギリス英語 → アメリカ英語 → その他の順
+    function rank(v) { return /GB/i.test(v.lang) ? 0 : /US/i.test(v.lang) ? 1 : 2; }
+    all.sort(function (a, b) { return rank(a) - rank(b) || (b.localService - a.localService); });
+    voices = all;
+    voiceSel.innerHTML = '';
+    all.forEach(function (v) { var o = document.createElement('option'); o.value = v.name; o.textContent = v.name + '（' + v.lang + '）'; voiceSel.appendChild(o); });
+    if (tts.voice && all.some(function (v) { return v.name === tts.voice; })) voiceSel.value = tts.voice;
+  }
+  loadVoices();
+  if ('onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices);
+  voiceSel.addEventListener('change', function () { tts.voice = voiceSel.value; saveTts(); });
+
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  var playing = null;
+  function clean(t) {
+    return t.replace(/\s*→\s*/g, ', ').replace(/\s*\/\s*/g, ', ').replace(/[()（）]/g, ' ').replace(/£(\d+)\.00\b/g, '$1 pounds').replace(/£(\d+)\.(\d\d)/g, '$1 pounds $2').replace(/\s+/g, ' ').trim();
+  }
+  function stop() { synth.cancel(); if (playing) playing.classList.remove('on'); playing = null; }
+  function speak(text, btn) {
+    if (btn && playing === btn) { stop(); return; }
+    stop();
+    var u = new SpeechSynthesisUtterance(clean(text));
+    u.lang = 'en-GB'; u.rate = +tts.rate;
+    var v = voices.filter(function (x) { return x.name === (voiceSel.value || tts.voice); })[0] || voices[0];
+    if (v) { u.voice = v; u.lang = v.lang; }
+    if (btn) { playing = btn; btn.classList.add('on'); }
+    u.onend = u.onerror = function () { if (btn) btn.classList.remove('on'); if (playing === btn) playing = null; };
+    synth.speak(u);
+  }
+  function sayBtn(getText, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'say'; b.innerHTML = ICON; b.setAttribute('aria-label', label || '読み上げ');
+    b.addEventListener('click', function (e) { e.stopPropagation(); speak(getText(), b); });
+    return b;
+  }
+  document.getElementById('tts-test').addEventListener('click', function () { speak('Hello! This is the voice for your English notes.'); });
+
+  // 単語表
+  document.querySelectorAll('table.vocab tr[data-w]').forEach(function (tr) {
+    var td = tr.cells[0], word = td.textContent.trim();
+    td.insertBefore(sayBtn(function () { return word; }, word + ' を読み上げ'), td.firstChild);
+  });
+  // 長文（空欄つきの段落と注記は除く）
+  document.querySelectorAll('.passage p').forEach(function (p) {
+    if (p.querySelector('.bl') || p.classList.contains('note')) return;
+    var c = p.cloneNode(true);
+    c.querySelectorAll('.sp').forEach(function (x) { x.remove(); });
+    var text = c.textContent.replace(/^\s*Tip\s*[–-]\s*/, 'Tip. ');
+    p.insertBefore(sayBtn(function () { return text; }, '段落を読み上げ'), p.firstChild);
+  });
+  // 単語クイズ：問題文（英→日）か、解答後の正解（日→英）
+  window.__eigoSay = function (text) { return sayBtn(function () { return text; }, text + ' を読み上げ'); };
+  window.addEventListener('hashchange', stop);
+})();
+</script>
+</body>
+</html>
