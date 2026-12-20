@@ -12,6 +12,7 @@
   var CONF = {
     'linear-algebra': { count: '.q .done input', sheet: '.ans .fin', native: true },
     'linalg-basics':  { count: '.q .done input', sheet: '.ans .fin', native: true },
+    'linalg-final':   { count: '.q .done input', sheet: '.ans .fin', native: true },
     'kiso-math':      { count: '.q .done input', sheet: '.ans .fin', native: true },
     'joho-tsushin':   { count: '.q .done input', sheet: '.ans .fin', native: true },
     'physics':        { count: '#checksF input', sheet: '.ans, .key mjx-container' },
