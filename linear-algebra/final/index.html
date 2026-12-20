@@ -212,6 +212,21 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 .ch .ans ol.sol > li { margin-left: 0; padding-left: 33px; border-left: 0; background: linear-gradient(var(--b-line), var(--b-line)) 10px 0 / 2px 100% no-repeat; }
 .ch .ans ol.sol > li:last-child { background: none; }
 .ch .ans ol.sol > li::before { left: 0; }
+
+.viz2 { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 12px 0; }
+.viz2 .pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.viz2 .pre button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); cursor: pointer; min-height: 40px; }
+.viz2 .pre button[aria-pressed="true"] { border-color: var(--ink); background: var(--bg); font-weight: 700; }
+#eg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; touch-action: pan-y; background: var(--bg); border-radius: 10px; }
+.viz2 .ctl { display: grid; gap: 6px; margin-top: 8px; font-size: 14px; }
+.viz2 .ctl label { display: flex; align-items: center; gap: 8px; }
+.viz2 .ctl span { flex: 0 0 9em; }
+.viz2 .ctl input { flex: 1; min-width: 0; accent-color: var(--red); }
+.viz2 .ctl output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+.egmsg { min-height: 3em; margin: 8px 0 4px; font-size: 15px; }
+.eglegend { font-size: 13px; color: var(--sub); margin: 0; }
+.eglegend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 10px; }
+.eglegend i.l1 { background: #2f7bd6; } .eglegend i.l2 { background: #e08a00; } .eglegend i.l3 { background: var(--red); }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../../assets/theme.css">
@@ -243,6 +258,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
   <div class="inner">
     <h2>期末の範囲（シラバスより）</h2>
     <ol>
+      <li><a href="#img">まずイメージ：行列・固有値・対角化を動く図で</a></li>
       <li><a href="#qz">配信された小テスト5問の解説</a>（なす角・直交行列・固有ベクトル・対角化できない行列・$A^n$）</li>
       <li><a href="#c8">第8週 平面上の1次変換（回転、折り返し）と固有値</a></li>
       <li><a href="#c9">第9週 固有値と固有ベクトルの定義</a></li>
@@ -259,6 +275,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </section>
 <nav class="tabbar gut" aria-label="章の切り替え">
   <div class="inner tabs" id="tabs">
+    <a href="#img" data-t="img"><b>イメージ</b><span></span></a>
     <a href="#qz" data-t="qz"><b>小テスト</b><span></span></a>
     <a href="#c8" data-t="c8"><b>第8週</b><span></span></a>
     <a href="#c9" data-t="c9"><b>第9週</b><span></span></a>
@@ -271,6 +288,51 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </nav>
 <main class="gut"><div class="inner">
 <p class="sheet-hint">赤シート中：赤い部分をタップするとその式だけ見える。もう一度タップで隠れる。</p>
+
+<section class="ch" id="img" data-title="まずイメージ">
+<div class="ch-top"><span class="ch-no">イメージ<span class="badge">最初に</span></span><h2>行列・固有値・対角化を図でつかむ</h2><span class="ch-meta">スライダーを動かして「ブレない方向」を探す</span></div>
+<div class="step"><h3><span class="n">1</span>行列は「平面を変形する機械」</h3>
+<div class="explain">
+<p>行列 $A$ にベクトル $\boldsymbol{x}$ を入れると $A\boldsymbol{x}$ が出てくる。方眼紙の全部の点にかけると、マス目がゆがむ。下の「変形の進み具合」を 0 → 1 に動かすと、ふつうの方眼紙（$E$）が $A$ でゆがんでいくのが見える。</p>
+</div>
+<div class="viz2">
+  <div class="pre" role="group" aria-label="行列を選ぶ">
+    <button type="button" data-m="4,1,2,3" aria-pressed="true">$\begin{pmatrix}4&1\\ 2&3\end{pmatrix}$</button>
+    <button type="button" data-m="2,1,1,2" aria-pressed="false">$\begin{pmatrix}2&1\\ 1&2\end{pmatrix}$</button>
+    <button type="button" data-m="3,1,-1,1" aria-pressed="false">$\begin{pmatrix}3&1\\ -1&1\end{pmatrix}$</button>
+    <button type="button" data-m="0,-1,1,0" aria-pressed="false">90°回転</button>
+    <button type="button" data-m="0,1,1,0" aria-pressed="false">$y=x$ 折り返し</button>
+  </div>
+  <svg id="eg" viewBox="-160 -160 320 320" role="img" aria-label="行列による方眼紙の変形。赤い線が固有ベクトルの方向"></svg>
+  <div class="ctl">
+    <label><span>変形の進み具合</span><input type="range" id="egT" min="0" max="1" step="0.01" value="1"><output id="egTo">1.00</output></label>
+    <label><span>試すベクトルの向き</span><input type="range" id="egA" min="0" max="180" step="1" value="20"><output id="egAo">20°</output></label>
+  </div>
+  <p class="egmsg" id="egMsg" aria-live="polite"></p>
+  <p class="eglegend"><i class="l1"></i>試すベクトル $\boldsymbol{x}$　<i class="l2"></i>$A\boldsymbol{x}$　<i class="l3"></i>固有ベクトルの方向（ブレない方向）</p>
+</div>
+</div>
+<div class="step"><h3><span class="n">2</span>固有ベクトル＝変形しても向きが変わらない方向</h3>
+<div class="explain">
+<p>「試すベクトルの向き」を動かしてみて。たいていは $\boldsymbol{x}$（青）と $A\boldsymbol{x}$（オレンジ）の向きがズレる。でも<b>赤い線に重ねたときだけ、2本がまっすぐ同じ直線に乗る</b>。この方向が固有ベクトルで、何倍に伸びたかが固有値。</p>
+<p>$\begin{pmatrix}4&1\\ 2&3\end{pmatrix}$ なら、$(1,1)$ 方向は5倍、$(1,-2)$ 方向は2倍。$\det(A-\lambda E)=0$ は、この「ブレない方向と倍率」を計算で見つける手順。</p>
+</div></div>
+<div class="step"><h3><span class="n">3</span>対角化＝ブレない方向を軸にして見直す</h3>
+<div class="explain">
+<p>マス目の線のうち、赤い線に沿った方向は、変形しても同じ直線の上で伸び縮みするだけ。だから<b>軸を赤い2本に取り直せば、$A$ は「こっちを5倍、あっちを2倍」しているだけ</b>になる。これが $P^{-1}AP=\begin{pmatrix}5&0\\ 0&2\end{pmatrix}$。$P$ は「軸の取り直し」（固有ベクトルを並べた行列）。</p>
+<p>何回かけても「5倍・2倍」を繰り返すだけなので、$A^n$ は $5^n$ と $2^n$ で書ける（第12週）。</p>
+</div></div>
+<div class="step"><h3><span class="n">4</span>ほかの行列もためす</h3>
+<div class="explain">
+<ul>
+<li>$\begin{pmatrix}2&1\\ 1&2\end{pmatrix}$（対称行列）：赤い2本が<b>直角</b>に交わる。だから直交行列で対角化できる（第11週）。</li>
+<li>$\begin{pmatrix}3&1\\ -1&1\end{pmatrix}$：赤い線が<b>1本しかない</b>。軸が2本とれないので対角化できない（小テストの小4）。</li>
+<li>90°回転：赤い線が<b>ない</b>。全部の向きが変わるので実数の固有値がない（第8週）。</li>
+<li>$y=x$ 折り返し：$y=x$ 方向はそのまま（固有値1）、垂直な方向は逆向き（固有値 $-1$）。</li>
+</ul>
+<p>イメージがつかめたら、<a href="#c9" style="color:var(--ink)">第9週</a> から手を動かしていこう。</p>
+</div></div>
+</section>
 
 <section class="ch" id="qz" data-title="小テストの5問">
 <div class="ch-top"><span class="ch-no">小テスト<span class="badge">配信済み</span></span><h2>配信された小テスト5問の解説</h2><span class="ch-meta">5択の即答テク＋記述でも書ける解き方</span></div>
@@ -1279,7 +1341,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
       var qs = sec.querySelectorAll('.q'), n = qs.length, d = sec.querySelectorAll('.q.is-done').length;
       all += n; ok += d;
       var a = document.querySelector('.tabs a[data-t="' + sec.id + '"]');
-      if (a) { a.querySelector('span').textContent = d + '/' + n; a.classList.toggle('all-done', n > 0 && d === n); }
+      if (a) { a.querySelector('span').textContent = n ? d + '/' + n : ''; a.classList.toggle('all-done', n > 0 && d === n); }
     });
     document.getElementById('meterTxt').textContent = '解けた問題 ' + ok + ' / ' + all;
     document.getElementById('meterBar').style.width = (all ? ok / all * 100 : 0) + '%';
@@ -1289,7 +1351,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
   /* ---------- タブ ---------- */
   var ids = sections.map(function (s) { return s.id; });
   function show(id, scroll) {
-    if (ids.indexOf(id) < 0) id = 'qz';
+    if (ids.indexOf(id) < 0) id = 'img';
     sections.forEach(function (s) { s.hidden = s.id !== id; });
     document.querySelectorAll('.tabs a').forEach(function (a) {
       if (a.dataset.t === id) { a.setAttribute('aria-current', 'page'); var tb = document.getElementById('tabs'); tb.scrollLeft = a.offsetLeft - tb.clientWidth / 2 + a.offsetWidth / 2; }
@@ -1311,7 +1373,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
     try { history.replaceState(null, '', '#' + id); } catch (err) {}
     show(id, true);
   });
-  show((location.hash || '#qz').slice(1), false);
+  show((location.hash || '#img').slice(1), false);
 
   /* ---------- 赤シート ---------- */
   var btn = document.getElementById('sheetBtn');
@@ -1329,6 +1391,67 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
     k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
   });
 
+
+/* ---------- イメージタブ：方眼紙の変形と固有ベクトル ---------- */
+(function () {
+  var svg = document.getElementById('eg'); if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg', U = 22, M = [4, 1, 2, 3];
+  var tI = document.getElementById('egT'), aI = document.getElementById('egA');
+  var tO = document.getElementById('egTo'), aO = document.getElementById('egAo'), msg = document.getElementById('egMsg');
+  function el(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
+  function cur() { var t = +tI.value; return [1 - t + t * M[0], t * M[1], t * M[2], 1 - t + t * M[3]]; }
+  function ap(m, p) { return [m[0] * p[0] + m[1] * p[1], m[2] * p[0] + m[3] * p[1]]; }
+  function S(p) { return [p[0] * U, -p[1] * U]; }
+  function line(m, a, b, at) { var p = S(ap(m, a)), q = S(ap(m, b)); at.x1 = p[0]; at.y1 = p[1]; at.x2 = q[0]; at.y2 = q[1]; return el('line', at); }
+  function arrow(v, col, w) {
+    var p = S(v), L = Math.hypot(p[0], p[1]); if (L < 1) return;
+    var ux = p[0] / L, uy = p[1] / L;
+    el('line', { x1: 0, y1: 0, x2: p[0] - ux * 7, y2: p[1] - uy * 7, stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' });
+    el('path', { d: 'M' + p[0] + ' ' + p[1] + 'L' + (p[0] - ux * 12 - uy * 6) + ' ' + (p[1] - uy * 12 + ux * 6) + 'L' + (p[0] - ux * 12 + uy * 6) + ' ' + (p[1] - uy * 12 - ux * 6) + 'Z', fill: col });
+  }
+  function eig(m) { // 実固有値と固有ベクトル
+    var tr = m[0] + m[3], det = m[0] * m[3] - m[1] * m[2], D = tr * tr - 4 * det, out = [];
+    if (D < -1e-9) return out;
+    var ls = D < 1e-9 ? [tr / 2] : [(tr + Math.sqrt(D)) / 2, (tr - Math.sqrt(D)) / 2];
+    ls.forEach(function (l) {
+      var a = m[0] - l, b = m[1], c = m[2], d = m[3] - l, v;
+      if (Math.abs(a) + Math.abs(b) > 1e-9) v = [-b, a]; else if (Math.abs(c) + Math.abs(d) > 1e-9) v = [-d, c]; else { out.push({ l: l, v: [1, 0] }); out.push({ l: l, v: [0, 1] }); return; }
+      var n = Math.hypot(v[0], v[1]); out.push({ l: l, v: [v[0] / n, v[1] / n] });
+    });
+    return out;
+  }
+  function fmt(x) { var r = Math.round(x * 100) / 100; return (Math.abs(r - Math.round(r)) < 1e-9 ? Math.round(r) : r.toFixed(2)).toString().replace('-', '−'); }
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var m = cur(), R = 14;
+    for (var i = -R; i <= R; i++) {
+      var st = { stroke: i ? 'var(--line)' : 'var(--sub)', 'stroke-width': i ? 1 : 1.6 };
+      line(m, [i, -R], [i, R], Object.assign({}, st));
+      line(m, [-R, i], [R, i], Object.assign({}, st));
+    }
+    var sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (p) { return S(ap(m, p)).join(' '); });
+    el('path', { d: 'M' + sq.join('L') + 'Z', fill: 'var(--c, #2747a8)', 'fill-opacity': 0.12, stroke: 'none' });
+    var full = +tI.value > 0.995, es = full ? eig(M) : [];
+    es.forEach(function (e) { el('line', { x1: -e.v[0] * 160, y1: e.v[1] * 160, x2: e.v[0] * 160, y2: -e.v[1] * 160, stroke: 'var(--red)', 'stroke-width': 2.5, 'stroke-dasharray': '7 5', opacity: 0.8 }); });
+    var th = +aI.value * Math.PI / 180, x = [1.4 * Math.cos(th), 1.4 * Math.sin(th)], Ax = ap(m, x);
+    arrow(Ax, '#e08a00', 3.2); arrow(x, '#2f7bd6', 3.2);
+    tO.textContent = (+tI.value).toFixed(2); aO.textContent = aI.value + '°';
+    if (!full) { msg.textContent = '進み具合を 1 にすると、A の固有ベクトルの方向（赤い線）が出る。'; return; }
+    var cross = x[0] * Ax[1] - x[1] * Ax[0], nA = Math.hypot(Ax[0], Ax[1]), hit = nA > 1e-6 && Math.abs(cross) / (1.4 * nA) < Math.sin(2 * Math.PI / 180);
+    if (!es.length) msg.textContent = 'この行列は実数の固有ベクトルがない：どの向きでも青とオレンジがズレる。';
+    else if (hit) { var l0 = (x[0] * Ax[0] + x[1] * Ax[1]) / 1.96, l = es.reduce(function (b, e) { return Math.abs(e.l - l0) < Math.abs(b - l0) ? e.l : b; }, es[0].l); msg.innerHTML = '<b>ブレない！</b> 青とオレンジが同じ直線上 → 固有ベクトル。A をかけると <b>' + fmt(l) + ' 倍</b>（固有値 ' + fmt(l) + '）'; }
+    else msg.textContent = '向きがズレている（固有ベクトルではない）。赤い線に重ねてみて。' + (es.length === 1 ? '（この行列は赤い線が1本だけ）' : '');
+  }
+  document.querySelectorAll('.viz2 .pre button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      M = b.dataset.m.split(',').map(Number);
+      document.querySelectorAll('.viz2 .pre button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      draw();
+    });
+  });
+  tI.addEventListener('input', draw); aI.addEventListener('input', draw);
+  draw();
+})();
 })();
 </script>
 </body>
