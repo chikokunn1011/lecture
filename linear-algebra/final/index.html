@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="ja" data-lec="linalg-final">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>線形代数応用 期末対策ノート</title>
+<style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'code'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Layout: 教科書＋蛍光ペン＋赤ペン。上部に章タブ（1章ずつ表示）、各章は「覚える→わかる→注意→解く」の順。
+   大胆さは1か所だけ：蛍光マーカーと赤シート。それ以外は静かに。 */
+:root {
+  --bg: #eef1f5;
+  --paper: #ffffff;
+  --ink: #1a2b4a;
+  --sub: #56657c;
+  --line: #d9e0e8;
+  --marker: #ffe45c;
+  --marker-ink: #1a2b4a;
+  --red: #d4322c;
+  --red-soft: #fdeceb;
+  --sheet: #e0453f;
+  --ok: #1e7b55;
+  --ok-soft: #e3f3ea;
+  --tab: #e3e8ef;
+  --f-head: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161f; --paper: #19202c; --ink: #e5eaf2; --sub: #9daabd; --line: #2c3646;
+    --marker: #6b5a00; --marker-ink: #fff6c2; --red: #ff7d72; --red-soft: #3a1f1e; --sheet: #c8372f;
+    --ok: #63d19f; --ok-soft: #173326; --tab: #222b39; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161f; --paper: #19202c; --ink: #e5eaf2; --sub: #9daabd; --line: #2c3646;
+  --marker: #6b5a00; --marker-ink: #fff6c2; --red: #ff7d72; --red-soft: #3a1f1e; --sheet: #c8372f;
+  --ok: #63d19f; --ok-soft: #173326; --tab: #222b39; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.85;
+}
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 880px; margin: 0 auto; }
+
+/* ---------- hero ---------- */
+.hero { background: var(--paper); border-bottom: 1px solid var(--line); padding-block: 28px 22px; }
+.hero .inner { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: center; }
+.course { font-size: 13px; color: var(--sub); }
+.home-link { display: inline-block; font-size: 13px; color: var(--sub); text-decoration: none; margin-bottom: 6px; }
+.home-link:hover { color: var(--ink); text-decoration: underline; }
+h1 { font-family: var(--f-head); font-weight: 900; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin: 4px 0 12px; text-wrap: balance; letter-spacing: .01em; }
+.lead { margin: 0 0 16px; color: var(--sub); max-width: 46ch; }
+.euler { font-size: 22px; margin: 6px 0 2px; }
+.euler-note { font-size: 13px; color: var(--sub); margin: 0; }
+#phasor { width: 100%; height: auto; display: block; }
+.status { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 18px; }
+.meter { flex: 1 1 220px; min-width: 0; }
+.meter .bar { height: 8px; border-radius: 4px; background: var(--tab); overflow: hidden; }
+.meter .bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.meter .txt { font-size: 13px; color: var(--sub); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.sheet-btn { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: 2px solid var(--sheet); background: var(--paper); color: var(--sheet); cursor: pointer; }
+.sheet-btn[aria-pressed="true"] { background: var(--sheet); color: #fff; }
+.sheet-btn:focus-visible, .tabs a:focus-visible, summary:focus-visible, .done input:focus-visible, .nextprev a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- 講義の流れ ---------- */
+.flow { padding-block: 20px 6px; }
+.flow h2 { font-family: var(--f-head); font-size: 15px; font-weight: 900; margin: 0 0 8px; }
+.flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
+.flow li { display: flex; align-items: center; gap: 4px; font-size: 13.5px; }
+.flow li + li::before { content: "›"; color: var(--sub); margin-right: 2px; }
+.flow a { color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--sub); }
+.flow a:hover { border-bottom-style: solid; }
+.flow p { font-size: 13.5px; color: var(--sub); margin: 8px 0 0; max-width: 70ch; }
+
+/* ---------- tabs ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.tabbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; padding-block: 10px; scrollbar-width: thin; }
+.tabs a { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 62px; padding: 5px 10px 4px; border-radius: 8px; color: var(--ink); text-decoration: none; background: var(--tab); line-height: 1.3; }
+.tabs a b { font-size: 13.5px; }
+.tabs a span { font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.tabs a[aria-current="page"] span { color: var(--paper); opacity: .8; }
+.tabs a.all-done span { color: var(--ok); font-weight: 700; }
+.tabs a[aria-current="page"].all-done span { color: var(--paper); }
+
+/* ---------- chapter ---------- */
+main { padding-block: 26px 80px; }
+.ch[hidden] { display: none; }
+.ch { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 90px); }
+.ch-top { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.ch-no { font-family: var(--f-head); font-weight: 900; font-size: 15px; color: var(--sub); }
+.ch-top h2 { font-family: var(--f-head); font-weight: 900; font-size: clamp(24px, 4vw, 32px); line-height: 1.25; margin: 0; text-wrap: balance; flex-basis: 100%; }
+.ch-meta { font-size: 13px; color: var(--sub); }
+.step { margin-top: 26px; }
+.step > h3 { font-family: var(--f-head); font-weight: 900; font-size: 17px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+.step > h3 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 13px; }
+.step > h3 small { font-family: var(--f-body); font-weight: 400; font-size: 13px; color: var(--sub); }
+
+/* 1. 覚える：蛍光ペン */
+.memo { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; display: grid; gap: 4px; }
+.memo .row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.memo .row:last-child { border-bottom: 0; }
+.memo .lbl { font-size: 13.5px; font-weight: 700; color: var(--sub); }
+.memo .val { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.key { background: linear-gradient(transparent 38%, var(--marker) 38%, var(--marker) 92%, transparent 92%); color: var(--marker-ink); padding: 0 3px; border-radius: 2px; position: relative; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+body.redsheet .key { background: var(--sheet); color: transparent; cursor: pointer; }
+body.redsheet .key * { visibility: hidden; }
+body.redsheet .key.peek { background: linear-gradient(transparent 38%, var(--marker) 38%, var(--marker) 92%, transparent 92%); color: var(--marker-ink); }
+body.redsheet .key.peek * { visibility: visible; }
+.sheet-hint { display: none; font-size: 13px; color: var(--sheet); margin: 6px 0 0; }
+body.redsheet .sheet-hint { display: block; }
+
+/* 2. わかる */
+.explain { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.explain p, .explain li { max-width: 68ch; }
+.explain p { margin: 6px 0; }
+.explain ul, .explain ol { margin: 6px 0; padding-left: 1.3em; }
+.f { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.fig { margin: 12px 0 6px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.fig figure { margin: 0; flex: 1 1 240px; min-width: 0; max-width: 360px; }
+.fig figure > svg { width: 100%; height: auto; display: block; }
+.fig figcaption { font-size: 12.5px; color: var(--sub); text-align: center; margin-top: 2px; }
+table.v { border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+table.v th, table.v td { border: 1px solid var(--line); padding: 4px 10px; text-align: center; font-variant-numeric: tabular-nums; }
+table.v th { background: var(--tab); }
+.tbl { overflow-x: auto; }
+.block { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0; font-size: 14px; }
+.block .box { border: 2px solid var(--ink); border-radius: 8px; padding: 6px 14px; background: var(--bg); }
+.block .arr { color: var(--sub); }
+
+/* 3. 注意：赤ペン */
+.redpen { display: grid; gap: 8px; }
+.redpen p { margin: 0; padding: 8px 14px 8px 16px; border-left: 3px solid var(--red); background: var(--red-soft); border-radius: 0 8px 8px 0; font-size: 15px; max-width: none; }
+.redpen p b:first-child { color: var(--red); margin-right: 4px; }
+.redpen p.trap { display: none; }
+
+/* 4. 解く */
+.probs { display: grid; gap: 12px; }
+.q { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.q.is-done { border-color: var(--ok); }
+.q .qh { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.q .tag { font-family: var(--f-head); font-weight: 900; font-size: 15px; }
+.q .src { font-size: 12px; color: var(--sub); }
+.done { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--sub); cursor: pointer; user-select: none; }
+.done input { width: 18px; height: 18px; accent-color: var(--ok); }
+.q.is-done .done { color: var(--ok); font-weight: 700; }
+.probs > .q { min-width: 0; }
+.q .body { margin-top: 6px; overflow-x: auto; overflow-y: hidden; }
+.ans { overflow-x: auto; overflow-y: hidden; }
+details { margin-top: 10px; }
+summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ink); width: fit-content; padding: 3px 14px; border: 1.5px solid var(--ink); border-radius: 999px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details[open] summary { background: var(--ink); color: var(--paper); }
+.ans { margin-top: 10px; padding: 10px 14px; border-left: 3px solid var(--ok); background: var(--ok-soft); border-radius: 0 8px 8px 0; }
+.ans .fin { font-weight: 700; color: var(--ok); }
+.ans .use { margin: 0 0 10px; padding: 8px 12px; background: var(--paper); border: 1px dashed var(--line); border-radius: 8px; font-size: 14px; }
+.ans .use > b { display: block; margin-bottom: 2px; }
+.ans .use ul { margin: 0; padding-left: 1.2em; }
+.ans .use li { margin: 3px 0; }
+.ans .pt { margin: 12px 0 2px; font-weight: 700; }
+.ans ol.sol { margin: 4px 0 6px; padding-left: 1.5em; }
+.ans ol.sol li { margin: 6px 0; }
+.ans .why { display: block; font-size: 13px; color: var(--sub); margin-top: 1px; }
+.ans .conc { margin: 6px 0; }
+.ans .chk { margin: 4px 0 0; font-size: 13px; color: var(--sub); }
+.spec { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0; }
+.spec figure { margin: 0; flex: 1 1 240px; min-width: 0; max-width: 340px; }
+.spec figcaption { font-size: 12.5px; color: var(--sub); text-align: center; }
+.spec figure > svg { width: 100%; height: auto; display: block; }
+.mock-intro { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 14px 20px; }
+.mock-intro p { margin: 4px 0; }
+.nextprev { display: flex; justify-content: space-between; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+.nextprev a { color: var(--ink); text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 14px; }
+.nextprev a:hover { border-color: var(--ink); }
+.nextprev .spacer { flex: 1; }
+
+@media (max-width: 760px) {
+  .hero .inner { grid-template-columns: minmax(0, 1fr); }
+  .hero .viz { max-width: 340px; }
+  .memo { padding: 10px 14px; }
+  .memo .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .explain { padding: 14px; }
+  .q { padding: 12px 14px; }
+  .done { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .meter .bar i { transition: none; } }
+</style>
+<style>
+/* 期末ノートの追加分 */
+.scope { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-top: 14px; font-size: 14px; }
+.scope p { margin: 4px 0; max-width: 72ch; }
+.euler { font-size: 19px; line-height: 1.6; overflow-x: auto; overflow-y: hidden; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 0 8px; border-radius: 6px; background: var(--red-soft); color: var(--red); margin-left: 6px; vertical-align: middle; }
+ol.opts { margin: 8px 0 0; padding-left: 2em; }
+ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
+.q .body, .ans ol.sol li, .ans .conc, .ans .chk, .ans .use li, .redpen p, .explain p, .explain li { overflow-x: auto; overflow-y: hidden; }
+/* li に overflow があると theme の番号丸（left:-12px）が切れるので、丸と縦線を li の内側に描く（joho-tsushin と同じ） */
+.ch .ans ol.sol > li { margin-left: 0; padding-left: 33px; border-left: 0; background: linear-gradient(var(--b-line), var(--b-line)) 10px 0 / 2px 100% no-repeat; }
+.ch .ans ol.sol > li:last-child { background: none; }
+.ch .ans ol.sol > li::before { left: 0; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/theme.js" defer></script>
+</head>
+<body>
+<header class="hero gut">
+  <div class="inner" style="grid-template-columns:minmax(0,1fr)">
+    <div>
+      <a class="home-link" href="../../">← 講義一覧</a>
+      <div class="course">線形代数応用 ／ 期末範囲：第8〜12週＋小テスト</div>
+      <h1>期末テスト対策ノート</h1>
+      <p class="lead">配信された小テスト5問とシラバスから作成。小テストの解説 → 各週のまとめ（覚える → わかる → 注意 → 解く）→ 5択の類題 → 期末模試の順。</p>
+      <p class="lead" style="margin-top:-8px"><b>内積・1次独立・掃き出し法があやしいなら <a href="../" style="color:var(--ink)">中間対策ノート</a>、行列式・逆行列から不安なら <a href="../basics/" style="color:var(--ink)">基礎ノート</a> へ。</b></p>
+      <div class="euler">$A\boldsymbol{x}=\lambda\boldsymbol{x}\ (\boldsymbol{x}\ne\boldsymbol{0})\ \Longrightarrow\ P^{-1}AP=\begin{pmatrix}\lambda_1&&\\&\ddots&\\&&\lambda_n\end{pmatrix},\ A^n=PD^nP^{-1}$</div>
+      <p class="euler-note">期末はこの1本の流れ。固有値・固有ベクトルを求める → 並べて対角化 → $n$ 乗や漸化式に使う。</p>
+      <div class="status">
+        <div class="meter" aria-live="polite">
+          <div class="bar"><i id="meterBar"></i></div>
+          <div class="txt" id="meterTxt">解けた問題 0 / 0</div>
+        </div>
+        <button type="button" class="sheet-btn" id="sheetBtn" aria-pressed="false">赤シートで隠す</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="flow gut" aria-label="講義の流れ">
+  <div class="inner">
+    <h2>期末の範囲（シラバスより）</h2>
+    <ol>
+      <li><a href="#qz">配信された小テスト5問の解説</a>（なす角・直交行列・固有ベクトル・対角化できない行列・$A^n$）</li>
+      <li><a href="#c8">第8週 平面上の1次変換（回転、折り返し）と固有値</a></li>
+      <li><a href="#c9">第9週 固有値と固有ベクトルの定義</a></li>
+      <li><a href="#c10">第10週 固有値と固有ベクトルの求め方</a></li>
+      <li><a href="#c11">第11週 行列の対角化</a></li>
+      <li><a href="#c12">第12週 対角化の応用（$A^n$・漸化式）、これまでのまとめ</a></li>
+      <li><a href="#qzr">小テスト形式の類題（5択12問）</a> → <a href="#mock">期末模試</a></li>
+    </ol>
+    <div class="scope">
+      <p><b>このノートの前提</b>：教科書・板書がないので、記号は一般的な教科書に合わせた（単位行列 $E$、固有方程式は $\det(A-\lambda E)=0$）。授業と書き方が違ったら授業に合わせて読みかえて。</p>
+      <p>小テストに内積（なす角）と直交行列が出ているので、中間範囲の第5週（内積・正規直交基底）も期末に出る前提で入れてある。試験の形式（問題数・時間）は未確認なので、模試は小テストと同じ5択中心＋記述2問・60分の想定。</p>
+    </div>
+  </div>
+</section>
+<nav class="tabbar gut" aria-label="章の切り替え">
+  <div class="inner tabs" id="tabs">
+    <a href="#qz" data-t="qz"><b>小テスト</b><span></span></a>
+    <a href="#c8" data-t="c8"><b>第8週</b><span></span></a>
+    <a href="#c9" data-t="c9"><b>第9週</b><span></span></a>
+    <a href="#c10" data-t="c10"><b>第10週</b><span></span></a>
+    <a href="#c11" data-t="c11"><b>第11週</b><span></span></a>
+    <a href="#c12" data-t="c12"><b>第12週</b><span></span></a>
+    <a href="#qzr" data-t="qzr"><b>5択類題</b><span></span></a>
+    <a href="#mock" data-t="mock"><b>期末模試</b><span></span></a>
+  </div>
+</nav>
+<main class="gut"><div class="inner">
+<p class="sheet-hint">赤シート中：赤い部分をタップするとその式だけ見える。もう一度タップで隠れる。</p>
+
+<section class="ch" id="qz" data-title="小テストの5問">
+<div class="ch-top"><span class="ch-no">小テスト<span class="badge">配信済み</span></span><h2>配信された小テスト5問の解説</h2><span class="ch-meta">5択の即答テク＋記述でも書ける解き方</span></div>
+<div class="step"><h3><span class="n">1</span>覚える</h3>
+<div class="memo">
+<div class="row"><span class="lbl">なす角</span><span class="val"><span class="key">$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\|\boldsymbol{b}\|}$</span>、$\mathbb{R}^n$ でも同じ。$\cos$ が $\frac12,\frac1{\sqrt2},\frac{\sqrt3}2,0$ なら $\frac\pi3,\frac\pi4,\frac\pi6,\frac\pi2$</span></div>
+<div class="row"><span class="lbl">直交行列</span><span class="val"><span class="key">$P^TP=E$ ⇔ 列（行）が長さ1で互いに直交</span>。まず行の長さで消去、残りを内積でチェック</span></div>
+<div class="row"><span class="lbl">固有ベクトルの判定</span><span class="val"><span class="key">$A\boldsymbol{x}$ を計算して $\boldsymbol{x}$ の何倍かを見る</span>。何倍にもならなければ固有ベクトルではない</span></div>
+<div class="row"><span class="lbl">対角化できない</span><span class="val"><span class="key">重解 $\lambda$ で $\operatorname{rank}(A-\lambda E)$ が大きすぎる</span>（2次なら重解かつ $A\ne\lambda E$）</span></div>
+<div class="row"><span class="lbl">$A^n$ の選択肢</span><span class="val"><span class="key">固有値の $n$ 乗だけが出る</span>＋<span class="key">$n=0$ で $E$、$n=1$ で $A$</span></span></div>
+</div></div>
+<div class="step"><h3><span class="n">2</span>わかる</h3>
+<div class="explain">
+<p>配信された小テスト5問はどれも5択。期末も同じ範囲なので、<b>「選択肢を代入して確かめる」</b>テクが一番効く。正面から計算するより速くて、計算ミスもしにくい。</p>
+<p>ただし記述で出たときのために、下の解答には「正面から解く手順」も書いてある。各週の詳しい説明は第8〜12週のタブにある。</p>
+<ul>
+<li>なす角 → 第5週（中間範囲）の内積。$\mathbb{R}^4$ になっても計算は同じ</li>
+<li>直交行列 → 第11週の「対称行列の対角化」で使う</li>
+<li>固有値・固有ベクトル → 第9・10週</li>
+<li>対角化できるか → 第11週</li>
+<li>$A^n$ → 第12週（対角化の応用）</li>
+</ul>
+</div></div>
+<div class="step"><h3><span class="n">3</span>注意</h3>
+<div class="redpen">
+<p><b>ノルム</b>$\|\boldsymbol{a}\|$ は成分の2乗を全部足してからルート。$\mathbb{R}^4$ なら4つ。ルートを忘れると $\cos$ が $\frac14$ などになって選択肢にない値になる。</p>
+<p><b>直交行列</b>長さ1だけでは足りない（小2の3番）。直交もしているか必ず確かめる。</p>
+<p><b>固有ベクトルの本数</b>重解の固有値でも、固有ベクトルが2本とれるとは限らない（小3）。</p>
+<p><b>$\pm i$</b>$\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$（$90^\circ$ 回転）は実数の固有値がないけど、固有値が異なるので複素数の範囲では対角化できる扱い（小4）。</p>
+</div></div>
+<div class="step"><h3><span class="n">4</span>解く（原題）</h3>
+<div class="probs">
+<div class="q"><div class="qh"><span class="tag">小1</span><span class="src">原題</span></div>
+<div class="body">$\mathbb{R}^4$ のベクトル $\boldsymbol{a}=\begin{pmatrix}1\\1\\-1\\-1\end{pmatrix},\ \boldsymbol{b}$<wbr>${}=\begin{pmatrix}1\\-1\\-1\\-1\end{pmatrix}$ のなす角は？<ol class="opts"><li>$\frac\pi2$</li><li>$\frac\pi3$</li><li>$\frac{3\pi}4$</li><li>$\frac\pi6$</li><li>$\frac\pi4$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>内積とノルム</b>：$(\boldsymbol{a},\boldsymbol{b})=a_1b_1+a_2b_2+\cdots+a_nb_n$、$\|\boldsymbol{a}\|=\sqrt{(\boldsymbol{a},\boldsymbol{a})}$（成分の2乗を<b>全部</b>足してルート）。</li>
+<li><b>なす角</b>：$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\,\|\boldsymbol{b}\|}$、$0\le\theta\le\pi$。$\mathbb{R}^4$ でも $\mathbb{R}^2$ と同じ式。</li>
+<li><b>覚えておく cos の値</b>：$\frac12\to\frac\pi3$、$\frac1{\sqrt2}\to\frac\pi4$、$\frac{\sqrt3}2\to\frac\pi6$、$0\to\frac\pi2$、$-\frac12\to\frac{2\pi}3$、$-\frac1{\sqrt2}\to\frac{3\pi}4$。</li>
+</ul></div>
+<ol class="sol">
+<li>$(\boldsymbol{a},\boldsymbol{b})$<wbr>${}=1\cdot1+1\cdot(-1)+(-1)(-1)+(-1)(-1)$<wbr>${}=1-1+1+1=2$ <span class="why">理由：成分ごとにかけて4つ全部足す。</span></li>
+<li>$\|\boldsymbol{a}\|=\sqrt{1+1+1+1}=2$、$\|\boldsymbol{b}\|=\sqrt{1+1+1+1}=2$ <span class="why">理由：成分の2乗の和のルート。$\pm1$ が4つなので4。</span></li>
+<li>$\cos\theta=\dfrac{2}{2\cdot2}=\dfrac12$ <span class="why">理由：なす角の公式。</span></li>
+<li>$0\le\theta\le\pi$ で $\cos\theta=\frac12$ なのは $\theta=\frac\pi3$ <span class="why">理由：なす角は $0$ 以上 $\pi$ 以下でとるので1つに決まる。</span></li>
+</ol>
+<p class="conc">$\cos\theta=\frac12$ なので <span class="fin">$\frac\pi3$（2番）</span></p>
+<p class="chk">検算：$\boldsymbol{a}-\boldsymbol{b}=(0,2,0,0)^T$ で $\|\boldsymbol{a}-\boldsymbol{b}\|^2=4$。余弦定理 $\|\boldsymbol{a}\|^2+\|\boldsymbol{b}\|^2-2\|\boldsymbol{a}\|\|\boldsymbol{b}\|\cos\theta$<wbr>${}=4+4-8\cdot\frac12$<wbr>${}=4$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">小2</span><span class="src">原題</span></div>
+<div class="body">次のうち、直交行列はどれか？<ol class="opts"><li>$\dfrac1{20}\begin{pmatrix}3&1&0\\ 1&-3&20\\ 2&-6&-1\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}1&0&0\\ 0&2&0\\ 0&0&3\end{pmatrix}$</li><li>$\dfrac1{\sqrt3}\begin{pmatrix}1&1&-1\\ 1&-1&1\\ -1&1&1\end{pmatrix}$</li><li>$\dfrac16\begin{pmatrix}1&1&-2\\ 2&-1&1\\ -1&2&1\end{pmatrix}$</li><li>$\dfrac1{3\sqrt5}\begin{pmatrix}\sqrt5&2\sqrt5&2\sqrt5\\ 2&-5&4\\ -6&0&3\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>直交行列</b>：$P^TP=E$ を満たす行列。⇔ 列ベクトル（行ベクトルでも同じ）が<b>どれも長さ1で、互いに直交</b>（正規直交基底）。</li>
+<li><b>即答テク</b>：まず「各行の長さが1か」を見る。前の係数 $c$ があるときは「（中身の行の2乗和）$\times c^2=1$」か調べる。1つでも外れたら消せる。</li>
+</ul></div>
+<ol class="sol">
+<li>1番：1行目 $\frac1{20}(3,1,0)$ の長さの2乗は $\frac{9+1+0}{400}=\frac1{40}\ne1$。✕ <span class="why">理由：長さ1でない行があれば直交行列ではない。</span></li>
+<li>2番：1行目 $\frac13(1,0,0)$ の長さは $\frac13\ne1$。✕ <span class="why">理由：同じ理由。対角行列が直交行列になるのは対角成分が $\pm1$ のときだけ。</span></li>
+<li>3番：各行の長さは $\frac{1+1+1}{3}=1$ でOK。でも1行目と2行目の内積は $\frac13(1\cdot1+1\cdot(-1)+(-1)\cdot1)=-\frac13\ne0$。✕ <span class="why">理由：長さ1でも、直交していなければダメ。</span></li>
+<li>4番：1行目 $\frac16(1,1,-2)$ の長さの2乗は $\frac{1+1+4}{36}=\frac16\ne1$。✕ <span class="why">理由：係数が $\frac1{\sqrt6}$ なら長さ1だった。</span></li>
+<li>5番：中身の各行の2乗和は $5+20+20=45$、$4+25+16=45$、$36+0+9=45$。係数の2乗 $\frac1{45}$ をかけると全部1。 <span class="why">理由：長さの条件OK。</span></li>
+<li>5番の行どうしの内積（中身だけで0か見ればよい）：1行目・2行目 $2\sqrt5-10\sqrt5+8\sqrt5=0$、1行目・3行目 $-6\sqrt5+0+6\sqrt5=0$、2行目・3行目 $-12+0+12=0$。 <span class="why">理由：3組とも直交。</span></li>
+</ol>
+<p class="conc">行が正規直交になっているのは5番だけなので <span class="fin">5番</span></p>
+<p class="chk">検算：直交行列なら $\det=\pm1$。5番の中身の行列式は $\sqrt5(-15-0)-2\sqrt5(6+24)+2\sqrt5(0-30)=-135\sqrt5$、係数の3乗 $\frac1{(3\sqrt5)^3}=\frac1{135\sqrt5}$ をかけて $-1$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">小3</span><span class="src">原題</span></div>
+<div class="body">行列 $A=\begin{pmatrix}-1&1&-1\\ 2&1&1\\ 0&-2&1\end{pmatrix}$ の固有値・固有ベクトルの組み合わせとして正しいものはどれか？<ol class="opts"><li>固有値 $0$：$\begin{pmatrix}1\\2\\2\end{pmatrix}$、固有値 $1$：$\begin{pmatrix}2\\1\\-2\end{pmatrix}$</li><li>固有値 $-1$：$\begin{pmatrix}-3\\2\\2\end{pmatrix}$、固有値 $1$：$\begin{pmatrix}-1\\0\\2\end{pmatrix},\ \begin{pmatrix}4\\1\\0\end{pmatrix}$</li><li>固有値 $-1$：$\begin{pmatrix}-3\\2\\2\end{pmatrix}$、固有値 $1$：$\begin{pmatrix}-1\\0\\2\end{pmatrix}$</li><li>固有値 $-1$：$\begin{pmatrix}2\\0\\1\end{pmatrix}$、固有値 $1$：$\begin{pmatrix}2\\2\\1\end{pmatrix},\ \begin{pmatrix}3\\-1\\5\end{pmatrix}$</li><li>固有値 $-1$：$\begin{pmatrix}2\\0\\1\end{pmatrix}$、固有値 $1$：$\begin{pmatrix}2\\2\\1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値・固有ベクトルの定義</b>：$A\boldsymbol{x}=\lambda\boldsymbol{x}$ かつ $\boldsymbol{x}\ne\boldsymbol{0}$ のとき、$\lambda$ が固有値、$\boldsymbol{x}$ が固有ベクトル。</li>
+<li><b>即答テク</b>：固有方程式を解かなくても、選択肢のベクトルに $A$ をかけて「$\lambda$ 倍になっているか」を確かめれば判定できる（行列×ベクトル1回で済む）。</li>
+</ul></div>
+<ol class="sol">
+<li>1番の $\begin{pmatrix}1\\2\\2\end{pmatrix}$：$A\begin{pmatrix}1\\2\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1+2-2\\2+2+2\\0-4+2\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\6\\-2\end{pmatrix}\ne0\cdot\begin{pmatrix}1\\2\\2\end{pmatrix}$。✕ <span class="why">理由：固有値0なら $A\boldsymbol{x}=\boldsymbol{0}$ になるはず。</span></li>
+<li>$\begin{pmatrix}-3\\2\\2\end{pmatrix}$：$A\begin{pmatrix}-3\\2\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}3+2-2\\-6+2+2\\0-4+2\end{pmatrix}$<wbr>${}=\begin{pmatrix}3\\-2\\-2\end{pmatrix}$<wbr>${}=-1\cdot\begin{pmatrix}-3\\2\\2\end{pmatrix}$。○ <span class="why">理由：$-1$ 倍になったので固有値 $-1$ の固有ベクトル。</span></li>
+<li>$\begin{pmatrix}-1\\0\\2\end{pmatrix}$：$A\begin{pmatrix}-1\\0\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}1+0-2\\-2+0+2\\0+0+2\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\0\\2\end{pmatrix}$。○ <span class="why">理由：そのまま（1倍）なので固有値1の固有ベクトル。</span></li>
+<li>2番の $\begin{pmatrix}4\\1\\0\end{pmatrix}$：$A\begin{pmatrix}4\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}-4+1\\8+1\\-2\end{pmatrix}$<wbr>${}=\begin{pmatrix}-3\\9\\-2\end{pmatrix}$。1倍になっていない。✕ <span class="why">理由：1つでも違うベクトルが入っていたらその選択肢は間違い。</span></li>
+<li>4・5番の $\begin{pmatrix}2\\0\\1\end{pmatrix}$：$A\begin{pmatrix}2\\0\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}-2+0-1\\4+0+1\\0+0+1\end{pmatrix}$<wbr>${}=\begin{pmatrix}-3\\5\\1\end{pmatrix}\ne-1\cdot\begin{pmatrix}2\\0\\1\end{pmatrix}$。✕ <span class="why">理由：$-1$ 倍なら $(-2,0,-1)^T$ になるはず。</span></li>
+</ol>
+<p class="conc">全部のベクトルが正しいのは <span class="fin">3番</span></p>
+<p class="chk">検算：固有方程式は $\det(A-\lambda E)=-(\lambda-1)^2(\lambda+1)$ で固有値は $-1,\ 1$（重解）。$\lambda=1$ の固有空間は $\operatorname{rank}(A-E)=2$ なので $3-2=1$ 次元。だから $\lambda=1$ の独立な固有ベクトルは1本だけで、2本書いてある2番は形からしてもおかしい（この $A$ は対角化できない）✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">小4</span><span class="src">原題</span></div>
+<div class="body">次のうち、対角化可能でない行列はどれか？<ol class="opts"><li>$\begin{pmatrix}2&0\\ 0&2\end{pmatrix}$</li><li>$\begin{pmatrix}2&3\\ 0&1\end{pmatrix}$</li><li>$\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$</li><li>$\begin{pmatrix}0&0\\ 0&0\end{pmatrix}$</li><li>$\begin{pmatrix}3&1\\ -1&1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>対角化できる条件</b>：$n$ 次の行列が対角化できる ⇔ 1次独立な固有ベクトルが $n$ 本とれる ⇔ 各固有値で（固有空間の次元）＝（重解の重複度）。</li>
+<li><b>すぐ○にできる場合</b>：最初から対角行列／固有値が全部ちがう（2次なら重解でない）。</li>
+<li><b>あやしいのは重解のときだけ</b>：固有値 $\lambda$ が重解で $A\ne\lambda E$ なら、$\operatorname{rank}(A-\lambda E)=1$ で固有空間は1次元 → 対角化できない。</li>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+</ul></div>
+<ol class="sol">
+<li>1番 $2E$ と4番 $O$ は最初から対角行列。○ <span class="why">理由：$P=E$ で $P^{-1}AP=A$ がもう対角。</span></li>
+<li>2番：上三角なので固有値は対角成分の $2,1$。ちがう値なので対角化できる。○ <span class="why">理由：固有値が全部ちがえば、固有ベクトルは自動的に1次独立。</span></li>
+<li>3番：$\lambda^2-0\cdot\lambda+(0+1)=\lambda^2+1=0$ で $\lambda=\pm i$。ちがう値なので（複素数の範囲で）対角化できる。○ <span class="why">理由：重解ではない。実数の固有値はないが、複素行列 $P$ を使えば対角化できる。</span></li>
+<li>5番：$\lambda^2-4\lambda+(3+1)=(\lambda-2)^2$ で $\lambda=2$ が重解。 <span class="why">理由：2次の固有方程式の公式。</span></li>
+<li>$A-2E=\begin{pmatrix}1&1\\ -1&-1\end{pmatrix}$ は rank 1。固有空間 $\{c(1,-1)^T\}$ は1次元で、独立な固有ベクトルは1本しかとれない。✕ <span class="why">理由：2次なのに固有ベクトルが1本しかないので $P$ が作れない。</span></li>
+</ol>
+<p class="conc">重解なのに固有ベクトルが足りないのは <span class="fin">5番 $\begin{pmatrix}3&1\\ -1&1\end{pmatrix}$</span></p>
+<p class="chk">検算：もし5番が $P^{-1}AP=D$ にできたら、固有値は $2$ だけなので $D=2E$、$A=P(2E)P^{-1}=2E$ になってしまう。でも $A\ne2E$ なので矛盾 ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">小5</span><span class="src">原題</span></div>
+<div class="body">行列 $A=\begin{pmatrix}3&-4\\ -2&5\end{pmatrix}$ の $n$ 乗 $A^n$ はどれか？<ol class="opts"><li>$\dfrac14\begin{pmatrix}(14n-11)4^n&(-28n+24)4^n\\ (-14n+12)4^n&(28n-23)4^n\end{pmatrix}$</li><li>$\dfrac1{15}\begin{pmatrix}-5\cdot3^n+12\cdot5^n&30\cdot3^n-30\cdot5^n\\ 15\cdot3^n-15\cdot5^n&-20\cdot3^n+27\cdot5^n\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}2+7^n&2-2\cdot7^n\\ 1-7^n&1+2\cdot7^n\end{pmatrix}$</li><li>$\dfrac1{24}\begin{pmatrix}3\cdot2^n+11\cdot6^n&24\cdot2^n-24\cdot6^n\\ 12\cdot2^n-12\cdot6^n&-9\cdot2^n+23\cdot6^n\end{pmatrix}$</li><li>$\dfrac1{45}\begin{pmatrix}-45\cdot(-1)^n+10\cdot9^n&18\cdot(-1)^n-18\cdot9^n\\ 9\cdot(-1)^n-9^{n+1}&-54\cdot(-1)^n+19\cdot9^n\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>行列の $n$ 乗</b>：$P^{-1}AP=D$ なら $A=PDP^{-1}$、$A^n=PD^nP^{-1}$（間の $P^{-1}P=E$ が消える）。$D^n$ は対角成分を $n$ 乗するだけ。</li>
+<li><b>即答テク</b>：$A^n$ には固有値の $n$ 乗しか出てこない。さらに $n=0$ で $E$、$n=1$ で $A$ になるかを代入して確かめる。</li>
+</ul></div>
+<ol class="sol">
+<li>固有方程式 $\lambda^2-8\lambda+(15-8)$<wbr>${}=\lambda^2-8\lambda+7$<wbr>${}=(\lambda-1)(\lambda-7)$<wbr>${}=0$ より固有値は $1,\ 7$。 <span class="why">理由：$a+d=8$、$ad-bc=15-8=7$。</span></li>
+<li>$A^n$ の成分は $1^n=1$ と $7^n$ の組み合わせになる。これができているのは3番だけ。 <span class="why">理由：$A^n=PD^nP^{-1}$、$D^n=\operatorname{diag}(1^n,7^n)$。</span></li>
+<li>3番に $n=0$：$\frac13\begin{pmatrix}3&0\\ 0&3\end{pmatrix}=E$ ✓。$n=1$：$\frac13\begin{pmatrix}9&-12\\ -6&15\end{pmatrix}$<wbr>${}=\begin{pmatrix}3&-4\\ -2&5\end{pmatrix}$<wbr>${}=A$ ✓ <span class="why">理由：$A^0=E$、$A^1=A$。</span></li>
+<li>（記述で聞かれたとき）$\lambda=1$：$A-E=\begin{pmatrix}2&-4\\ -2&4\end{pmatrix}$ から $\boldsymbol{p}_1=\begin{pmatrix}2\\1\end{pmatrix}$。$\lambda=7$：$A-7E=\begin{pmatrix}-4&-4\\ -2&-2\end{pmatrix}$ から $\boldsymbol{p}_2=\begin{pmatrix}-1\\1\end{pmatrix}$。 <span class="why">理由：$(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を解く。</span></li>
+<li>$P=\begin{pmatrix}2&-1\\ 1&1\end{pmatrix}$、$\det P=3$、$P^{-1}=\frac13\begin{pmatrix}1&1\\ -1&2\end{pmatrix}$。 <span class="why">理由：2次の逆行列の公式。</span></li>
+<li>$A^n=P\begin{pmatrix}1&0\\ 0&7^n\end{pmatrix}P^{-1}$<wbr>${}=\frac13\begin{pmatrix}2&-7^n\\ 1&7^n\end{pmatrix}\begin{pmatrix}1&1\\ -1&2\end{pmatrix}$<wbr>${}=\frac13\begin{pmatrix}2+7^n&2-2\cdot7^n\\ 1-7^n&1+2\cdot7^n\end{pmatrix}$ <span class="why">理由：先に $PD^n$（$P$ の2列目を $7^n$ 倍）を作ってから $P^{-1}$ をかける。</span></li>
+</ol>
+<p class="conc"><span class="fin">3番 $\dfrac13\begin{pmatrix}2+7^n&2-2\cdot7^n\\ 1-7^n&1+2\cdot7^n\end{pmatrix}$</span></p>
+<p class="chk">検算：$n=2$：$A^2=\begin{pmatrix}9+8&-12-20\\ -6-10&8+25\end{pmatrix}$<wbr>${}=\begin{pmatrix}17&-32\\ -16&33\end{pmatrix}$。式は $\frac13\begin{pmatrix}51&-96\\ -48&99\end{pmatrix}$ で一致 ✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<section class="ch" id="c8" data-title="一次変換と固有値">
+<div class="ch-top"><span class="ch-no">第8週</span><h2>平面上の1次変換（回転、折り返し）と固有値</h2><span class="ch-meta">折り返し・正射影の固有ベクトルは図でわかる</span></div>
+<div class="step"><h3><span class="n">1</span>覚える</h3>
+<div class="memo">
+<div class="row"><span class="lbl">表現行列</span><span class="val"><span class="key">$A=(f(\boldsymbol{e}_1)\ \ f(\boldsymbol{e}_2))$</span></span></div>
+<div class="row"><span class="lbl">回転</span><span class="val"><span class="key">$R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$</span>、固有方程式 $\lambda^2-2\cos\theta\,\lambda+1=0$。$\theta\ne0,\pi$ なら<span class="key">実数の固有値なし</span></span></div>
+<div class="row"><span class="lbl">折り返し</span><span class="val"><span class="key">$S(\alpha)=\begin{pmatrix}\cos2\alpha&\sin2\alpha\\ \sin2\alpha&-\cos2\alpha\end{pmatrix}$</span>、固有値は<span class="key">$1$（直線の向き）と $-1$（垂直な向き）</span></span></div>
+<div class="row"><span class="lbl">合成</span><span class="val">$f$ のあと $g$ は <span class="key">$BA$</span>（後の方が左）</span></div>
+</div></div>
+<div class="step"><h3><span class="n">2</span>わかる</h3>
+<div class="explain">
+<p>第8週の一次変換は、中間ノートの <a href="../#c6" style="color:var(--ink)">第8週のタブ</a> に詳しい説明と問題5問がある。ここでは期末範囲の<b>固有値とのつながり</b>だけ押さえる。</p>
+<p>固有ベクトルは「変換しても向きが変わらない（同じ直線上に残る）ベクトル」。折り返しなら、折り返す直線の上のベクトルはそのまま（固有値1）、垂直なベクトルは真逆（固有値 $-1$）。回転は全部のベクトルの向きが変わるので、実数の固有ベクトルがない。図で考えると、計算しなくても固有値がわかる。</p>
+</div></div>
+<div class="step"><h3><span class="n">3</span>注意</h3>
+<div class="redpen">
+<p><b>符号</b>$R(\theta)$ の $-\sin\theta$ は右上。折り返しは $\cos2\alpha$、$2\alpha$ になる（角が2倍）。</p>
+<p><b>固有値0</b>固有値0は「その方向が潰れる」という意味（8-3の正射影）。固有値に0があるのは $\det A=0$ のとき。固有<b>ベクトル</b>に $\boldsymbol{0}$ はダメだけど、固有<b>値</b>が0なのはOK。</p>
+</div></div>
+<div class="step"><h3><span class="n">4</span>解く</h3>
+<div class="probs">
+<div class="q"><div class="qh"><span class="tag">8-1</span><span class="src">折り返し</span></div>
+<div class="body">直線 $y=x$ に関する折り返しを表す行列 $S$ の固有値と固有ベクトルを求め、図形的な意味を答えよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>$y=x$ の折り返し</b>：$(x,y)\mapsto(y,x)$ なので $S=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$（$x$ と $y$ を入れかえる）。</li>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>固有ベクトルの求め方</b>：各固有値 $\lambda$ ごとに $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を掃き出し法で解く。解は必ず無数にある（定数倍が自由）。</li>
+</ul></div>
+<ol class="sol">
+<li>$\det(S-\lambda E)$<wbr>${}=\lambda^2-0\cdot\lambda+(0-1)$<wbr>${}=\lambda^2-1=(\lambda-1)(\lambda+1)$ なので固有値は $1,\ -1$。 <span class="why">理由：$a+d=0$、$ad-bc=-1$。</span></li>
+<li>$\lambda=1$：$S-E=\begin{pmatrix}-1&1\\ 1&-1\end{pmatrix}$、$-x+y=0$ から $\boldsymbol{x}=c\begin{pmatrix}1\\1\end{pmatrix}$。 <span class="why">理由：2行目は1行目の $-1$ 倍なので式は1本。</span></li>
+<li>$\lambda=-1$：$S+E=\begin{pmatrix}1&1\\ 1&1\end{pmatrix}$、$x+y=0$ から $\boldsymbol{x}=c\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：同じく式は1本。</span></li>
+</ol>
+<p class="conc">固有値 <span class="fin">$1$：$c\begin{pmatrix}1\\1\end{pmatrix}$、$-1$：$c\begin{pmatrix}1\\-1\end{pmatrix}$（$c\ne0$）</span>。$y=x$ 上のベクトルは折り返しても<b>そのまま</b>（1倍）、$y=x$ に垂直なベクトルは<b>ちょうど逆向き</b>（$-1$倍）になる、という意味。</p>
+<p class="chk">検算：$S\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}1\\1\end{pmatrix}$、$S\begin{pmatrix}1\\-1\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\1\end{pmatrix}$<wbr>${}=-\begin{pmatrix}1\\-1\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">8-2</span><span class="src">回転</span></div>
+<div class="body">$0<\theta<\pi$ のとき、回転行列 $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$ は実数の固有値をもたないことを示せ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>2次方程式の判別式</b>：$\lambda^2+p\lambda+q=0$ が実数解をもつ ⇔ $D=p^2-4q\ge0$。</li>
+<li><b>$\sin^2\theta+\cos^2\theta=1$</b>。</li>
+</ul></div>
+<ol class="sol">
+<li>$\det(R-\lambda E)$<wbr>${}=\lambda^2-2\cos\theta\,\lambda+(\cos^2\theta+\sin^2\theta)$<wbr>${}=\lambda^2-2\cos\theta\,\lambda+1$ <span class="why">理由：$a+d=2\cos\theta$、$ad-bc=\cos^2\theta+\sin^2\theta=1$。</span></li>
+<li>判別式 $D=4\cos^2\theta-4=-4\sin^2\theta$ <span class="why">理由：$\cos^2\theta-1=-\sin^2\theta$。</span></li>
+<li>$0<\theta<\pi$ では $\sin\theta>0$ なので $D<0$。 <span class="why">理由：$\sin\theta\ne0$。</span></li>
+</ol>
+<p class="conc">$D<0$ なので固有方程式は実数解をもたず、<span class="fin">$R(\theta)$ は実数の固有値をもたない</span>。図形的には「回転すると、どのベクトルも向きが変わる（同じ直線上に残るベクトルがない）」ということ。</p>
+<p class="chk">検算：$\theta=\frac\pi2$ なら $R=\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$ で固有方程式は $\lambda^2+1=0$、$\lambda=\pm i$。実数でない ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">8-3</span><span class="src">正射影</span></div>
+<div class="body">原点を通る直線 $\ell:\ y=2x$ への正射影（各点から $\ell$ に下ろした垂線の足へ移す変換）を表す行列 $P$ を求め、その固有値と固有ベクトルを答えよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>正射影の公式</b>：$\boldsymbol{u}$ 方向の直線への正射影は $\boldsymbol{x}\mapsto\dfrac{(\boldsymbol{x},\boldsymbol{u})}{(\boldsymbol{u},\boldsymbol{u})}\boldsymbol{u}$（第5週）。</li>
+<li><b>表現行列</b>：$P=(f(\boldsymbol{e}_1)\ \ f(\boldsymbol{e}_2))$。</li>
+<li><b>固有値・固有ベクトルの定義</b>：$A\boldsymbol{x}=\lambda\boldsymbol{x}$ かつ $\boldsymbol{x}\ne\boldsymbol{0}$ のとき、$\lambda$ が固有値、$\boldsymbol{x}$ が固有ベクトル。</li>
+</ul></div>
+<ol class="sol">
+<li>$\ell$ の方向ベクトル $\boldsymbol{u}=\begin{pmatrix}1\\2\end{pmatrix}$、$(\boldsymbol{u},\boldsymbol{u})=5$。 <span class="why">理由：$y=2x$ は $x=1$ のとき $y=2$。</span></li>
+<li>$f(\boldsymbol{e}_1)$<wbr>${}=\frac{1}{5}\begin{pmatrix}1\\2\end{pmatrix}$、$f(\boldsymbol{e}_2)$<wbr>${}=\frac{2}{5}\begin{pmatrix}1\\2\end{pmatrix}$ なので $P=\dfrac15\begin{pmatrix}1&2\\ 2&4\end{pmatrix}$ <span class="why">理由：$(\boldsymbol{e}_1,\boldsymbol{u})=1$、$(\boldsymbol{e}_2,\boldsymbol{u})=2$ を公式に入れて列に並べる。</span></li>
+<li>$\ell$ 上のベクトルは動かない：$P\begin{pmatrix}1\\2\end{pmatrix}$<wbr>${}=\frac15\begin{pmatrix}5\\10\end{pmatrix}$<wbr>${}=\begin{pmatrix}1\\2\end{pmatrix}$ → 固有値 $1$。 <span class="why">理由：直線上の点の垂線の足はその点自身。</span></li>
+<li>$\ell$ に垂直なベクトルは原点に潰れる：$P\begin{pmatrix}2\\-1\end{pmatrix}$<wbr>${}=\frac15\begin{pmatrix}0\\0\end{pmatrix}$ → 固有値 $0$。 <span class="why">理由：垂直な方向は垂線の足が原点。</span></li>
+</ol>
+<p class="conc"><span class="fin">$P=\dfrac15\begin{pmatrix}1&2\\ 2&4\end{pmatrix}$、固有値 $1$：$c\begin{pmatrix}1\\2\end{pmatrix}$、固有値 $0$：$c\begin{pmatrix}2\\-1\end{pmatrix}$</span>（$c\ne0$）</p>
+<p class="chk">検算：固有値の和 $1+0=1=\operatorname{tr}P=\frac{1+4}5$、積 $0=\det P=\frac{4-4}{25}$ ✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<section class="ch" id="c9" data-title="固有値・固有ベクトルの定義">
+<div class="ch-top"><span class="ch-no">第9週</span><h2>固有値と固有ベクトルの定義</h2><span class="ch-meta">$A\\boldsymbol{x}=\\lambda\\boldsymbol{x}$ を確かめるだけで判定できる</span></div>
+<div class="step"><h3><span class="n">1</span>覚える</h3>
+<div class="memo">
+<div class="row"><span class="lbl">定義</span><span class="val"><span class="key">$A\boldsymbol{x}=\lambda\boldsymbol{x}$、$\boldsymbol{x}\ne\boldsymbol{0}$</span>。$\lambda$：固有値、$\boldsymbol{x}$：固有ベクトル</span></div>
+<div class="row"><span class="lbl">定数倍</span><span class="val">$\boldsymbol{x}$ が固有ベクトルなら <span class="key">$c\boldsymbol{x}$（$c\ne0$）も同じ固有値の固有ベクトル</span></span></div>
+<div class="row"><span class="lbl">三角行列</span><span class="val">固有値は<span class="key">対角成分</span></span></div>
+<div class="row"><span class="lbl">和と積</span><span class="val"><span class="key">固有値の和 $=\operatorname{tr}A$（対角成分の和）、積 $=\det A$</span></span></div>
+<div class="row"><span class="lbl">べき・逆</span><span class="val">$A^k$ の固有値は <span class="key">$\lambda^k$</span>、$A^{-1}$ の固有値は <span class="key">$\frac1\lambda$</span>（固有ベクトルは同じ）</span></div>
+<div class="row"><span class="lbl">固有値0</span><span class="val"><span class="key">$0$ が固有値 ⇔ $\det A=0$</span>（正則でない）</span></div>
+</div></div>
+<div class="step"><h3><span class="n">2</span>わかる</h3>
+<div class="explain">
+<p><b>固有ベクトル＝行列をかけても向きが変わらないベクトル</b>。たいていのベクトルは $A$ をかけると向きが変わるけど、特別な方向だけは「伸び縮みするだけ」。その伸び縮みの倍率が固有値。</p>
+<p>例えば $A=\begin{pmatrix}4&1\\ 2&3\end{pmatrix}$ だと $\begin{pmatrix}1\\1\end{pmatrix}\mapsto\begin{pmatrix}5\\5\end{pmatrix}$（5倍）、$\begin{pmatrix}1\\-2\end{pmatrix}\mapsto\begin{pmatrix}2\\-4\end{pmatrix}$（2倍）。この2方向だけ見れば $A$ は「5倍と2倍」をしているだけ。これが第11週の対角化につながる。</p>
+<p><b>判定は定義そのまま</b>：「固有ベクトルか？」と聞かれたら、$A\boldsymbol{x}$ を計算して $\boldsymbol{x}$ の何倍かを見るだけ。小テストの小3もこれで解ける。</p>
+</div></div>
+<div class="step"><h3><span class="n">3</span>注意</h3>
+<div class="redpen">
+<p><b>$\boldsymbol{0}$</b>$A\boldsymbol{0}=\lambda\boldsymbol{0}$ はどんな $\lambda$ でも成り立つので、$\boldsymbol{0}$ は固有ベクトルに<b>入れない</b>。答えに「$c\ne0$」を書く。</p>
+<p><b>答えの書き方</b>固有ベクトルは1つに決まらない。$\begin{pmatrix}1\\1\end{pmatrix}$ でも $\begin{pmatrix}2\\2\end{pmatrix}$ でも正解。選択肢では定数倍になっているものを探す。</p>
+<p><b>かける順</b>$A\boldsymbol{x}$ は「行列×縦ベクトル」。$\boldsymbol{x}A$ ではない。</p>
+</div></div>
+<div class="step"><h3><span class="n">4</span>解く</h3>
+<div class="probs">
+<div class="q"><div class="qh"><span class="tag">9-1</span><span class="src">定義</span></div>
+<div class="body">$A=\begin{pmatrix}4&1\\ 2&3\end{pmatrix}$ とする。次のベクトルが $A$ の固有ベクトルかどうか判定し、固有ベクトルなら固有値を答えよ。<br>(1) $\begin{pmatrix}1\\1\end{pmatrix}$　(2) $\begin{pmatrix}1\\-2\end{pmatrix}$　(3) $\begin{pmatrix}1\\0\end{pmatrix}$</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値・固有ベクトルの定義</b>：$A\boldsymbol{x}=\lambda\boldsymbol{x}$ かつ $\boldsymbol{x}\ne\boldsymbol{0}$ のとき、$\lambda$ が固有値、$\boldsymbol{x}$ が固有ベクトル。</li>
+</ul></div>
+<ol class="sol">
+<li>(1) $A\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}4+1\\2+3\end{pmatrix}$<wbr>${}=\begin{pmatrix}5\\5\end{pmatrix}$<wbr>${}=5\begin{pmatrix}1\\1\end{pmatrix}$ <span class="why">理由：5倍になった。</span></li>
+<li>(2) $A\begin{pmatrix}1\\-2\end{pmatrix}$<wbr>${}=\begin{pmatrix}4-2\\2-6\end{pmatrix}$<wbr>${}=\begin{pmatrix}2\\-4\end{pmatrix}$<wbr>${}=2\begin{pmatrix}1\\-2\end{pmatrix}$ <span class="why">理由：2倍になった。</span></li>
+<li>(3) $A\begin{pmatrix}1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}4\\2\end{pmatrix}$。$\lambda\begin{pmatrix}1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}\lambda\\0\end{pmatrix}$ と比べると2成分目が $2\ne0$ なので、どんな $\lambda$ でも等しくならない。 <span class="why">理由：何倍かになっていない。</span></li>
+</ol>
+<p class="conc"><span class="fin">(1) 固有ベクトル、固有値5　(2) 固有ベクトル、固有値2　(3) 固有ベクトルではない</span></p>
+<p class="chk">検算：固有値の和 $5+2=7=4+3$（対角成分の和）、積 $10=4\cdot3-1\cdot2$（行列式）✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">9-2</span><span class="src">証明</span></div>
+<div class="body">$\lambda$ が $A$ の固有値なら、$\lambda^2$ は $A^2$ の固有値であることを示せ。また $A$ が正則なら $\lambda\ne0$ で、$\frac1\lambda$ は $A^{-1}$ の固有値であることを示せ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値・固有ベクトルの定義</b>：$A\boldsymbol{x}=\lambda\boldsymbol{x}$ かつ $\boldsymbol{x}\ne\boldsymbol{0}$ のとき、$\lambda$ が固有値、$\boldsymbol{x}$ が固有ベクトル。</li>
+<li><b>正則</b>：$A^{-1}$ が存在する。このとき $A\boldsymbol{x}=\boldsymbol{0}$ の解は $\boldsymbol{x}=\boldsymbol{0}$ だけ。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda$ の固有ベクトルを $\boldsymbol{x}$（$\ne\boldsymbol{0}$）とすると $A\boldsymbol{x}=\lambda\boldsymbol{x}$。 <span class="why">理由：固有値の定義。</span></li>
+<li>$A^2\boldsymbol{x}$<wbr>${}=A(A\boldsymbol{x})$<wbr>${}=A(\lambda\boldsymbol{x})$<wbr>${}=\lambda A\boldsymbol{x}$<wbr>${}=\lambda\cdot\lambda\boldsymbol{x}$<wbr>${}=\lambda^2\boldsymbol{x}$ <span class="why">理由：$A$ はスカラー $\lambda$ と交換できる（$A(\lambda\boldsymbol{x})=\lambda A\boldsymbol{x}$）。</span></li>
+<li>$\boldsymbol{x}\ne\boldsymbol{0}$ なので、$\lambda^2$ は $A^2$ の固有値（固有ベクトルは同じ $\boldsymbol{x}$）。 <span class="why">理由：定義の形になった。</span></li>
+<li>$A$ が正則で $\lambda=0$ だとすると $A\boldsymbol{x}=\boldsymbol{0}$、$\boldsymbol{x}\ne\boldsymbol{0}$ となり、「解は $\boldsymbol{0}$ だけ」に反する。よって $\lambda\ne0$。 <span class="why">理由：背理法。</span></li>
+<li>$A\boldsymbol{x}=\lambda\boldsymbol{x}$ の両辺に左から $A^{-1}$ をかけて $\boldsymbol{x}=\lambda A^{-1}\boldsymbol{x}$、$\lambda$ で割って $A^{-1}\boldsymbol{x}=\frac1\lambda\boldsymbol{x}$。 <span class="why">理由：$\lambda\ne0$ なので割れる。</span></li>
+</ol>
+<p class="conc"><span class="fin">$A^2\boldsymbol{x}=\lambda^2\boldsymbol{x}$、$A^{-1}\boldsymbol{x}=\frac1\lambda\boldsymbol{x}$</span>。どちらも固有ベクトルは $A$ と同じ $\boldsymbol{x}$ のまま。</p>
+<p class="chk">検算：9-1 の $A=\begin{pmatrix}4&1\\ 2&3\end{pmatrix}$ で $A^2=\begin{pmatrix}18&7\\ 14&11\end{pmatrix}$、$A^2\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}25\\25\end{pmatrix}$<wbr>${}=5^2\begin{pmatrix}1\\1\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">9-3</span><span class="src">三角行列</span></div>
+<div class="body">$A=\begin{pmatrix}2&1&3\\ 0&-1&4\\ 0&0&5\end{pmatrix}$ の固有値をすべて求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有方程式</b>：$\lambda$ が固有値 ⇔ $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ が $\boldsymbol{0}$ 以外の解をもつ ⇔ $\det(A-\lambda E)=0$。</li>
+<li><b>三角行列の行列式</b>：上三角（または下三角）行列の行列式は<b>対角成分の積</b>。</li>
+</ul></div>
+<ol class="sol">
+<li>$A-\lambda E=\begin{pmatrix}2-\lambda&1&3\\ 0&-1-\lambda&4\\ 0&0&5-\lambda\end{pmatrix}$ も上三角。 <span class="why">理由：$\lambda E$ を引いても対角成分しか変わらない。</span></li>
+<li>$\det(A-\lambda E)=(2-\lambda)(-1-\lambda)(5-\lambda)$ <span class="why">理由：三角行列の行列式は対角成分の積。</span></li>
+<li>$=0$ を解いて $\lambda=2,\ -1,\ 5$。 <span class="why">理由：積が0 ⇔ どれかが0。</span></li>
+</ol>
+<p class="conc">三角行列の固有値は対角成分そのもので <span class="fin">$\lambda=2,\ -1,\ 5$</span></p>
+<p class="chk">検算：固有値の和 $2-1+5=6=\operatorname{tr}A$、積 $-10=\det A=2\cdot(-1)\cdot5$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">9-4</span><span class="src">和と積</span></div>
+<div class="body">$A=\begin{pmatrix}3&2\\ 1&4\end{pmatrix}$ の固有値が $2$ と $5$ であることを確かめ、固有値の和と積を $A$ の対角成分の和と行列式と比べよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有方程式</b>：$\lambda$ が固有値 ⇔ $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ が $\boldsymbol{0}$ 以外の解をもつ ⇔ $\det(A-\lambda E)=0$。</li>
+<li><b>和と積</b>：2次の行列の固有値 $\lambda_1,\lambda_2$ について $\lambda_1+\lambda_2=a+d$（トレース）、$\lambda_1\lambda_2=ad-bc=\det A$。</li>
+</ul></div>
+<ol class="sol">
+<li>$\det(A-2E)=\begin{vmatrix}1&2\\ 1&2\end{vmatrix}=2-2=0$ <span class="why">理由：$\det(A-\lambda E)=0$ なら $\lambda$ は固有値。</span></li>
+<li>$\det(A-5E)=\begin{vmatrix}-2&2\\ 1&-1\end{vmatrix}=2-2=0$ <span class="why">理由：同じ。</span></li>
+<li>和 $2+5=7$、$\operatorname{tr}A=3+4=7$。積 $2\cdot5=10$、$\det A=12-2=10$。 <span class="why">理由：解と係数の関係：$\lambda^2-(a+d)\lambda+(ad-bc)$<wbr>${}=(\lambda-\lambda_1)(\lambda-\lambda_2)$。</span></li>
+</ol>
+<p class="conc"><span class="fin">固有値 $2,5$。和 $7=\operatorname{tr}A$、積 $10=\det A$</span>。選択問題で固有値の候補をしぼるのに使える。</p>
+<p class="chk">検算：固有方程式 $\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)$ ✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<section class="ch" id="c10" data-title="固有値・固有ベクトルの求め方">
+<div class="ch-top"><span class="ch-no">第10週</span><h2>固有値と固有ベクトルの求め方</h2><span class="ch-meta">$\\det(A-\\lambda E)=0$ → 掃き出し。3次は列をまとめてから展開</span></div>
+<div class="step"><h3><span class="n">1</span>覚える</h3>
+<div class="memo">
+<div class="row"><span class="lbl">手順</span><span class="val"><span class="key">① $\det(A-\lambda E)=0$ を解く → ② 各 $\lambda$ で $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を掃き出す</span></span></div>
+<div class="row"><span class="lbl">2次の固有方程式</span><span class="val"><span class="key">$\lambda^2-(a+d)\lambda+(ad-bc)=0$</span></span></div>
+<div class="row"><span class="lbl">固有空間の次元</span><span class="val"><span class="key">$n-\operatorname{rank}(A-\lambda E)$</span>（自由に選べる文字の数）</span></div>
+<div class="row"><span class="lbl">重解のとき</span><span class="val">固有空間は1次元のことも2次元のこともある。<span class="key">rank を見て決める</span></span></div>
+<div class="row"><span class="lbl">3次の工夫</span><span class="val"><span class="key">行の和がそろう → 列を全部第1列に足す</span>。固有ベクトルが見えたら、その組み合わせで列を足すと因数が出る</span></div>
+</div></div>
+<div class="step"><h3><span class="n">2</span>わかる</h3>
+<div class="explain">
+<p><b>なぜ $\det(A-\lambda E)=0$？</b>　$A\boldsymbol{x}=\lambda\boldsymbol{x}$ を移項すると $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$。これは同次連立1次方程式（第3週）で、$\boldsymbol{0}$ 以外の解がほしい。$\boldsymbol{0}$ 以外の解がある ⇔ 係数行列が正則でない ⇔ $\det(A-\lambda E)=0$。</p>
+<p><b>固有ベクトルは解空間</b>：$(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ の解全体が「固有空間」。$\det=0$ にした $\lambda$ を入れているので、掃き出すと必ず0の行が出る。0の行が出なかったら固有値の計算ミス。</p>
+<p><b>3次の展開</b>：そのままサラスで展開して3次式を因数分解してもいいけど、10-2・10-4 のように列をまとめてから展開すると、因数分解済みの形で出てくるのでミスが減る。</p>
+</div></div>
+<div class="step"><h3><span class="n">3</span>注意</h3>
+<div class="redpen">
+<p><b>$A-\lambda E$</b>$A-\lambda$ ではない。引くのは<b>対角成分だけ</b>。</p>
+<p><b>0の行が出ない</b>掃き出して全部の行が残ったら（解が $\boldsymbol{0}$ だけ）、固有値がまちがっている。</p>
+<p><b>答えの形</b>重解で固有空間が2次元なら「$s\boldsymbol{p}_1+t\boldsymbol{p}_2$」と2本で書く。1本だけ書くと減点されやすい。</p>
+<p><b>符号</b>$\det(\lambda E-A)$ で計算してもよい（$n$ 次なら $(-1)^n$ 倍ちがうだけで、解は同じ）。</p>
+</div></div>
+<div class="step"><h3><span class="n">4</span>解く</h3>
+<div class="probs">
+<div class="q"><div class="qh"><span class="tag">10-1</span><span class="src">2次</span></div>
+<div class="body">$A=\begin{pmatrix}1&2\\ 4&3\end{pmatrix}$ の固有値と固有ベクトルを求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>固有ベクトルの求め方</b>：各固有値 $\lambda$ ごとに $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を掃き出し法で解く。解は必ず無数にある（定数倍が自由）。</li>
+</ul></div>
+<ol class="sol">
+<li>$\det(A-\lambda E)$<wbr>${}=\lambda^2-4\lambda+(3-8)$<wbr>${}=\lambda^2-4\lambda-5$<wbr>${}=(\lambda-5)(\lambda+1)$ より $\lambda=5,\ -1$。 <span class="why">理由：$a+d=4$、$ad-bc=3-8=-5$。</span></li>
+<li>$\lambda=5$：$A-5E=\begin{pmatrix}-4&2\\ 4&-2\end{pmatrix}$<wbr>${}\to\begin{pmatrix}-2&1\\ 0&0\end{pmatrix}$、$-2x+y=0$ から $y=2x$、$\boldsymbol{x}=c\begin{pmatrix}1\\2\end{pmatrix}$。 <span class="why">理由：2行目は1行目の $-1$ 倍なので消える。$x=c$ とおく。</span></li>
+<li>$\lambda=-1$：$A+E=\begin{pmatrix}2&2\\ 4&4\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&1\\ 0&0\end{pmatrix}$、$x+y=0$ から $\boldsymbol{x}=c\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：同じく式は1本。</span></li>
+</ol>
+<p class="conc"><span class="fin">固有値 $5$：$c\begin{pmatrix}1\\2\end{pmatrix}$、固有値 $-1$：$c\begin{pmatrix}1\\-1\end{pmatrix}$（$c\ne0$）</span></p>
+<p class="chk">検算：$A\begin{pmatrix}1\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}5\\10\end{pmatrix}$<wbr>${}=5\begin{pmatrix}1\\2\end{pmatrix}$、$A\begin{pmatrix}1\\-1\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\1\end{pmatrix}$<wbr>${}=-\begin{pmatrix}1\\-1\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">10-2</span><span class="src">3次</span></div>
+<div class="body">$A=\begin{pmatrix}3&2&-2\\ 1&3&-1\\ 1&2&0\end{pmatrix}$ の固有値と固有ベクトルを求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有方程式</b>：$\lambda$ が固有値 ⇔ $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ が $\boldsymbol{0}$ 以外の解をもつ ⇔ $\det(A-\lambda E)=0$。</li>
+<li><b>3次の行列式の工夫</b>：列（行）を別の列（行）に足しても行列式は変わらない。<b>各行の和が同じ</b>だったり、ある列の組み合わせで同じ因数がそろうときは、先にそろえて因数をくくり出すと展開が楽になる。</li>
+<li><b>三角行列の行列式</b>：対角成分の積。</li>
+<li><b>固有ベクトルの求め方</b>：各固有値 $\lambda$ ごとに $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を掃き出し法で解く。解は必ず無数にある（定数倍が自由）。</li>
+</ul></div>
+<ol class="sol">
+<li>$\det(A-\lambda E)$<wbr>${}=\begin{vmatrix}3-\lambda&2&-2\\ 1&3-\lambda&-1\\ 1&2&-\lambda\end{vmatrix}$。第3列を第1列に足すと第1列は $\begin{pmatrix}1-\lambda\\0\\1-\lambda\end{pmatrix}$。 <span class="why">理由：列の足し算で行列式は変わらない。$1-\lambda$ がそろう。</span></li>
+<li>$=(1-\lambda)\begin{vmatrix}1&2&-2\\ 0&3-\lambda&-1\\ 1&2&-\lambda\end{vmatrix}$ <span class="why">理由：1つの列の共通因数はくくり出せる。</span></li>
+<li>第3行から第1行を引く：$(1-\lambda)\begin{vmatrix}1&2&-2\\ 0&3-\lambda&-1\\ 0&0&2-\lambda\end{vmatrix}$<wbr>${}=(1-\lambda)(3-\lambda)(2-\lambda)$ <span class="why">理由：上三角になったので対角成分の積。</span></li>
+<li>固有値は $\lambda=1,\ 2,\ 3$。 <span class="why">理由：積が0。</span></li>
+<li>$\lambda=1$：$A-E=\begin{pmatrix}2&2&-2\\ 1&2&-1\\ 1&2&-1\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&0&-1\\ 0&1&0\\ 0&0&0\end{pmatrix}$、$x=z,\ y=0$ から $c\begin{pmatrix}1\\0\\1\end{pmatrix}$。 <span class="why">理由：掃き出し：1行目÷2、2行目−1行目、3行目−1行目、…。自由な文字は $z$ だけ。</span></li>
+<li>$\lambda=2$：$A-2E=\begin{pmatrix}1&2&-2\\ 1&1&-1\\ 1&2&-2\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&0&0\\ 0&1&-1\\ 0&0&0\end{pmatrix}$、$x=0,\ y=z$ から $c\begin{pmatrix}0\\1\\1\end{pmatrix}$。 <span class="why">理由：3行目は1行目と同じなので消える。</span></li>
+<li>$\lambda=3$：$A-3E=\begin{pmatrix}0&2&-2\\ 1&0&-1\\ 1&2&-3\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&0&-1\\ 0&1&-1\\ 0&0&0\end{pmatrix}$、$x=z,\ y=z$ から $c\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：3行目＝1行目＋2行目なので消える。</span></li>
+</ol>
+<p class="conc"><span class="fin">固有値 $1$：$c\begin{pmatrix}1\\0\\1\end{pmatrix}$、$2$：$c\begin{pmatrix}0\\1\\1\end{pmatrix}$、$3$：$c\begin{pmatrix}1\\1\\1\end{pmatrix}$（$c\ne0$）</span></p>
+<p class="chk">検算：$A\begin{pmatrix}1\\0\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}1\\0\\1\end{pmatrix}$、$A\begin{pmatrix}0\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}0\\2\\2\end{pmatrix}$、$A\begin{pmatrix}1\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}3\\3\\3\end{pmatrix}$。和 $1+2+3=6=\operatorname{tr}A$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">10-3</span><span class="src">重解</span></div>
+<div class="body">$A=\begin{pmatrix}3&1\\ -1&1\end{pmatrix}$ の固有値と固有ベクトルを求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>固有ベクトルの求め方</b>：各固有値 $\lambda$ ごとに $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を掃き出し法で解く。解は必ず無数にある（定数倍が自由）。</li>
+<li><b>固有空間の次元</b>：固有値 $\lambda$ の固有ベクトル全体（＋$\boldsymbol{0}$）の次元は $n-\operatorname{rank}(A-\lambda E)$（解空間の次元、第3週）。</li>
+</ul></div>
+<ol class="sol">
+<li>$\det(A-\lambda E)=\lambda^2-4\lambda+(3+1)=(\lambda-2)^2$ より $\lambda=2$（重解）。 <span class="why">理由：$ad-bc=3-(-1)=4$。</span></li>
+<li>$A-2E=\begin{pmatrix}1&1\\ -1&-1\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&1\\ 0&0\end{pmatrix}$、$x+y=0$ から $\boldsymbol{x}=c\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：rank 1 なので自由な文字は $2-1=1$ 個。</span></li>
+</ol>
+<p class="conc"><span class="fin">固有値 $2$（重解）、固有ベクトル $c\begin{pmatrix}1\\-1\end{pmatrix}$（$c\ne0$）</span>。重解なのに固有ベクトルは1方向だけ（小テスト小4の5番と同じ行列）。</p>
+<p class="chk">検算：$A\begin{pmatrix}1\\-1\end{pmatrix}$<wbr>${}=\begin{pmatrix}2\\-2\end{pmatrix}$<wbr>${}=2\begin{pmatrix}1\\-1\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">10-4</span><span class="src">重解</span></div>
+<div class="body">$A=\begin{pmatrix}2&1&1\\ 1&2&1\\ 1&1&2\end{pmatrix}$ の固有値と固有ベクトルを求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有方程式</b>：$\lambda$ が固有値 ⇔ $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ が $\boldsymbol{0}$ 以外の解をもつ ⇔ $\det(A-\lambda E)=0$。</li>
+<li><b>3次の行列式の工夫</b>：列（行）を別の列（行）に足しても行列式は変わらない。<b>各行の和が同じ</b>だったり、ある列の組み合わせで同じ因数がそろうときは、先にそろえて因数をくくり出すと展開が楽になる。</li>
+<li><b>固有ベクトルの求め方</b>：各固有値 $\lambda$ ごとに $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を掃き出し法で解く。解は必ず無数にある（定数倍が自由）。</li>
+</ul></div>
+<ol class="sol">
+<li>各行の和がどれも $4-\lambda$ なので、第2列と第3列を第1列に足すと第1列は $(4-\lambda)\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：列の足し算で行列式は変わらない。</span></li>
+<li>$\det(A-\lambda E)$<wbr>${}=(4-\lambda)\begin{vmatrix}1&1&1\\ 1&2-\lambda&1\\ 1&1&2-\lambda\end{vmatrix}$ <span class="why">理由：共通因数をくくり出す。</span></li>
+<li>第2行と第3行から第1行を引く：$(4-\lambda)\begin{vmatrix}1&1&1\\ 0&1-\lambda&0\\ 0&0&1-\lambda\end{vmatrix}$<wbr>${}=(4-\lambda)(1-\lambda)^2$ <span class="why">理由：上三角。</span></li>
+<li>固有値は $\lambda=4,\ 1$（$1$ は重解）。 <span class="why">理由：</span></li>
+<li>$\lambda=4$：$A-4E=\begin{pmatrix}-2&1&1\\ 1&-2&1\\ 1&1&-2\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&0&-1\\ 0&1&-1\\ 0&0&0\end{pmatrix}$、$x=y=z$ から $c\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：3行の和が0なので1本消える。</span></li>
+<li>$\lambda=1$：$A-E=\begin{pmatrix}1&1&1\\ 1&1&1\\ 1&1&1\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&1&1\\ 0&0&0\\ 0&0&0\end{pmatrix}$、$x+y+z=0$。$y=s,\ z=t$ とおくと $x=-s-t$。 <span class="why">理由：rank 1 なので自由な文字は2個。</span></li>
+<li>$\boldsymbol{x}=s\begin{pmatrix}-1\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\1\end{pmatrix}$ <span class="why">理由：$s,t$ ごとにまとめる。</span></li>
+</ol>
+<p class="conc"><span class="fin">固有値 $4$：$c\begin{pmatrix}1\\1\\1\end{pmatrix}$（$c\ne0$）、固有値 $1$：$s\begin{pmatrix}-1\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\1\end{pmatrix}$（$(s,t)\ne(0,0)$）</span>。重解の $\lambda=1$ では固有ベクトルが2方向とれる（10-3と比べて）。</p>
+<p class="chk">検算：$A\begin{pmatrix}-1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\1\\0\end{pmatrix}$、$A\begin{pmatrix}-1\\0\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\0\\1\end{pmatrix}$、$A\begin{pmatrix}1\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}4\\4\\4\end{pmatrix}$。和 $4+1+1=6=\operatorname{tr}A$ ✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<section class="ch" id="c11" data-title="行列の対角化">
+<div class="ch-top"><span class="ch-no">第11週</span><h2>行列の対角化</h2><span class="ch-meta">$AP=PD$ が全部の出発点。対称行列は直交行列で</span></div>
+<div class="step"><h3><span class="n">1</span>覚える</h3>
+<div class="memo">
+<div class="row"><span class="lbl">対角化</span><span class="val"><span class="key">$P=(\boldsymbol{p}_1\ \cdots\ \boldsymbol{p}_n)$（固有ベクトルを列に）、$P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$</span></span></div>
+<div class="row"><span class="lbl">できる条件</span><span class="val"><span class="key">独立な固有ベクトルが $n$ 本</span>。固有値が全部ちがえば必ずOK。重解なら<span class="key">固有空間の次元＝重複度</span>を確認</span></div>
+<div class="row"><span class="lbl">検算</span><span class="val"><span class="key">$AP=PD$</span>（逆行列なしで確かめられる）</span></div>
+<div class="row"><span class="lbl">直交行列</span><span class="val"><span class="key">$P^TP=E$、$P^{-1}=P^T$</span>、列が正規直交、$\det P=\pm1$</span></div>
+<div class="row"><span class="lbl">対称行列</span><span class="val"><span class="key">必ず直交行列で対角化できる</span>。異なる固有値の固有ベクトルは直交。重解の固有空間の中だけグラム・シュミット</span></div>
+</div></div>
+<div class="step"><h3><span class="n">2</span>わかる</h3>
+<div class="explain">
+<p><b>なぜ $P^{-1}AP$ が対角になる？</b>　$A\boldsymbol{p}_i=\lambda_i\boldsymbol{p}_i$ を列ごとに並べると $A(\boldsymbol{p}_1\ \cdots\ \boldsymbol{p}_n)$<wbr>${}=(\lambda_1\boldsymbol{p}_1\ \cdots\ \lambda_n\boldsymbol{p}_n)$。右辺は $P$ に右から対角行列 $D$ をかけたもの。つまり $AP=PD$。$P$ が正則（列が独立）なら左から $P^{-1}$ をかけて $P^{-1}AP=D$。</p>
+<p>だから<b>独立な固有ベクトルが $n$ 本ないと $P$ が正則にならず、対角化できない</b>。小テストの小4はこれを聞いている。</p>
+<p><b>対称行列は特別</b>：$A^T=A$ なら固有値は全部実数で、必ず対角化でき、しかも $P$ を直交行列にできる。直交行列なら逆行列は転置するだけ。小テストの小2（直交行列の判定）はここにつながる。</p>
+</div></div>
+<div class="step"><h3><span class="n">3</span>注意</h3>
+<div class="redpen">
+<p><b>順番</b>$P$ の1列目の固有値が $D$ の (1,1) 成分。順番を入れかえたら両方入れかえる。</p>
+<p><b>$P^{-1}AP$ と $PAP^{-1}$</b>$P$ が固有ベクトルを並べた行列なら $P^{-1}AP$。逆に書くと対角にならない。</p>
+<p><b>直交行列の列</b>直交対角化では固有ベクトルを<b>長さ1</b>にしてから並べる。直交しているだけでは $P^T\ne P^{-1}$。</p>
+</div></div>
+<div class="step"><h3><span class="n">4</span>解く</h3>
+<div class="probs">
+<div class="q"><div class="qh"><span class="tag">11-1</span><span class="src">2次</span></div>
+<div class="body">$A=\begin{pmatrix}1&2\\ 4&3\end{pmatrix}$ を対角化せよ（$P^{-1}AP$ が対角行列になる $P$ と、そのときの $P^{-1}AP$ を求めよ）。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>対角化</b>：1次独立な固有ベクトル $\boldsymbol{p}_1,\ldots,\boldsymbol{p}_n$ を列に並べた $P=(\boldsymbol{p}_1\ \cdots\ \boldsymbol{p}_n)$ で $P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$（$\lambda_i$ は $\boldsymbol{p}_i$ の固有値、<b>同じ順番</b>）。</li>
+<li><b>2次の逆行列</b>：$\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}$<wbr>${}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}$。</li>
+<li><b>逆行列なしの検算</b>：$P^{-1}AP=D$ ⇔ $AP=PD$。$PD$ は $P$ の各列を $\lambda_i$ 倍したもの。</li>
+</ul></div>
+<ol class="sol">
+<li>10-1より 固有値 $5$：$\begin{pmatrix}1\\2\end{pmatrix}$、固有値 $-1$：$\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：固有値と固有ベクトルを先に求める。</span></li>
+<li>$P=\begin{pmatrix}1&1\\ 2&-1\end{pmatrix}$ とおく。$\det P=-1-2=-3\ne0$ なので正則。 <span class="why">理由：固有ベクトルを列に並べる。異なる固有値の固有ベクトルなので1次独立。</span></li>
+<li>$P^{-1}=\dfrac1{-3}\begin{pmatrix}-1&-1\\ -2&1\end{pmatrix}$<wbr>${}=\dfrac13\begin{pmatrix}1&1\\ 2&-1\end{pmatrix}$ <span class="why">理由：2次の逆行列の公式。</span></li>
+<li>$AP=\begin{pmatrix}5&-1\\ 10&1\end{pmatrix}$、$P\begin{pmatrix}5&0\\ 0&-1\end{pmatrix}$<wbr>${}=\begin{pmatrix}5&-1\\ 10&1\end{pmatrix}$ で一致。 <span class="why">理由：$AP=PD$ を確かめれば $P^{-1}AP=D$。</span></li>
+</ol>
+<p class="conc"><span class="fin">$P=\begin{pmatrix}1&1\\ 2&-1\end{pmatrix}$ のとき $P^{-1}AP=\begin{pmatrix}5&0\\ 0&-1\end{pmatrix}$</span>（$P$ の列の順番と $D$ の対角の順番をそろえる）</p>
+<p class="chk">検算：直接 $P^{-1}(AP)=\frac13\begin{pmatrix}1&1\\ 2&-1\end{pmatrix}\begin{pmatrix}5&-1\\ 10&1\end{pmatrix}$<wbr>${}=\frac13\begin{pmatrix}15&0\\ 0&-3\end{pmatrix}$<wbr>${}=\begin{pmatrix}5&0\\ 0&-1\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">11-2</span><span class="src">3次</span></div>
+<div class="body">$A=\begin{pmatrix}3&2&-2\\ 1&3&-1\\ 1&2&0\end{pmatrix}$ を対角化せよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>対角化</b>：1次独立な固有ベクトル $\boldsymbol{p}_1,\ldots,\boldsymbol{p}_n$ を列に並べた $P=(\boldsymbol{p}_1\ \cdots\ \boldsymbol{p}_n)$ で $P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$（$\lambda_i$ は $\boldsymbol{p}_i$ の固有値、<b>同じ順番</b>）。</li>
+<li><b>逆行列なしの検算</b>：$P^{-1}AP=D$ ⇔ $AP=PD$。$PD$ は $P$ の各列を $\lambda_i$ 倍したもの。</li>
+</ul></div>
+<ol class="sol">
+<li>10-2より 固有値 $1,2,3$、固有ベクトル $\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix},\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$P=\begin{pmatrix}1&0&1\\ 0&1&1\\ 1&1&1\end{pmatrix}$。$\det P=1(1-1)-0+1(0-1)=-1\ne0$。 <span class="why">理由：第1行展開。固有値が3つとも異なるので、固有ベクトルは自動的に独立。</span></li>
+<li>$AP$ の列は $A\boldsymbol{p}_1$<wbr>${}=\begin{pmatrix}1\\0\\1\end{pmatrix},\ A\boldsymbol{p}_2$<wbr>${}=\begin{pmatrix}0\\2\\2\end{pmatrix},\ A\boldsymbol{p}_3$<wbr>${}=\begin{pmatrix}3\\3\\3\end{pmatrix}$。これは $P$ の各列を $1,2,3$ 倍したもの $=PD$。 <span class="why">理由：$AP=PD$ を確認。逆行列は計算しなくてよい。</span></li>
+</ol>
+<p class="conc"><span class="fin">$P=\begin{pmatrix}1&0&1\\ 0&1&1\\ 1&1&1\end{pmatrix}$ のとき $P^{-1}AP=\begin{pmatrix}1&0&0\\ 0&2&0\\ 0&0&3\end{pmatrix}$</span></p>
+<p class="chk">検算：$P^{-1}=\begin{pmatrix}0&-1&1\\ -1&0&1\\ 1&1&-1\end{pmatrix}$ で $PP^{-1}=E$。$P^{-1}AP$ の対角成分の和 $6=\operatorname{tr}A$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">11-3</span><span class="src">判定</span></div>
+<div class="body">次の行列が対角化できるか判定せよ。<br>(1) $\begin{pmatrix}3&1\\ -1&1\end{pmatrix}$　(2) $\begin{pmatrix}2&1&1\\ 1&2&1\\ 1&1&2\end{pmatrix}$</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>対角化できる条件</b>：$n$ 次の行列 ⇔ 1次独立な固有ベクトルが $n$ 本 ⇔ 各固有値で（固有空間の次元）＝（重複度）。</li>
+</ul></div>
+<ol class="sol">
+<li>(1) 10-3 より固有値は $2$（重複度2）だけで、固有空間の次元は $2-\operatorname{rank}\begin{pmatrix}1&1\\ -1&-1\end{pmatrix}$<wbr>${}=2-1=1$。 <span class="why">理由：重複度2に対して次元1。</span></li>
+<li>独立な固有ベクトルが1本しかとれず、$P$（2列必要）が作れない。 <span class="why">理由：条件を満たさない。</span></li>
+<li>(2) 10-4 より 固有値 $4$（重複度1）の固有空間は1次元、固有値 $1$（重複度2）の固有空間は $3-\operatorname{rank}(A-E)=3-1=2$ 次元。 <span class="why">理由：両方とも（次元）＝（重複度）。</span></li>
+<li>合計 $1+2=3$ 本の独立な固有ベクトル $\begin{pmatrix}1\\1\\1\end{pmatrix},\begin{pmatrix}-1\\1\\0\end{pmatrix},\begin{pmatrix}-1\\0\\1\end{pmatrix}$ がとれる。 <span class="why">理由：異なる固有空間から集めたベクトルは独立のまま。</span></li>
+</ol>
+<p class="conc"><span class="fin">(1) 対角化できない　(2) 対角化できる（$P^{-1}AP=\operatorname{diag}(4,1,1)$）</span></p>
+<p class="chk">検算：(2) $P=\begin{pmatrix}1&-1&-1\\ 1&1&0\\ 1&0&1\end{pmatrix}$ の $\det=1(1-0)+1(1-0)-1(0-1)=3\ne0$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">11-4</span><span class="src">直交対角化</span></div>
+<div class="body">対称行列 $A=\begin{pmatrix}2&1\\ 1&2\end{pmatrix}$ を直交行列 $P$ で対角化せよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>実対称行列</b>（$A^T=A$）：異なる固有値の固有ベクトルは<b>直交する</b>。正規直交な固有ベクトルを並べた直交行列 $P$（$P^{-1}=P^T$）で $P^TAP=D$ にできる。</li>
+<li><b>直交行列</b>：$P^TP=E$、つまり $P^{-1}=P^T$。列が正規直交（長さ1・互いに直交）。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda^2-4\lambda+3=(\lambda-3)(\lambda-1)$ より固有値 $3,1$。 <span class="why">理由：$a+d=4$、$ad-bc=3$。</span></li>
+<li>$\lambda=3$：$A-3E=\begin{pmatrix}-1&1\\ 1&-1\end{pmatrix}$ から $\begin{pmatrix}1\\1\end{pmatrix}$。$\lambda=1$：$A-E=\begin{pmatrix}1&1\\ 1&1\end{pmatrix}$ から $\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>内積 $1\cdot1+1\cdot(-1)=0$ で直交している。長さ $\sqrt2$ で割って $\boldsymbol{u}_1$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\ \boldsymbol{u}_2$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：対称行列の異なる固有値の固有ベクトルは直交する。あとは長さを1にするだけ。</span></li>
+<li>$P=\dfrac1{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ は直交行列で、$P^TAP=\begin{pmatrix}3&0\\ 0&1\end{pmatrix}$。 <span class="why">理由：$P^{-1}=P^T$ なので $P^{-1}AP=P^TAP$。</span></li>
+</ol>
+<p class="conc"><span class="fin">$P=\dfrac1{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$、$P^TAP=\begin{pmatrix}3&0\\ 0&1\end{pmatrix}$</span></p>
+<p class="chk">検算：$P^TP=\frac12\begin{pmatrix}2&0\\ 0&2\end{pmatrix}=E$。$AP=\frac1{\sqrt2}\begin{pmatrix}3&1\\ 3&-1\end{pmatrix}=PD$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">11-5</span><span class="src">直交対角化</span></div>
+<div class="body">対称行列 $A=\begin{pmatrix}2&1&1\\ 1&2&1\\ 1&1&2\end{pmatrix}$ を直交行列で対角化せよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>実対称行列</b>（$A^T=A$）：異なる固有値の固有ベクトルは<b>直交する</b>。正規直交な固有ベクトルを並べた直交行列 $P$（$P^{-1}=P^T$）で $P^TAP=D$ にできる。</li>
+<li><b>グラム・シュミット</b>：$\boldsymbol{u}_1$<wbr>${}=\dfrac{\boldsymbol{a}_1}{\|\boldsymbol{a}_1\|}$、$\boldsymbol{b}_2$<wbr>${}=\boldsymbol{a}_2-(\boldsymbol{a}_2,\boldsymbol{u}_1)\boldsymbol{u}_1$、$\boldsymbol{u}_2$<wbr>${}=\dfrac{\boldsymbol{b}_2}{\|\boldsymbol{b}_2\|}$。</li>
+<li><b>重解の固有空間</b>：同じ固有値の固有ベクトルどうしは直交とは限らない → 固有空間の中でグラム・シュミットをする。</li>
+</ul></div>
+<ol class="sol">
+<li>10-4より 固有値 $4$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$、固有値 $1$：$\boldsymbol{a}_1$<wbr>${}=\begin{pmatrix}-1\\1\\0\end{pmatrix},\ \boldsymbol{a}_2$<wbr>${}=\begin{pmatrix}-1\\0\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\lambda=4$ のほうは長さ $\sqrt3$ で割って $\boldsymbol{u}_1$<wbr>${}=\frac1{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：固有値が違うので $\boldsymbol{a}_1,\boldsymbol{a}_2$ とは自動で直交（内積 $-1+1+0=0$ など）。</span></li>
+<li>$(\boldsymbol{a}_1,\boldsymbol{a}_2)=1\ne0$ なので直交化する。$\boldsymbol{u}_2$<wbr>${}=\frac{\boldsymbol{a}_1}{\|\boldsymbol{a}_1\|}$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}-1\\1\\0\end{pmatrix}$。 <span class="why">理由：グラム・シュミットの1本目。</span></li>
+<li>$\boldsymbol{b}_3$<wbr>${}=\boldsymbol{a}_2-(\boldsymbol{a}_2,\boldsymbol{u}_2)\boldsymbol{u}_2$<wbr>${}=\begin{pmatrix}-1\\0\\1\end{pmatrix}-\frac12\begin{pmatrix}-1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}-\frac12\\-\frac12\\1\end{pmatrix}$ <span class="why">理由：$(\boldsymbol{a}_2,\boldsymbol{u}_2)=\frac{1}{\sqrt2}$、$(\boldsymbol{a}_2,\boldsymbol{u}_2)\boldsymbol{u}_2$<wbr>${}=\frac12\boldsymbol{a}_1$。</span></li>
+<li>$\boldsymbol{b}_3$ を2倍した $\begin{pmatrix}-1\\-1\\2\end{pmatrix}$ の長さは $\sqrt6$ なので $\boldsymbol{u}_3$<wbr>${}=\frac1{\sqrt6}\begin{pmatrix}-1\\-1\\2\end{pmatrix}$。 <span class="why">理由：定数倍しても向きは同じ。長さを1にする。</span></li>
+<li>$P=(\boldsymbol{u}_1\ \boldsymbol{u}_2\ \boldsymbol{u}_3)$ とすると $P^TAP=\operatorname{diag}(4,1,1)$。 <span class="why">理由：$\boldsymbol{u}_2,\boldsymbol{u}_3$ も固有値1の固有空間の中にあるので、固有ベクトルのまま。</span></li>
+</ol>
+<p class="conc"><span class="fin">$P=\begin{pmatrix}\frac1{\sqrt3}&-\frac1{\sqrt2}&-\frac1{\sqrt6}\\ \frac1{\sqrt3}&\frac1{\sqrt2}&-\frac1{\sqrt6}\\ \frac1{\sqrt3}&0&\frac2{\sqrt6}\end{pmatrix}$、$P^TAP=\begin{pmatrix}4&0&0\\ 0&1&0\\ 0&0&1\end{pmatrix}$</span></p>
+<p class="chk">検算：$(\boldsymbol{u}_1,\boldsymbol{u}_3)$<wbr>${}=\frac{-1-1+2}{\sqrt{18}}$<wbr>${}=0$、$(\boldsymbol{u}_2,\boldsymbol{u}_3)$<wbr>${}=\frac{1-1+0}{\sqrt{12}}$<wbr>${}=0$。$A\begin{pmatrix}-1\\-1\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\-1\\2\end{pmatrix}$ で固有値1 ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">11-6</span><span class="src">直交行列</span></div>
+<div class="body">$P=\dfrac13\begin{pmatrix}1&2&2\\ 2&1&-2\\ 2&-2&1\end{pmatrix}$ が直交行列であることを確かめ、$P^{-1}$ を求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>直交行列</b>：列（行）が長さ1で互いに直交 ⇔ $P^TP=E$ ⇔ $P^{-1}=P^T$。</li>
+</ul></div>
+<ol class="sol">
+<li>中身の各行の2乗和：$1+4+4=9$、$4+1+4=9$、$4+4+1=9$。$\frac19$ をかけて全部1。 <span class="why">理由：係数 $\frac13$ の2乗は $\frac19$。</span></li>
+<li>行どうしの内積（中身）：1・2行目 $2+2-4=0$、1・3行目 $2-4+2=0$、2・3行目 $4-2-2=0$。 <span class="why">理由：全部直交。</span></li>
+<li>よって $P^TP=E$、$P^{-1}=P^T$。$P$ は対称なので $P^T=P$。 <span class="why">理由：転置しても同じ行列。</span></li>
+</ol>
+<p class="conc"><span class="fin">直交行列で、$P^{-1}=P^T=\dfrac13\begin{pmatrix}1&2&2\\ 2&1&-2\\ 2&-2&1\end{pmatrix}$（$=P$）</span></p>
+<p class="chk">検算：$P^2$ の (1,1) 成分 $\frac19(1+4+4)=1$、(1,2) 成分 $\frac19(2+2-4)=0$ ✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<section class="ch" id="c12" data-title="対角化の応用">
+<div class="ch-top"><span class="ch-no">第12週</span><h2>行列の対角化の応用（$A^n$・漸化式など）</h2><span class="ch-meta">$A^n=PD^nP^{-1}$。固有ベクトルで分けると逆行列いらず</span></div>
+<div class="step"><h3><span class="n">1</span>覚える</h3>
+<div class="memo">
+<div class="row"><span class="lbl">$A^n$</span><span class="val"><span class="key">$A^n=PD^nP^{-1}$</span>、$D^n$ は対角成分の $n$ 乗</span></div>
+<div class="row"><span class="lbl">漸化式</span><span class="val">$\boldsymbol{v}_{n+1}=A\boldsymbol{v}_n$ → <span class="key">$\boldsymbol{v}_0=c_1\boldsymbol{p}_1+c_2\boldsymbol{p}_2$ と分けて $\boldsymbol{v}_n$<wbr>${}=c_1\lambda_1^n\boldsymbol{p}_1+c_2\lambda_2^n\boldsymbol{p}_2$</span>（逆行列いらず）</span></div>
+<div class="row"><span class="lbl">3項間</span><span class="val"><span class="key">$\begin{pmatrix}a_{n+2}\\a_{n+1}\end{pmatrix}$<wbr>${}=\begin{pmatrix}p&q\\ 1&0\end{pmatrix}\begin{pmatrix}a_{n+1}\\a_n\end{pmatrix}$</span>（$a_{n+2}=pa_{n+1}+qa_n$）</span></div>
+<div class="row"><span class="lbl">極限</span><span class="val">固有値1の成分だけ残り、<span class="key">$|\lambda|<1$ の成分は0に</span></span></div>
+<div class="row"><span class="lbl">2次形式</span><span class="val"><span class="key">$xy$ の係数の半分を非対角に</span>。直交対角化で $\lambda_1X^2+\lambda_2Y^2$</span></div>
+</div></div>
+<div class="step"><h3><span class="n">2</span>わかる</h3>
+<div class="explain">
+<p><b>対角化すると $n$ 乗が一発</b>：$A$ を直接 $n$ 回かけるのは無理だけど、対角行列なら $n$ 乗は成分の $n$ 乗。$A=PDP^{-1}$ と書けば、$A^n$ の間の $P^{-1}P$ が全部消えて $PD^nP^{-1}$ になる。小テストの小5がこれ。</p>
+<p><b>固有ベクトルで分けるとさらに楽</b>：12-2 のように初期ベクトルを固有ベクトルに分ければ、それぞれ固有値倍されるだけ。逆行列を計算しなくていい。</p>
+<p>シラバスの第12週は「対角化の応用、これまでのまとめ」。応用で出やすいのは $A^n$ と漸化式。2次形式は授業で扱ったかわからないので「出るかも」扱いで。</p>
+</div></div>
+<div class="step"><h3><span class="n">3</span>注意</h3>
+<div class="redpen">
+<p><b>$PD^nP^{-1}$ の順番</b>$P^{-1}D^nP$ ではない。$P^{-1}AP=D$ から $A=PDP^{-1}$（$P$ を左、$P^{-1}$ を右に移す）。</p>
+<p><b>$(-1)^n$</b>固有値が負なら $(-1)^n$ や $(-2)^n$ をカッコごと書く。$-1^n$ と書くと $-1$ になってしまう。</p>
+<p><b>検算</b>最後に必ず $n=1$（$A$ になるか）と $n=0$（$E$ になるか）を代入する。</p>
+</div></div>
+<div class="step"><h3><span class="n">4</span>解く</h3>
+<div class="probs">
+<div class="q"><div class="qh"><span class="tag">12-1</span><span class="src">$A^n$</span></div>
+<div class="body">$A=\begin{pmatrix}1&2\\ 4&3\end{pmatrix}$ について $A^n$ を求めよ（$n$ は自然数）。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>行列の $n$ 乗</b>：$P^{-1}AP=D$ なら $A=PDP^{-1}$、$A^n=PD^nP^{-1}$（間の $P^{-1}P=E$ が消える）。$D^n$ は対角成分を $n$ 乗するだけ。</li>
+<li>11-1 の結果：$P=\begin{pmatrix}1&1\\ 2&-1\end{pmatrix}$、$P^{-1}=\frac13\begin{pmatrix}1&1\\ 2&-1\end{pmatrix}$、$D=\begin{pmatrix}5&0\\ 0&-1\end{pmatrix}$。</li>
+</ul></div>
+<ol class="sol">
+<li>$A=PDP^{-1}$ なので $A^n=PD^nP^{-1}$、$D^n=\begin{pmatrix}5^n&0\\ 0&(-1)^n\end{pmatrix}$。 <span class="why">理由：$A^n=(PDP^{-1})(PDP^{-1})\cdots=PD^nP^{-1}$。</span></li>
+<li>$PD^n=\begin{pmatrix}5^n&(-1)^n\\ 2\cdot5^n&-(-1)^n\end{pmatrix}$ <span class="why">理由：$P$ の1列目を $5^n$ 倍、2列目を $(-1)^n$ 倍。</span></li>
+<li>$A^n=\frac13\begin{pmatrix}5^n&(-1)^n\\ 2\cdot5^n&-(-1)^n\end{pmatrix}\begin{pmatrix}1&1\\ 2&-1\end{pmatrix}$<wbr>${}=\frac13\begin{pmatrix}5^n+2(-1)^n&5^n-(-1)^n\\ 2\cdot5^n-2(-1)^n&2\cdot5^n+(-1)^n\end{pmatrix}$ <span class="why">理由：行列の積。</span></li>
+</ol>
+<p class="conc"><span class="fin">$A^n=\dfrac13\begin{pmatrix}5^n+2(-1)^n&5^n-(-1)^n\\ 2\cdot5^n-2(-1)^n&2\cdot5^n+(-1)^n\end{pmatrix}$</span></p>
+<p class="chk">検算：$n=1$：$\frac13\begin{pmatrix}3&6\\ 12&9\end{pmatrix}=A$ ✓。$n=2$：$A^2=\begin{pmatrix}9&8\\ 16&17\end{pmatrix}$、式は $\frac13\begin{pmatrix}27&24\\ 48&51\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">12-2</span><span class="src">連立漸化式</span></div>
+<div class="body">数列 $x_n,y_n$ が $x_0=2,\ y_0=-1$、$\begin{cases}x_{n+1}=4x_n+y_n\\ y_{n+1}=2x_n+3y_n\end{cases}$ を満たすとき、$x_n,y_n$ を求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>行列で書く</b>：$\boldsymbol{v}_n=\begin{pmatrix}x_n\\y_n\end{pmatrix}$ とすると $\boldsymbol{v}_{n+1}=A\boldsymbol{v}_n$、$\boldsymbol{v}_n=A^n\boldsymbol{v}_0$。</li>
+<li><b>固有ベクトルで分解</b>：$\boldsymbol{v}_0=c_1\boldsymbol{p}_1+c_2\boldsymbol{p}_2$ と書ければ $A^n\boldsymbol{v}_0$<wbr>${}=c_1\lambda_1^n\boldsymbol{p}_1+c_2\lambda_2^n\boldsymbol{p}_2$（$A^n\boldsymbol{p}_i=\lambda_i^n\boldsymbol{p}_i$）。</li>
+</ul></div>
+<ol class="sol">
+<li>$A=\begin{pmatrix}4&1\\ 2&3\end{pmatrix}$。9-1 より 固有値 $5$：$\boldsymbol{p}_1=\begin{pmatrix}1\\1\end{pmatrix}$、固有値 $2$：$\boldsymbol{p}_2=\begin{pmatrix}1\\-2\end{pmatrix}$。 <span class="why">理由：固有方程式 $\lambda^2-7\lambda+10=0$。</span></li>
+<li>$\begin{pmatrix}2\\-1\end{pmatrix}$<wbr>${}=c_1\begin{pmatrix}1\\1\end{pmatrix}+c_2\begin{pmatrix}1\\-2\end{pmatrix}$：$c_1+c_2=2,\ c_1-2c_2=-1$ から $c_2=1,\ c_1=1$。 <span class="why">理由：引き算で $3c_2=3$。</span></li>
+<li>$\boldsymbol{v}_n$<wbr>${}=A^n(\boldsymbol{p}_1+\boldsymbol{p}_2)$<wbr>${}=5^n\begin{pmatrix}1\\1\end{pmatrix}+2^n\begin{pmatrix}1\\-2\end{pmatrix}$ <span class="why">理由：固有ベクトルには $A$ をかけても固有値倍になるだけ。</span></li>
+</ol>
+<p class="conc"><span class="fin">$x_n=5^n+2^n$、$y_n=5^n-2^{n+1}$</span></p>
+<p class="chk">検算：$n=1$：漸化式から $x_1=8-1=7,\ y_1=4-3=1$。式は $5+2=7$、$5-4=1$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">12-3</span><span class="src">3項間漸化式</span></div>
+<div class="body">$a_0=0,\ a_1=1,\ a_{n+2}=a_{n+1}+2a_n$ で定まる数列の一般項を、行列を使って求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>3項間漸化式の行列化</b>：$\begin{pmatrix}a_{n+2}\\a_{n+1}\end{pmatrix}$<wbr>${}=\begin{pmatrix}1&2\\ 1&0\end{pmatrix}\begin{pmatrix}a_{n+1}\\a_n\end{pmatrix}$。</li>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>固有ベクトルで分解</b>：初期ベクトルを固有ベクトルの1次結合で書くと、$A^n$ は各固有ベクトルに $\lambda^n$ をかけるだけ。</li>
+</ul></div>
+<ol class="sol">
+<li>$A=\begin{pmatrix}1&2\\ 1&0\end{pmatrix}$、$\boldsymbol{w}_n=\begin{pmatrix}a_{n+1}\\a_n\end{pmatrix}$ とすると $\boldsymbol{w}_{n}=A^n\boldsymbol{w}_0$、$\boldsymbol{w}_0=\begin{pmatrix}1\\0\end{pmatrix}$。 <span class="why">理由：1行目が漸化式、2行目は $a_{n+1}=a_{n+1}$。</span></li>
+<li>$\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$ より固有値 $2,-1$。 <span class="why">理由：$a+d=1$、$ad-bc=-2$。</span></li>
+<li>$\lambda=2$：$A-2E=\begin{pmatrix}-1&2\\ 1&-2\end{pmatrix}$ から $\boldsymbol{p}_1=\begin{pmatrix}2\\1\end{pmatrix}$。$\lambda=-1$：$A+E=\begin{pmatrix}2&2\\ 1&1\end{pmatrix}$ から $\boldsymbol{p}_2=\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\begin{pmatrix}1\\0\end{pmatrix}$<wbr>${}=c_1\begin{pmatrix}2\\1\end{pmatrix}+c_2\begin{pmatrix}1\\-1\end{pmatrix}$：$2c_1+c_2=1,\ c_1-c_2=0$ から $c_1=c_2=\frac13$。 <span class="why">理由：足して $3c_1=1$。</span></li>
+<li>$\boldsymbol{w}_n$<wbr>${}=\frac13\left(2^n\begin{pmatrix}2\\1\end{pmatrix}+(-1)^n\begin{pmatrix}1\\-1\end{pmatrix}\right)$。2成分目が $a_n$。 <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">$a_n=\dfrac{2^n-(-1)^n}{3}$</span></p>
+<p class="chk">検算：$a_2=1+0=1$、$a_3=1+2=3$、$a_4=3+2=5$。式は $\frac{4-1}3=1,\ \frac{8+1}3=3,\ \frac{16-1}3=5$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">12-4</span><span class="src">推移</span></div>
+<div class="body">ある地域の人は毎年、町Aに住む人の $80\%$ がAに残り $20\%$ が町Bへ、Bに住む人の $70\%$ がBに残り $30\%$ がAへ移る。最初にAに100人、Bに0人いるとき、$n$ 年後の人数 $x_n,y_n$ と、長い時間がたったあとの人数を求めよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>推移行列</b>：$\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix}$<wbr>${}=A\begin{pmatrix}x_n\\y_n\end{pmatrix}$、$A=\begin{pmatrix}0.8&0.3\\ 0.2&0.7\end{pmatrix}$（列の和は1）。</li>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>$|\lambda|<1$ の項</b>：$\lambda^n\to0$（$n\to\infty$）。固有値1の成分だけが残る。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda^2-1.5\lambda+(0.56-0.06)$<wbr>${}=\lambda^2-1.5\lambda+0.5$<wbr>${}=(\lambda-1)(\lambda-0.5)$ より固有値 $1,\ \frac12$。 <span class="why">理由：$a+d=1.5$、$ad-bc=0.5$。</span></li>
+<li>$\lambda=1$：$A-E=\begin{pmatrix}-0.2&0.3\\ 0.2&-0.3\end{pmatrix}$、$-2x+3y=0$ から $\boldsymbol{p}_1=\begin{pmatrix}3\\2\end{pmatrix}$。$\lambda=\frac12$：$A-\frac12E=\begin{pmatrix}0.3&0.3\\ 0.2&0.2\end{pmatrix}$ から $\boldsymbol{p}_2=\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：10倍して整数にすると見やすい。</span></li>
+<li>$\begin{pmatrix}100\\0\end{pmatrix}$<wbr>${}=c_1\begin{pmatrix}3\\2\end{pmatrix}+c_2\begin{pmatrix}1\\-1\end{pmatrix}$：$3c_1+c_2=100,\ 2c_1-c_2=0$ から $c_1=20,\ c_2=40$。 <span class="why">理由：足して $5c_1=100$。</span></li>
+<li>$\begin{pmatrix}x_n\\y_n\end{pmatrix}$<wbr>${}=20\begin{pmatrix}3\\2\end{pmatrix}+40\left(\frac12\right)^n\begin{pmatrix}1\\-1\end{pmatrix}$ <span class="why">理由：$A^n\boldsymbol{p}_i=\lambda_i^n\boldsymbol{p}_i$。</span></li>
+<li>$n\to\infty$ で $\left(\frac12\right)^n\to0$ なので $\begin{pmatrix}x_n\\y_n\end{pmatrix}$<wbr>${}\to\begin{pmatrix}60\\40\end{pmatrix}$。 <span class="why">理由：固有値1の固有ベクトル方向だけ残る。</span></li>
+</ol>
+<p class="conc"><span class="fin">$x_n=60+\dfrac{40}{2^n},\ y_n=40-\dfrac{40}{2^n}$、長い時間のあとは A 60人・B 40人</span>（比は固有値1の固有ベクトル $3:2$）</p>
+<p class="chk">検算：$n=1$：$x_1=80,\ y_1=20$（Aの20%がBへ）。式は $60+20=80$、$40-20=20$ ✓。合計はいつも100人 ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">12-5</span><span class="src">2次形式・出るかも</span></div>
+<div class="body">2次形式 $2x^2+2xy+2y^2$ を、直交行列による変数変換で $\alpha X^2+\beta Y^2$ の形（標準形）にせよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次形式の行列</b>：$ax^2+2bxy+cy^2=\boldsymbol{x}^TA\boldsymbol{x}$、$A=\begin{pmatrix}a&b\\ b&c\end{pmatrix}$（$xy$ の係数の<b>半分</b>を非対角に）。</li>
+<li><b>実対称行列</b>（$A^T=A$）：異なる固有値の固有ベクトルは<b>直交する</b>。正規直交な固有ベクトルを並べた直交行列 $P$（$P^{-1}=P^T$）で $P^TAP=D$ にできる。</li>
+<li><b>変数変換</b>：$\boldsymbol{x}=P\boldsymbol{X}$ とおくと $\boldsymbol{x}^TA\boldsymbol{x}$<wbr>${}=\boldsymbol{X}^T(P^TAP)\boldsymbol{X}$<wbr>${}=\lambda_1X^2+\lambda_2Y^2$。</li>
+</ul></div>
+<ol class="sol">
+<li>$2x^2+2xy+2y^2=\boldsymbol{x}^T\begin{pmatrix}2&1\\ 1&2\end{pmatrix}\boldsymbol{x}$ <span class="why">理由：$xy$ の係数2の半分の1を非対角に置く。</span></li>
+<li>11-4 より $P=\frac1{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ で $P^TAP=\begin{pmatrix}3&0\\ 0&1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\begin{pmatrix}x\\y\end{pmatrix}$<wbr>${}=P\begin{pmatrix}X\\Y\end{pmatrix}$、つまり $x=\frac{X+Y}{\sqrt2},\ y=\frac{X-Y}{\sqrt2}$ とおくと $3X^2+Y^2$。 <span class="why">理由：$\boldsymbol{x}^TA\boldsymbol{x}$<wbr>${}=(P\boldsymbol{X})^TA(P\boldsymbol{X})$<wbr>${}=\boldsymbol{X}^T(P^TAP)\boldsymbol{X}$。</span></li>
+</ol>
+<p class="conc"><span class="fin">$x=\frac{X+Y}{\sqrt2},\ y=\frac{X-Y}{\sqrt2}$ で $3X^2+Y^2$</span>（係数は固有値。例えば $2x^2+2xy+2y^2=3$ は $X^2+\frac{Y^2}{3}=1$ の楕円を45°回したもの）</p>
+<p class="chk">検算：$x=\frac{X+Y}{\sqrt2},\ y=\frac{X-Y}{\sqrt2}$ を代入：$x^2+y^2=X^2+Y^2$、$xy=\frac{X^2-Y^2}2$ なので $2(X^2+Y^2)+(X^2-Y^2)=3X^2+Y^2$ ✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<section class="ch" id="qzr" data-title="小テストの類題">
+<div class="ch-top"><span class="ch-no">類題</span><h2>小テスト形式の類題（5択）</h2><span class="ch-meta">12問。代入・消去法で速く解く練習</span></div>
+<div class="mock-intro"><p>小テストと同じ5択の形。まず選択肢テク（代入・長さチェック・$n=0,1$）で解いて、解答で正面からの解き方も確認する。</p></div>
+<div class="step"><div class="probs">
+<div class="q"><div class="qh"><span class="tag">R-1</span><span class="src">小1の類題</span></div>
+<div class="body">$\boldsymbol{a}=\begin{pmatrix}1\\-1\\1\\1\end{pmatrix},\ \boldsymbol{b}$<wbr>${}=\begin{pmatrix}1\\0\\0\\1\end{pmatrix}$ のなす角は？<ol class="opts"><li>$\frac\pi2$</li><li>$\frac\pi3$</li><li>$\frac{3\pi}4$</li><li>$\frac\pi6$</li><li>$\frac\pi4$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>内積とノルム</b>：$(\boldsymbol{a},\boldsymbol{b})=a_1b_1+a_2b_2+\cdots+a_nb_n$、$\|\boldsymbol{a}\|=\sqrt{(\boldsymbol{a},\boldsymbol{a})}$（成分の2乗を<b>全部</b>足してルート）。</li>
+<li><b>なす角</b>：$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\,\|\boldsymbol{b}\|}$、$0\le\theta\le\pi$。$\mathbb{R}^4$ でも $\mathbb{R}^2$ と同じ式。</li>
+</ul></div>
+<ol class="sol">
+<li>$(\boldsymbol{a},\boldsymbol{b})=1+0+0+1=2$ <span class="why">理由：</span></li>
+<li>$\|\boldsymbol{a}\|=\sqrt4=2$、$\|\boldsymbol{b}\|=\sqrt2$ <span class="why">理由：</span></li>
+<li>$\cos\theta=\frac{2}{2\sqrt2}=\frac1{\sqrt2}$ <span class="why">理由：なす角の公式。</span></li>
+</ol>
+<p class="conc"><span class="fin">$\frac\pi4$（5番）</span></p>
+<p class="chk">検算：$\|\boldsymbol{a}-\boldsymbol{b}\|^2=\|(0,-1,1,0)\|^2=2$、$4+2-2\cdot2\sqrt2\cdot\frac1{\sqrt2}=2$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-2</span><span class="src">小1の類題</span></div>
+<div class="body">$\boldsymbol{a}=\begin{pmatrix}1\\1\\1\\1\end{pmatrix},\ \boldsymbol{b}$<wbr>${}=\begin{pmatrix}-1\\-1\\0\\0\end{pmatrix}$ のなす角は？<ol class="opts"><li>$\frac{2\pi}3$</li><li>$\frac\pi4$</li><li>$\frac{3\pi}4$</li><li>$\frac{5\pi}6$</li><li>$\frac\pi2$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>内積とノルム</b>：$(\boldsymbol{a},\boldsymbol{b})=a_1b_1+a_2b_2+\cdots+a_nb_n$、$\|\boldsymbol{a}\|=\sqrt{(\boldsymbol{a},\boldsymbol{a})}$（成分の2乗を<b>全部</b>足してルート）。</li>
+<li><b>なす角</b>：$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\,\|\boldsymbol{b}\|}$、$0\le\theta\le\pi$。$\mathbb{R}^4$ でも $\mathbb{R}^2$ と同じ式。</li>
+</ul></div>
+<ol class="sol">
+<li>$(\boldsymbol{a},\boldsymbol{b})=-1-1+0+0=-2$ <span class="why">理由：</span></li>
+<li>$\|\boldsymbol{a}\|=2$、$\|\boldsymbol{b}\|=\sqrt2$ <span class="why">理由：</span></li>
+<li>$\cos\theta=\frac{-2}{2\sqrt2}=-\frac1{\sqrt2}$ <span class="why">理由：内積が負なので鈍角。</span></li>
+</ol>
+<p class="conc"><span class="fin">$\frac{3\pi}4$（3番）</span></p>
+<p class="chk">検算：$\cos\frac{3\pi}4=-\frac{\sqrt2}2=-\frac1{\sqrt2}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-3</span><span class="src">小2の類題</span></div>
+<div class="body">次のうち、直交行列はどれか？<ol class="opts"><li>$\dfrac1{\sqrt2}\begin{pmatrix}1&1&0\\ 1&-1&0\\ 0&0&1\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}1&2&2\\ 2&1&2\\ 2&2&1\end{pmatrix}$</li><li>$\dfrac12\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}1&2&2\\ 2&1&-2\\ 2&-2&1\end{pmatrix}$</li><li>$\dfrac15\begin{pmatrix}3&4\\ 4&3\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>直交行列</b>：列（行）が長さ1で互いに直交 ⇔ $P^TP=E$。係数 $c$ つきなら（中身の行の2乗和）$\times c^2=1$ をまず見る。</li>
+</ul></div>
+<ol class="sol">
+<li>1番：3行目 $\frac1{\sqrt2}(0,0,1)$ の長さは $\frac1{\sqrt2}$。✕ <span class="why">理由：1つでも長さ1でない行があればダメ。</span></li>
+<li>2番：長さは $\frac{1+4+4}9=1$ でOKだが、1・2行目の内積 $\frac19(2+2+4)\ne0$。✕ <span class="why">理由：直交していない。</span></li>
+<li>3番：長さの2乗 $\frac{1+1}4=\frac12$。✕ <span class="why">理由：係数が $\frac1{\sqrt2}$ なら直交行列だった。</span></li>
+<li>5番：長さは $\frac{9+16}{25}=1$ だが内積 $\frac{12+12}{25}\ne0$。✕ <span class="why">理由：</span></li>
+<li>4番：長さ $\frac{1+4+4}9=1$（3行とも）、内積 $2+2-4=0$、$2-4+2=0$、$4-2-2=0$。○ <span class="why">理由：11-6 と同じ行列。</span></li>
+</ol>
+<p class="conc"><span class="fin">4番</span></p>
+<p class="chk">検算：4番の $P^TP$ の (1,1) 成分 $\frac19(1+4+4)=1$、(2,3) 成分 $\frac19(4-2-2)=0$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-4</span><span class="src">小3の類題</span></div>
+<div class="body">$A=\begin{pmatrix}2&1&-1\\ 3&2&-3\\ 3&1&-2\end{pmatrix}$ の固有値・固有ベクトルの組み合わせとして正しいものはどれか？<ol class="opts"><li>$1$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$、$-1$：$\begin{pmatrix}1\\1\\0\end{pmatrix}$、$2$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$</li><li>$1$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$-1$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$、$2$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$</li><li>$1$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$、$-1$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$2$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$</li><li>$0$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$、$-1$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$2$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$</li><li>$1$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$、$-1$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$3$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値・固有ベクトルの定義</b>：$A\boldsymbol{x}=\lambda\boldsymbol{x}$ かつ $\boldsymbol{x}\ne\boldsymbol{0}$ のとき、$\lambda$ が固有値、$\boldsymbol{x}$ が固有ベクトル。</li>
+<li><b>固有値の和と積</b>：和 $=\operatorname{tr}A$（対角成分の和）、積 $=\det A$。$A^k$ の固有値は $\lambda^k$。</li>
+</ul></div>
+<ol class="sol">
+<li>$A\begin{pmatrix}1\\0\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}2-1\\3-3\\3-2\end{pmatrix}$<wbr>${}=\begin{pmatrix}1\\0\\1\end{pmatrix}$ → 固有値 $1$。 <span class="why">理由：1倍。</span></li>
+<li>$A\begin{pmatrix}0\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}1-1\\2-3\\1-2\end{pmatrix}$<wbr>${}=\begin{pmatrix}0\\-1\\-1\end{pmatrix}$ → 固有値 $-1$。 <span class="why">理由：$-1$ 倍。</span></li>
+<li>$A\begin{pmatrix}1\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}2\\2\\2\end{pmatrix}$ → 固有値 $2$。 <span class="why">理由：2倍。</span></li>
+<li>1番の $\begin{pmatrix}1\\1\\0\end{pmatrix}$ は $A\begin{pmatrix}1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}3\\5\\4\end{pmatrix}$ で何倍にもならない。2番は固有値と対応が逆、4・5番は固有値がちがう。 <span class="why">理由：和で見ても $\operatorname{tr}A=2$ なので固有値の和は2。$1-1+2=2$ ✓（4番は1、5番は3でアウト）。</span></li>
+</ol>
+<p class="conc"><span class="fin">3番</span></p>
+<p class="chk">検算：積 $1\cdot(-1)\cdot2=-2$、$\det A=2(-4+3)-1(-6+9)-1(3-6)=-2+(-3)+3=-2$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-5</span><span class="src">小4の類題</span></div>
+<div class="body">次のうち、対角化可能でない行列はどれか？<ol class="opts"><li>$\begin{pmatrix}1&0\\ 0&1\end{pmatrix}$</li><li>$\begin{pmatrix}1&2\\ 0&3\end{pmatrix}$</li><li>$\begin{pmatrix}2&1\\ 0&2\end{pmatrix}$</li><li>$\begin{pmatrix}1&1\\ 1&1\end{pmatrix}$</li><li>$\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>対角化できる条件</b>：独立な固有ベクトルが $n$ 本。固有値が全部ちがえばOK。重解 $\lambda$ なら $\operatorname{rank}(A-\lambda E)$ を見る（2次なら $A\ne\lambda E$ でアウト）。</li>
+</ul></div>
+<ol class="sol">
+<li>1番は対角行列。○ <span class="why">理由：</span></li>
+<li>2番は固有値 $1,3$（ちがう）。○ <span class="why">理由：上三角なので対角成分が固有値。</span></li>
+<li>4番は $\lambda^2-2\lambda=0$ で固有値 $0,2$（ちがう）。○ <span class="why">理由：対称行列はいつも対角化できる。</span></li>
+<li>5番は $\lambda^2+1=0$ で $\pm i$（ちがう）。○ <span class="why">理由：複素数の範囲で対角化できる。</span></li>
+<li>3番は固有値 $2$ が重解で、$A-2E=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$ は rank 1。固有ベクトルは $c(1,0)^T$ の1方向だけ。✕ <span class="why">理由：$A\ne2E$ の重解。</span></li>
+</ol>
+<p class="conc"><span class="fin">3番 $\begin{pmatrix}2&1\\ 0&2\end{pmatrix}$</span></p>
+<p class="chk">検算：もし対角化できたら $D=2E$ で $A=P(2E)P^{-1}=2E$ のはずだが $A\ne2E$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-6</span><span class="src">小5の類題</span></div>
+<div class="body">$B=\begin{pmatrix}6&-2\\ 2&1\end{pmatrix}$ について $B^n$ はどれか？<ol class="opts"><li>$\dfrac13\begin{pmatrix}4\cdot2^n-5^n&-2\cdot2^n+2\cdot5^n\\ 2\cdot2^n-2\cdot5^n&-2^n+4\cdot5^n\end{pmatrix}$</li><li>$\dfrac17\begin{pmatrix}4\cdot3^n+3\cdot4^n&4\cdot3^n-4\cdot4^n\\ 3\cdot3^n-3\cdot4^n&3\cdot3^n+4\cdot4^n\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}-2^n+4\cdot5^n&2\cdot2^n-2\cdot5^n\\ -2\cdot2^n+2\cdot5^n&4\cdot2^n-5^n\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}-2^n+4\cdot5^n&2\cdot2^n-2\cdot5^n\\ -2\cdot2^n+2\cdot5^n&4\cdot2^n+5^n\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}-2^n+4\cdot5^n&-2\cdot2^n+2\cdot5^n\\ 2\cdot2^n-2\cdot5^n&4\cdot2^n-5^n\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>$A^n$ の選択肢テク</b>：固有値の $n$ 乗だけが出る＋$n=0$ で $E$、$n=1$ で $A$。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda^2-7\lambda+(6+4)=(\lambda-2)(\lambda-5)$ で固有値 $2,5$。2番（$3^n,4^n$）は消える。 <span class="why">理由：$ad-bc=6-(-4)=10$。</span></li>
+<li>$n=0$：4番は (2,2) 成分が $\frac{4+1}3\ne1$。✕ <span class="why">理由：$B^0=E$。</span></li>
+<li>$n=1$：1番の (1,1) 成分は $\frac{8-5}3=1\ne6$。✕。5番の (1,2) 成分は $\frac{-4+10}3=2\ne-2$。✕ <span class="why">理由：$B^1=B$。</span></li>
+<li>3番：$n=1$ で $\frac13\begin{pmatrix}18&-6\\ 6&3\end{pmatrix}$<wbr>${}=\begin{pmatrix}6&-2\\ 2&1\end{pmatrix}$ ✓ <span class="why">理由：全成分一致。</span></li>
+</ol>
+<p class="conc"><span class="fin">3番</span></p>
+<p class="chk">検算：記述なら $\boldsymbol{p}_1=\begin{pmatrix}1\\2\end{pmatrix}$（$\lambda=2$）、$\boldsymbol{p}_2=\begin{pmatrix}2\\1\end{pmatrix}$（$\lambda=5$）、$P=\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$、$P^{-1}=\frac13\begin{pmatrix}-1&2\\ 2&-1\end{pmatrix}$ で $PD^nP^{-1}$ を計算すると3番になる ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-7</span><span class="src">定義</span></div>
+<div class="body">$A=\begin{pmatrix}1&k\\ 2&3\end{pmatrix}$ が $\begin{pmatrix}1\\1\end{pmatrix}$ を固有ベクトルにもつような $k$ は？<ol class="opts"><li>$2$</li><li>$3$</li><li>$4$</li><li>$5$</li><li>$-1$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値・固有ベクトルの定義</b>：$A\boldsymbol{x}=\lambda\boldsymbol{x}$ かつ $\boldsymbol{x}\ne\boldsymbol{0}$ のとき、$\lambda$ が固有値、$\boldsymbol{x}$ が固有ベクトル。</li>
+</ul></div>
+<ol class="sol">
+<li>$A\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}1+k\\5\end{pmatrix}$ が $\lambda\begin{pmatrix}1\\1\end{pmatrix}$ に等しい。 <span class="why">理由：定義。</span></li>
+<li>2成分目から $\lambda=5$、1成分目から $1+k=5$、$k=4$。 <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">$k=4$（3番）、固有値は5</span></p>
+<p class="chk">検算：$A=\begin{pmatrix}1&4\\ 2&3\end{pmatrix}$、$A\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}5\\5\end{pmatrix}$ ✓。もう1つの固有値は和 $4$ から $-1$</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-8</span><span class="src">和と積</span></div>
+<div class="body">$A=\begin{pmatrix}2&1&0\\ 1&3&1\\ 0&1&4\end{pmatrix}$ の固有値の和と積の組は？<ol class="opts"><li>和 $9$、積 $24$</li><li>和 $9$、積 $18$</li><li>和 $8$、積 $18$</li><li>和 $9$、積 $20$</li><li>和 $10$、積 $18$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値の和と積</b>：和 $=\operatorname{tr}A$（対角成分の和）、積 $=\det A$。$A^k$ の固有値は $\lambda^k$。</li>
+</ul></div>
+<ol class="sol">
+<li>和 $=2+3+4=9$ <span class="why">理由：対角成分の和。</span></li>
+<li>積 $=\det A=2(12-1)-1(4-0)+0=22-4=18$ <span class="why">理由：第1行展開。</span></li>
+</ol>
+<p class="conc"><span class="fin">和 $9$、積 $18$（2番）</span></p>
+<p class="chk">検算：積 24 は対角成分の積（三角行列ではないので使えない）。ひっかけ注意 ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-9</span><span class="src">直交対角化</span></div>
+<div class="body">対称行列 $A=\begin{pmatrix}5&2\\ 2&2\end{pmatrix}$ に対し、$P^TAP$ が対角行列になる直交行列 $P$ はどれか？<ol class="opts"><li>$\begin{pmatrix}2&1\\ 1&-2\end{pmatrix}$</li><li>$\dfrac1{\sqrt5}\begin{pmatrix}1&2\\ 2&-1\end{pmatrix}$</li><li>$\dfrac1{\sqrt5}\begin{pmatrix}2&1\\ 1&-2\end{pmatrix}$</li><li>$\dfrac1{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$</li><li>$\dfrac1{\sqrt5}\begin{pmatrix}1&-2\\ 2&1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>実対称行列</b>（$A^T=A$）：異なる固有値の固有ベクトルは<b>直交する</b>。正規直交な固有ベクトルを並べた直交行列 $P$（$P^{-1}=P^T$）で $P^TAP=D$ にできる。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)$ で固有値 $6,1$。 <span class="why">理由：</span></li>
+<li>$\lambda=6$：$A-6E=\begin{pmatrix}-1&2\\ 2&-4\end{pmatrix}$ から $\begin{pmatrix}2\\1\end{pmatrix}$。$\lambda=1$：$A-E=\begin{pmatrix}4&2\\ 2&1\end{pmatrix}$ から $\begin{pmatrix}1\\-2\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>長さ $\sqrt5$ で割って並べると $\frac1{\sqrt5}\begin{pmatrix}2&1\\ 1&-2\end{pmatrix}$。 <span class="why">理由：1番は長さ1にしていないので直交行列ではない。</span></li>
+<li>2・5番は1列目 $\begin{pmatrix}1\\2\end{pmatrix}$ が固有ベクトルでない（$A\begin{pmatrix}1\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}9\\6\end{pmatrix}$）。4番は $\begin{pmatrix}1\\1\end{pmatrix}$ が固有ベクトルでない。 <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">3番</span>（$P^TAP=\operatorname{diag}(6,1)$）</p>
+<p class="chk">検算：$AP=\frac1{\sqrt5}\begin{pmatrix}12&1\\ 6&-2\end{pmatrix}$<wbr>${}=\frac1{\sqrt5}\begin{pmatrix}2\cdot6&1\cdot1\\ 1\cdot6&-2\cdot1\end{pmatrix}$<wbr>${}=PD$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-10</span><span class="src">漸化式</span></div>
+<div class="body">$a_0=0,\ a_1=1,\ a_{n+2}=5a_{n+1}-6a_n$ の一般項は？<ol class="opts"><li>$2^n-1$</li><li>$3^n-2^n$</li><li>$\dfrac{3^n-(-2)^n}{5}$</li><li>$n\cdot2^{n-1}$</li><li>$2\cdot3^n-3\cdot2^n+1$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>3項間漸化式</b>：$\begin{pmatrix}a_{n+2}\\a_{n+1}\end{pmatrix}$<wbr>${}=\begin{pmatrix}5&-6\\ 1&0\end{pmatrix}\begin{pmatrix}a_{n+1}\\a_n\end{pmatrix}$。固有方程式 $\lambda^2-5\lambda+6=0$。</li>
+<li><b>数列の選択肢テク</b>：固有値の $n$ 乗だけが出る＋$n=0$ で $E$、$n=1$ で $A$。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)$ で固有値 $2,3$。一般項は $\alpha3^n+\beta2^n$ の形。 <span class="why">理由：12-3 と同じ考え方。</span></li>
+<li>$a_0=\alpha+\beta=0$、$a_1=3\alpha+2\beta=1$ から $\alpha=1,\ \beta=-1$。 <span class="why">理由：</span></li>
+<li>選択肢チェック：$a_2=5\cdot1-0=5$。1番は3、3番は1、4番は4、5番は7で✕。 <span class="why">理由：小さい $n$ を代入して消去。</span></li>
+</ol>
+<p class="conc"><span class="fin">2番 $3^n-2^n$</span></p>
+<p class="chk">検算：$a_3=5\cdot5-6\cdot1=19$、$27-8=19$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-11</span><span class="src">内積（中間範囲）</span></div>
+<div class="body">$\boldsymbol{a}_1$<wbr>${}=\begin{pmatrix}1\\0\\1\\0\end{pmatrix},\ \boldsymbol{a}_2$<wbr>${}=\begin{pmatrix}1\\1\\1\\1\end{pmatrix}$ をグラム・シュミットで正規直交化したときの $\boldsymbol{u}_2$ は？<ol class="opts"><li>$\frac12\begin{pmatrix}1\\1\\1\\1\end{pmatrix}$</li><li>$\frac1{\sqrt2}\begin{pmatrix}0\\1\\0\\1\end{pmatrix}$</li><li>$\frac1{\sqrt2}\begin{pmatrix}1\\0\\-1\\0\end{pmatrix}$</li><li>$\begin{pmatrix}0\\1\\0\\1\end{pmatrix}$</li><li>$\frac1{\sqrt3}\begin{pmatrix}1\\1\\0\\1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>グラム・シュミット</b>：$\boldsymbol{u}_1$<wbr>${}=\dfrac{\boldsymbol{a}_1}{\|\boldsymbol{a}_1\|}$、$\boldsymbol{b}_2$<wbr>${}=\boldsymbol{a}_2-(\boldsymbol{a}_2,\boldsymbol{u}_1)\boldsymbol{u}_1$、$\boldsymbol{u}_2$<wbr>${}=\dfrac{\boldsymbol{b}_2}{\|\boldsymbol{b}_2\|}$。</li>
+</ul></div>
+<ol class="sol">
+<li>$\boldsymbol{u}_1$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$ <span class="why">理由：</span></li>
+<li>$(\boldsymbol{a}_2,\boldsymbol{u}_1)=\frac2{\sqrt2}=\sqrt2$、$(\boldsymbol{a}_2,\boldsymbol{u}_1)\boldsymbol{u}_1$<wbr>${}=\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$ <span class="why">理由：</span></li>
+<li>$\boldsymbol{b}_2$<wbr>${}=\boldsymbol{a}_2-\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}0\\1\\0\\1\end{pmatrix}$、長さ $\sqrt2$。 <span class="why">理由：4番は長さ1にしていない。</span></li>
+</ol>
+<p class="conc"><span class="fin">2番 $\frac1{\sqrt2}\begin{pmatrix}0\\1\\0\\1\end{pmatrix}$</span></p>
+<p class="chk">検算：$(\boldsymbol{u}_1,\boldsymbol{u}_2)=0$、$\|\boldsymbol{u}_2\|=1$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">R-12</span><span class="src">推移</span></div>
+<div class="body">毎年、町Aの人の $90\%$ が残り $10\%$ がBへ、Bの人の $80\%$ が残り $20\%$ がAへ移る。最初 A 0人、B 90人のとき、長い時間がたったあとの人数は？<ol class="opts"><li>A 45人、B 45人</li><li>A 60人、B 30人</li><li>A 30人、B 60人</li><li>A 54人、B 36人</li><li>A 70人、B 20人</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>推移行列</b>：$A=\begin{pmatrix}0.9&0.2\\ 0.1&0.8\end{pmatrix}$。固有値1の固有ベクトルの向きに落ち着く（合計は変わらない）。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda^2-1.7\lambda+0.7=(\lambda-1)(\lambda-0.7)$ で固有値 $1,\ 0.7$。 <span class="why">理由：$ad-bc=0.72-0.02=0.7$。</span></li>
+<li>$\lambda=1$：$A-E=\begin{pmatrix}-0.1&0.2\\ 0.1&-0.2\end{pmatrix}$、$x=2y$ から $\begin{pmatrix}2\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>合計90人を $2:1$ に分けて A 60人、B 30人。 <span class="why">理由：$0.7^n\to0$ の成分は消える。</span></li>
+</ol>
+<p class="conc"><span class="fin">2番 A 60人、B 30人</span></p>
+<p class="chk">検算：厳密には $x_n=60-60\cdot0.7^n$、$y_n=30+60\cdot0.7^n$。$n=1$ で $x_1=18$（Bの20%）✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<section class="ch" id="mock" data-title="期末模試">
+<div class="ch-top"><span class="ch-no">期末模試</span><h2>期末模擬テスト</h2><span class="ch-meta">5択8問＋記述2問・目安60分（形式は想定）</span></div>
+<div class="mock-intro"><p>小テストの形式（5択）を中心に、記述2問をつけた。試験の形式はまだ不明なので想定。紙と時計を用意して、解答を開かずに最後まで解く。</p></div>
+<div class="step"><div class="probs">
+<div class="q"><div class="qh"><span class="tag">問1</span><span class="src">5択</span></div>
+<div class="body">$\boldsymbol{a}=\begin{pmatrix}1\\1\\0\\0\end{pmatrix},\ \boldsymbol{b}$<wbr>${}=\begin{pmatrix}0\\-1\\-1\\0\end{pmatrix}$ のなす角は？<ol class="opts"><li>$\frac\pi3$</li><li>$\frac{2\pi}3$</li><li>$\frac{3\pi}4$</li><li>$\frac\pi2$</li><li>$\frac{5\pi}6$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>内積とノルム</b>：$(\boldsymbol{a},\boldsymbol{b})=a_1b_1+a_2b_2+\cdots+a_nb_n$、$\|\boldsymbol{a}\|=\sqrt{(\boldsymbol{a},\boldsymbol{a})}$（成分の2乗を<b>全部</b>足してルート）。</li>
+<li><b>なす角</b>：$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\,\|\boldsymbol{b}\|}$、$0\le\theta\le\pi$。$\mathbb{R}^4$ でも $\mathbb{R}^2$ と同じ式。</li>
+</ul></div>
+<ol class="sol">
+<li>$(\boldsymbol{a},\boldsymbol{b})=0-1+0+0=-1$、$\|\boldsymbol{a}\|=\|\boldsymbol{b}\|=\sqrt2$ <span class="why">理由：</span></li>
+<li>$\cos\theta=\frac{-1}{2}$ <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">$\frac{2\pi}3$（2番）</span></p>
+<p class="chk">検算：$\cos\frac{2\pi}3=-\frac12$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問2</span><span class="src">5択</span></div>
+<div class="body">$\boldsymbol{a}=\begin{pmatrix}1\\k\\1\\2\end{pmatrix}$ と $\boldsymbol{b}=\begin{pmatrix}k\\2\\-1\\1\end{pmatrix}$ が直交するような $k$ は？<ol class="opts"><li>$-1$</li><li>$\frac13$</li><li>$-\frac13$</li><li>$1$</li><li>$-\frac12$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>直交</b> ⇔ 内積が0。</li>
+</ul></div>
+<ol class="sol">
+<li>$(\boldsymbol{a},\boldsymbol{b})=k+2k-1+2=3k+1$ <span class="why">理由：</span></li>
+<li>$3k+1=0$ から $k=-\frac13$ <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">$-\frac13$（3番）</span></p>
+<p class="chk">検算：$k=-\frac13$：$-\frac13-\frac23-1+2=0$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問3</span><span class="src">5択</span></div>
+<div class="body">次のうち、直交行列はどれか？<ol class="opts"><li>$\dfrac1{\sqrt2}\begin{pmatrix}1&0&1\\ 0&1&0\\ 1&0&-1\end{pmatrix}$</li><li>$\dfrac1{\sqrt3}\begin{pmatrix}1&1&1\\ 1&-1&0\\ 1&1&-2\end{pmatrix}$</li><li>$\dfrac1{\sqrt2}\begin{pmatrix}1&0&1\\ 0&\sqrt2&0\\ 1&0&-1\end{pmatrix}$</li><li>$\dfrac12\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$</li><li>$\dfrac1{\sqrt5}\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>直交行列</b>：列（行）が長さ1で互いに直交 ⇔ $P^TP=E$。係数 $c$ つきなら（中身の行の2乗和）$\times c^2=1$ をまず見る。</li>
+</ul></div>
+<ol class="sol">
+<li>1番：2行目 $\frac1{\sqrt2}(0,1,0)$ の長さ $\frac1{\sqrt2}$。✕ <span class="why">理由：</span></li>
+<li>2番：2行目 $\frac1{\sqrt3}(1,-1,0)$ の長さの2乗 $\frac23$。✕ <span class="why">理由：</span></li>
+<li>4番：長さの2乗 $\frac12$。✕。5番：長さは1だが内積 $\frac{2+2}5\ne0$。✕ <span class="why">理由：</span></li>
+<li>3番：行は $\frac1{\sqrt2}(1,0,1)$、$(0,1,0)$、$\frac1{\sqrt2}(1,0,-1)$。どれも長さ1、内積は $0,\ 0,\ \frac{1-1}2=0$。○ <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">3番</span></p>
+<p class="chk">検算：3番の行列式は $\frac{1}{2\sqrt2}\cdot\sqrt2\cdot(-1-1)=-1$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問4</span><span class="src">5択</span></div>
+<div class="body">$A=\begin{pmatrix}1&-2&2\\ -1&1&1\\ -1&-2&4\end{pmatrix}$ の固有値・固有ベクトルの組み合わせとして正しいものはどれか？<ol class="opts"><li>$1$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$、$2$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$、$3$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$</li><li>$1$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$、$2$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$3$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$</li><li>$1$：$\begin{pmatrix}1\\1\\0\end{pmatrix}$、$2$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$3$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$</li><li>$-1$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$、$2$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$3$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$</li><li>$1$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$、$2$：$\begin{pmatrix}0\\1\\1\end{pmatrix}$、$4$：$\begin{pmatrix}1\\0\\1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値・固有ベクトルの定義</b>：$A\boldsymbol{x}=\lambda\boldsymbol{x}$ かつ $\boldsymbol{x}\ne\boldsymbol{0}$ のとき、$\lambda$ が固有値、$\boldsymbol{x}$ が固有ベクトル。</li>
+<li><b>固有値の和と積</b>：和 $=\operatorname{tr}A$（対角成分の和）、積 $=\det A$。$A^k$ の固有値は $\lambda^k$。</li>
+</ul></div>
+<ol class="sol">
+<li>$A\begin{pmatrix}1\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}1\\1\\1\end{pmatrix}$（1倍）、$A\begin{pmatrix}0\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}0\\2\\2\end{pmatrix}$（2倍）、$A\begin{pmatrix}1\\0\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}3\\0\\3\end{pmatrix}$（3倍）。 <span class="why">理由：1つずつかけて確かめる。</span></li>
+<li>1番は2と3の対応が逆。3番の $\begin{pmatrix}1\\1\\0\end{pmatrix}$ は $A\begin{pmatrix}1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\0\\-3\end{pmatrix}$ で✕。4・5番は固有値の和が $\operatorname{tr}A=6$ にならない。 <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">2番</span></p>
+<p class="chk">検算：積 $1\cdot2\cdot3=6=\det A$（$1(4+2)+2(-4+1)+2(2+1)=6-6+6$）✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問5</span><span class="src">5択</span></div>
+<div class="body">次のうち、対角化可能でない行列はどれか？<ol class="opts"><li>$\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$</li><li>$\begin{pmatrix}4&0\\ 0&4\end{pmatrix}$</li><li>$\begin{pmatrix}1&3\\ 0&2\end{pmatrix}$</li><li>$\begin{pmatrix}1&1\\ -1&3\end{pmatrix}$</li><li>$\begin{pmatrix}1&1\\ 0&-1\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>対角化できる条件</b>：独立な固有ベクトルが $n$ 本。固有値が全部ちがえばOK。重解 $\lambda$ なら $\operatorname{rank}(A-\lambda E)$ を見る（2次なら $A\ne\lambda E$ でアウト）。</li>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+</ul></div>
+<ol class="sol">
+<li>1番は対称行列（固有値 $3,-1$）。2番は対角行列。3番・5番は三角で対角成分がちがう（$1,2$／$1,-1$）。全部○。 <span class="why">理由：</span></li>
+<li>4番：$\lambda^2-4\lambda+(3+1)=(\lambda-2)^2$ で重解、$A-2E=\begin{pmatrix}-1&1\\ -1&1\end{pmatrix}$ は rank 1。✕ <span class="why">理由：$A\ne2E$ の重解。</span></li>
+</ol>
+<p class="conc"><span class="fin">4番</span></p>
+<p class="chk">検算：4番の固有ベクトルは $c(1,1)^T$ の1方向だけ。$A\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}2\\2\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問6</span><span class="src">5択</span></div>
+<div class="body">$A=\begin{pmatrix}3&1\\ 2&2\end{pmatrix}$ の $A^n$ はどれか？<ol class="opts"><li>$\dfrac13\begin{pmatrix}2\cdot4^n+1&4^n-1\\ 2\cdot4^n-2&4^n+2\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}4^n+2&4^n-1\\ 2\cdot4^n-2&2\cdot4^n+1\end{pmatrix}$</li><li>$\dfrac15\begin{pmatrix}3\cdot4^n+2&4^n-1\\ 2\cdot4^n-2&4^n+3\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}2\cdot4^n+1&4^n+1\\ 2\cdot4^n-2&4^n+2\end{pmatrix}$</li><li>$\dfrac13\begin{pmatrix}2\cdot5^n+1&5^n-1\\ 2\cdot5^n-2&5^n+2\end{pmatrix}$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
+<li><b>$A^n$ の選択肢テク</b>：固有値の $n$ 乗だけが出る＋$n=0$ で $E$、$n=1$ で $A$。</li>
+<li><b>行列の $n$ 乗</b>：$P^{-1}AP=D$ なら $A=PDP^{-1}$、$A^n=PD^nP^{-1}$（間の $P^{-1}P=E$ が消える）。$D^n$ は対角成分を $n$ 乗するだけ。</li>
+</ul></div>
+<ol class="sol">
+<li>$\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$ で固有値 $1,4$。5番（$5^n$）は✕。 <span class="why">理由：</span></li>
+<li>$n=0$：3番は $\frac15\begin{pmatrix}5&0\\ 0&4\end{pmatrix}\ne E$、4番は (1,2) 成分 $\frac23\ne0$。✕ <span class="why">理由：</span></li>
+<li>$n=1$：2番は $\frac13\begin{pmatrix}6&3\\ 6&9\end{pmatrix}$<wbr>${}=\begin{pmatrix}2&1\\ 2&3\end{pmatrix}\ne A$。✕。1番は $\frac13\begin{pmatrix}9&3\\ 6&6\end{pmatrix}=A$ ✓ <span class="why">理由：</span></li>
+<li>（記述なら）$\lambda=4$：$\begin{pmatrix}1\\1\end{pmatrix}$、$\lambda=1$：$\begin{pmatrix}1\\-2\end{pmatrix}$、$P=\begin{pmatrix}1&1\\ 1&-2\end{pmatrix}$、$P^{-1}=\frac13\begin{pmatrix}2&1\\ 1&-1\end{pmatrix}$、$A^n=\frac13\begin{pmatrix}4^n&1\\ 4^n&-2\end{pmatrix}\begin{pmatrix}2&1\\ 1&-1\end{pmatrix}$ <span class="why">理由：$PD^n$ を先に。</span></li>
+</ol>
+<p class="conc"><span class="fin">1番</span></p>
+<p class="chk">検算：$A^2=\begin{pmatrix}11&5\\ 10&6\end{pmatrix}$、1番に $n=2$：$\frac13\begin{pmatrix}33&15\\ 30&18\end{pmatrix}$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問7</span><span class="src">5択</span></div>
+<div class="body">$x_0=0,\ y_0=3$、$x_{n+1}=3x_n+y_n,\ y_{n+1}=2x_n+2y_n$ のとき $x_n$ は？<ol class="opts"><li>$4^n-1$</li><li>$3\cdot4^n-3$</li><li>$4^n+2$</li><li>$2\cdot4^n-2$</li><li>$4^n-(-1)^n$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有ベクトルで分解</b>：$\boldsymbol{v}_n=A^n\boldsymbol{v}_0$、$\boldsymbol{v}_0=c_1\boldsymbol{p}_1+c_2\boldsymbol{p}_2$ なら $\boldsymbol{v}_n$<wbr>${}=c_1\lambda_1^n\boldsymbol{p}_1+c_2\lambda_2^n\boldsymbol{p}_2$。</li>
+</ul></div>
+<ol class="sol">
+<li>$A=\begin{pmatrix}3&1\\ 2&2\end{pmatrix}$（問6と同じ）。固有値 $4$：$\begin{pmatrix}1\\1\end{pmatrix}$、$1$：$\begin{pmatrix}1\\-2\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\begin{pmatrix}0\\3\end{pmatrix}$<wbr>${}=c_1\begin{pmatrix}1\\1\end{pmatrix}+c_2\begin{pmatrix}1\\-2\end{pmatrix}$：$c_1+c_2=0,\ c_1-2c_2=3$ から $c_2=-1,\ c_1=1$。 <span class="why">理由：</span></li>
+<li>$\boldsymbol{v}_n$<wbr>${}=4^n\begin{pmatrix}1\\1\end{pmatrix}-\begin{pmatrix}1\\-2\end{pmatrix}$ なので $x_n=4^n-1$（$y_n=4^n+2$）。 <span class="why">理由：$1^n=1$。</span></li>
+</ol>
+<p class="conc"><span class="fin">1番 $4^n-1$</span></p>
+<p class="chk">検算：$x_1=3\cdot0+3=3=4-1$、$x_2=3\cdot3+6=15=16-1$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問8</span><span class="src">5択</span></div>
+<div class="body">3次の正方行列 $A$ の固有値が $1,\ 2,\ -3$ のとき、$A^2$ の固有値の積（$=\det A^2$）は？<ol class="opts"><li>$-6$</li><li>$0$</li><li>$14$</li><li>$36$</li><li>$-36$</li></ol></div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有値の和と積</b>：和 $=\operatorname{tr}A$（対角成分の和）、積 $=\det A$。$A^k$ の固有値は $\lambda^k$。</li>
+</ul></div>
+<ol class="sol">
+<li>$A^2$ の固有値は $1^2,\ 2^2,\ (-3)^2=1,4,9$。 <span class="why">理由：9-2。</span></li>
+<li>積 $1\cdot4\cdot9=36$。 <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">$36$（4番）</span></p>
+<p class="chk">検算：$\det A=1\cdot2\cdot(-3)=-6$、$\det A^2=(\det A)^2=36$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問9</span><span class="src">記述</span></div>
+<div class="body">$C=\begin{pmatrix}2&0&0\\ 0&2&0\\ 1&1&3\end{pmatrix}$ の固有値と固有ベクトルを求め、対角化できるなら対角化せよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有方程式</b>：$\lambda$ が固有値 ⇔ $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ が $\boldsymbol{0}$ 以外の解をもつ ⇔ $\det(A-\lambda E)=0$。</li>
+<li><b>三角行列の行列式</b>：対角成分の積。</li>
+<li><b>固有ベクトルの求め方</b>：各固有値 $\lambda$ ごとに $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ を掃き出し法で解く。解は必ず無数にある（定数倍が自由）。</li>
+<li><b>対角化</b>：1次独立な固有ベクトル $\boldsymbol{p}_1,\ldots,\boldsymbol{p}_n$ を列に並べた $P=(\boldsymbol{p}_1\ \cdots\ \boldsymbol{p}_n)$ で $P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$（$\lambda_i$ は $\boldsymbol{p}_i$ の固有値、<b>同じ順番</b>）。</li>
+<li><b>逆行列なしの検算</b>：$P^{-1}AP=D$ ⇔ $AP=PD$。$PD$ は $P$ の各列を $\lambda_i$ 倍したもの。</li>
+</ul></div>
+<ol class="sol">
+<li>$C-\lambda E$ は下三角なので $\det(C-\lambda E)=(2-\lambda)^2(3-\lambda)$、固有値 $2$（重解）、$3$。 <span class="why">理由：三角行列。</span></li>
+<li>$\lambda=2$：$C-2E=\begin{pmatrix}0&0&0\\ 0&0&0\\ 1&1&1\end{pmatrix}$ は rank 1、$x+y+z=0$。$y=s,\ z=t$ で $s\begin{pmatrix}-1\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\1\end{pmatrix}$。 <span class="why">理由：固有空間は $3-1=2$ 次元＝重複度。</span></li>
+<li>$\lambda=3$：$C-3E=\begin{pmatrix}-1&0&0\\ 0&-1&0\\ 1&1&0\end{pmatrix}$ から $x=0,\ y=0$、$c\begin{pmatrix}0\\0\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>独立な固有ベクトルが3本そろうので対角化できる。$P=\begin{pmatrix}-1&-1&0\\ 1&0&0\\ 0&1&1\end{pmatrix}$、$\det P=-1(0-0)+1(1-0)+0=1\ne0$。 <span class="why">理由：第1列で展開してもよい。</span></li>
+<li>$CP$ の列は $\begin{pmatrix}-2\\2\\0\end{pmatrix},\begin{pmatrix}-2\\0\\2\end{pmatrix},\begin{pmatrix}0\\0\\3\end{pmatrix}$ で、$P$ の各列の $2,2,3$ 倍 $=PD$。 <span class="why">理由：$AP=PD$ の確認。</span></li>
+</ol>
+<p class="conc"><span class="fin">固有値 $2$：$s\begin{pmatrix}-1\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\1\end{pmatrix}$、$3$：$c\begin{pmatrix}0\\0\\1\end{pmatrix}$。$P=\begin{pmatrix}-1&-1&0\\ 1&0&0\\ 0&1&1\end{pmatrix}$ で $P^{-1}CP=\begin{pmatrix}2&0&0\\ 0&2&0\\ 0&0&3\end{pmatrix}$</span></p>
+<p class="chk">検算：固有値の和 $2+2+3=7=\operatorname{tr}C$ ✓</p>
+</div></details></div>
+<div class="q"><div class="qh"><span class="tag">問10</span><span class="src">記述</span></div>
+<div class="body">対称行列 $A=\begin{pmatrix}1&1&0\\ 1&1&0\\ 0&0&2\end{pmatrix}$ を直交行列 $P$ で対角化せよ。</div>
+<details><summary>解答</summary><div class="ans">
+<div class="use"><b>使う知識</b><ul>
+<li><b>固有方程式</b>：$\lambda$ が固有値 ⇔ $(A-\lambda E)\boldsymbol{x}=\boldsymbol{0}$ が $\boldsymbol{0}$ 以外の解をもつ ⇔ $\det(A-\lambda E)=0$。</li>
+<li><b>実対称行列</b>（$A^T=A$）：異なる固有値の固有ベクトルは<b>直交する</b>。正規直交な固有ベクトルを並べた直交行列 $P$（$P^{-1}=P^T$）で $P^TAP=D$ にできる。</li>
+</ul></div>
+<ol class="sol">
+<li>第3行で展開：$\det(A-\lambda E)$<wbr>${}=(2-\lambda)\{(1-\lambda)^2-1\}$<wbr>${}=(2-\lambda)\lambda(\lambda-2)$。 <span class="why">理由：第3行は $(0,0,2-\lambda)$ だけ。$(1-\lambda)^2-1=\lambda^2-2\lambda$。</span></li>
+<li>固有値 $0$、$2$（重解）。 <span class="why">理由：</span></li>
+<li>$\lambda=0$：$A\begin{pmatrix}x\\y\\z\end{pmatrix}=\boldsymbol{0}$ から $x+y=0,\ z=0$、$\begin{pmatrix}1\\-1\\0\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\lambda=2$：$A-2E=\begin{pmatrix}-1&1&0\\ 1&-1&0\\ 0&0&0\end{pmatrix}$ から $x=y$、$z$ は自由。$s\begin{pmatrix}1\\1\\0\end{pmatrix}+t\begin{pmatrix}0\\0\\1\end{pmatrix}$。 <span class="why">理由：固有空間2次元。</span></li>
+<li>$\begin{pmatrix}1\\1\\0\end{pmatrix}$ と $\begin{pmatrix}0\\0\\1\end{pmatrix}$ は最初から直交（内積0）なのでグラム・シュミット不要。それぞれ長さ1に。 <span class="why">理由：</span></li>
+</ol>
+<p class="conc"><span class="fin">$P=\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\ -\frac1{\sqrt2}&\frac1{\sqrt2}&0\\ 0&0&1\end{pmatrix}$、$P^TAP=\begin{pmatrix}0&0&0\\ 0&2&0\\ 0&0&2\end{pmatrix}$</span></p>
+<p class="chk">検算：列どうしの内積 $\frac12-\frac12=0$ など全部0、長さ1。$A\begin{pmatrix}1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}2\\2\\0\end{pmatrix}$、$A\begin{pmatrix}1\\-1\\0\end{pmatrix}=\boldsymbol{0}$ ✓</p>
+</div></details></div>
+</div></div>
+</section>
+
+<div class="nextprev" id="nextprev"></div>
+</div></main>
+
+<script>
+(function () {
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- 進捗（この端末のブラウザにだけ保存） ---------- */
+  var KEY = 'linalg-final-solved-v1', solved = {};
+  try { solved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { solved = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) {} }
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.ch'));
+  sections.forEach(function (sec) {
+    sec.querySelectorAll('.q').forEach(function (q) {
+      var tag = q.querySelector('.tag').textContent.trim();
+      var id = sec.id + ':' + tag;
+      var lab = document.createElement('label');
+      lab.className = 'done';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.id = 'done-' + sec.id + '-' + tag.replace(/[^\w-]/g, '_');
+      cb.checked = !!solved[id];
+      lab.appendChild(cb); lab.appendChild(document.createTextNode('解けた'));
+      q.querySelector('.qh').appendChild(lab);
+      q.classList.toggle('is-done', cb.checked);
+      cb.addEventListener('change', function () {
+        if (cb.checked) solved[id] = 1; else delete solved[id];
+        q.classList.toggle('is-done', cb.checked);
+        save(); refresh();
+      });
+    });
+  });
+  function refresh() {
+    var all = 0, ok = 0;
+    sections.forEach(function (sec) {
+      var qs = sec.querySelectorAll('.q'), n = qs.length, d = sec.querySelectorAll('.q.is-done').length;
+      all += n; ok += d;
+      var a = document.querySelector('.tabs a[data-t="' + sec.id + '"]');
+      if (a) { a.querySelector('span').textContent = d + '/' + n; a.classList.toggle('all-done', n > 0 && d === n); }
+    });
+    document.getElementById('meterTxt').textContent = '解けた問題 ' + ok + ' / ' + all;
+    document.getElementById('meterBar').style.width = (all ? ok / all * 100 : 0) + '%';
+  }
+  refresh();
+
+  /* ---------- タブ ---------- */
+  var ids = sections.map(function (s) { return s.id; });
+  function show(id, scroll) {
+    if (ids.indexOf(id) < 0) id = 'qz';
+    sections.forEach(function (s) { s.hidden = s.id !== id; });
+    document.querySelectorAll('.tabs a').forEach(function (a) {
+      if (a.dataset.t === id) { a.setAttribute('aria-current', 'page'); var tb = document.getElementById('tabs'); tb.scrollLeft = a.offsetLeft - tb.clientWidth / 2 + a.offsetWidth / 2; }
+      else a.removeAttribute('aria-current');
+    });
+    var i = ids.indexOf(id), np = document.getElementById('nextprev');
+    np.innerHTML = '';
+    if (i > 0) { var p = document.createElement('a'); p.href = '#' + ids[i - 1]; p.textContent = '← ' + sections[i - 1].dataset.title; np.appendChild(p); }
+    var sp = document.createElement('span'); sp.className = 'spacer'; np.appendChild(sp);
+    if (i < ids.length - 1) { var n = document.createElement('a'); n.href = '#' + ids[i + 1]; n.textContent = sections[i + 1].dataset.title + ' →'; np.appendChild(n); }
+    if (scroll) document.querySelector('.tabbar').scrollIntoView({ block: 'start' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) < 0) return;
+    e.preventDefault();
+    try { history.replaceState(null, '', '#' + id); } catch (err) {}
+    show(id, true);
+  });
+  show((location.hash || '#qz').slice(1), false);
+
+  /* ---------- 赤シート ---------- */
+  var btn = document.getElementById('sheetBtn');
+  btn.addEventListener('click', function () {
+    var on = !document.body.classList.contains('redsheet');
+    document.body.classList.toggle('redsheet', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '赤シートを外す' : '赤シートで隠す';
+    if (!on) document.querySelectorAll('.key.peek').forEach(function (k) { k.classList.remove('peek'); });
+  });
+  document.querySelectorAll('.key').forEach(function (k) {
+    k.setAttribute('tabindex', '0');
+    var t = function () { if (document.body.classList.contains('redsheet')) k.classList.toggle('peek'); };
+    k.addEventListener('click', t);
+    k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+
+})();
+</script>
+</body>
+</html>
