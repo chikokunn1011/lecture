@@ -708,7 +708,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li>各行の和がどれも $4-\lambda$ なので、第2列と第3列を第1列に足すと第1列は $(4-\lambda)\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：列の足し算で行列式は変わらない。</span></li>
 <li>$\det(A-\lambda E)$<wbr>${}=(4-\lambda)\begin{vmatrix}1&1&1\\ 1&2-\lambda&1\\ 1&1&2-\lambda\end{vmatrix}$ <span class="why">理由：共通因数をくくり出す。</span></li>
 <li>第2行と第3行から第1行を引く：$(4-\lambda)\begin{vmatrix}1&1&1\\ 0&1-\lambda&0\\ 0&0&1-\lambda\end{vmatrix}$<wbr>${}=(4-\lambda)(1-\lambda)^2$ <span class="why">理由：上三角。</span></li>
-<li>固有値は $\lambda=4,\ 1$（$1$ は重解）。 <span class="why">理由：</span></li>
+<li>固有値は $\lambda=4,\ 1$（$1$ は重解）。</li>
 <li>$\lambda=4$：$A-4E=\begin{pmatrix}-2&1&1\\ 1&-2&1\\ 1&1&-2\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&0&-1\\ 0&1&-1\\ 0&0&0\end{pmatrix}$、$x=y=z$ から $c\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：3行の和が0なので1本消える。</span></li>
 <li>$\lambda=1$：$A-E=\begin{pmatrix}1&1&1\\ 1&1&1\\ 1&1&1\end{pmatrix}$<wbr>${}\to\begin{pmatrix}1&1&1\\ 0&0&0\\ 0&0&0\end{pmatrix}$、$x+y+z=0$。$y=s,\ z=t$ とおくと $x=-s-t$。 <span class="why">理由：rank 1 なので自由な文字は2個。</span></li>
 <li>$\boldsymbol{x}=s\begin{pmatrix}-1\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\1\end{pmatrix}$ <span class="why">理由：$s,t$ ごとにまとめる。</span></li>
@@ -768,7 +768,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>逆行列なしの検算</b>：$P^{-1}AP=D$ ⇔ $AP=PD$。$PD$ は $P$ の各列を $\lambda_i$ 倍したもの。</li>
 </ul></div>
 <ol class="sol">
-<li>10-2より 固有値 $1,2,3$、固有ベクトル $\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix},\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>10-2より 固有値 $1,2,3$、固有ベクトル $\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix},\begin{pmatrix}1\\1\\1\end{pmatrix}$。</li>
 <li>$P=\begin{pmatrix}1&0&1\\ 0&1&1\\ 1&1&1\end{pmatrix}$。$\det P=1(1-1)-0+1(0-1)=-1\ne0$。 <span class="why">理由：第1行展開。固有値が3つとも異なるので、固有ベクトルは自動的に独立。</span></li>
 <li>$AP$ の列は $A\boldsymbol{p}_1$<wbr>${}=\begin{pmatrix}1\\0\\1\end{pmatrix},\ A\boldsymbol{p}_2$<wbr>${}=\begin{pmatrix}0\\2\\2\end{pmatrix},\ A\boldsymbol{p}_3$<wbr>${}=\begin{pmatrix}3\\3\\3\end{pmatrix}$。これは $P$ の各列を $1,2,3$ 倍したもの $=PD$。 <span class="why">理由：$AP=PD$ を確認。逆行列は計算しなくてよい。</span></li>
 </ol>
@@ -800,7 +800,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>$\lambda^2-4\lambda+3=(\lambda-3)(\lambda-1)$ より固有値 $3,1$。 <span class="why">理由：$a+d=4$、$ad-bc=3$。</span></li>
-<li>$\lambda=3$：$A-3E=\begin{pmatrix}-1&1\\ 1&-1\end{pmatrix}$ から $\begin{pmatrix}1\\1\end{pmatrix}$。$\lambda=1$：$A-E=\begin{pmatrix}1&1\\ 1&1\end{pmatrix}$ から $\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\lambda=3$：$A-3E=\begin{pmatrix}-1&1\\ 1&-1\end{pmatrix}$ から $\begin{pmatrix}1\\1\end{pmatrix}$。$\lambda=1$：$A-E=\begin{pmatrix}1&1\\ 1&1\end{pmatrix}$ から $\begin{pmatrix}1\\-1\end{pmatrix}$。</li>
 <li>内積 $1\cdot1+1\cdot(-1)=0$ で直交している。長さ $\sqrt2$ で割って $\boldsymbol{u}_1$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\ \boldsymbol{u}_2$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：対称行列の異なる固有値の固有ベクトルは直交する。あとは長さを1にするだけ。</span></li>
 <li>$P=\dfrac1{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ は直交行列で、$P^TAP=\begin{pmatrix}3&0\\ 0&1\end{pmatrix}$。 <span class="why">理由：$P^{-1}=P^T$ なので $P^{-1}AP=P^TAP$。</span></li>
 </ol>
@@ -816,7 +816,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>重解の固有空間</b>：同じ固有値の固有ベクトルどうしは直交とは限らない → 固有空間の中でグラム・シュミットをする。</li>
 </ul></div>
 <ol class="sol">
-<li>10-4より 固有値 $4$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$、固有値 $1$：$\boldsymbol{a}_1$<wbr>${}=\begin{pmatrix}-1\\1\\0\end{pmatrix},\ \boldsymbol{a}_2$<wbr>${}=\begin{pmatrix}-1\\0\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>10-4より 固有値 $4$：$\begin{pmatrix}1\\1\\1\end{pmatrix}$、固有値 $1$：$\boldsymbol{a}_1$<wbr>${}=\begin{pmatrix}-1\\1\\0\end{pmatrix},\ \boldsymbol{a}_2$<wbr>${}=\begin{pmatrix}-1\\0\\1\end{pmatrix}$。</li>
 <li>$\lambda=4$ のほうは長さ $\sqrt3$ で割って $\boldsymbol{u}_1$<wbr>${}=\frac1{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix}$。 <span class="why">理由：固有値が違うので $\boldsymbol{a}_1,\boldsymbol{a}_2$ とは自動で直交（内積 $-1+1+0=0$ など）。</span></li>
 <li>$(\boldsymbol{a}_1,\boldsymbol{a}_2)=1\ne0$ なので直交化する。$\boldsymbol{u}_2$<wbr>${}=\frac{\boldsymbol{a}_1}{\|\boldsymbol{a}_1\|}$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}-1\\1\\0\end{pmatrix}$。 <span class="why">理由：グラム・シュミットの1本目。</span></li>
 <li>$\boldsymbol{b}_3$<wbr>${}=\boldsymbol{a}_2-(\boldsymbol{a}_2,\boldsymbol{u}_2)\boldsymbol{u}_2$<wbr>${}=\begin{pmatrix}-1\\0\\1\end{pmatrix}-\frac12\begin{pmatrix}-1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}-\frac12\\-\frac12\\1\end{pmatrix}$ <span class="why">理由：$(\boldsymbol{a}_2,\boldsymbol{u}_2)=\frac{1}{\sqrt2}$、$(\boldsymbol{a}_2,\boldsymbol{u}_2)\boldsymbol{u}_2$<wbr>${}=\frac12\boldsymbol{a}_1$。</span></li>
@@ -908,9 +908,9 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <ol class="sol">
 <li>$A=\begin{pmatrix}1&2\\ 1&0\end{pmatrix}$、$\boldsymbol{w}_n=\begin{pmatrix}a_{n+1}\\a_n\end{pmatrix}$ とすると $\boldsymbol{w}_{n}=A^n\boldsymbol{w}_0$、$\boldsymbol{w}_0=\begin{pmatrix}1\\0\end{pmatrix}$。 <span class="why">理由：1行目が漸化式、2行目は $a_{n+1}=a_{n+1}$。</span></li>
 <li>$\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$ より固有値 $2,-1$。 <span class="why">理由：$a+d=1$、$ad-bc=-2$。</span></li>
-<li>$\lambda=2$：$A-2E=\begin{pmatrix}-1&2\\ 1&-2\end{pmatrix}$ から $\boldsymbol{p}_1=\begin{pmatrix}2\\1\end{pmatrix}$。$\lambda=-1$：$A+E=\begin{pmatrix}2&2\\ 1&1\end{pmatrix}$ から $\boldsymbol{p}_2=\begin{pmatrix}1\\-1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\lambda=2$：$A-2E=\begin{pmatrix}-1&2\\ 1&-2\end{pmatrix}$ から $\boldsymbol{p}_1=\begin{pmatrix}2\\1\end{pmatrix}$。$\lambda=-1$：$A+E=\begin{pmatrix}2&2\\ 1&1\end{pmatrix}$ から $\boldsymbol{p}_2=\begin{pmatrix}1\\-1\end{pmatrix}$。</li>
 <li>$\begin{pmatrix}1\\0\end{pmatrix}$<wbr>${}=c_1\begin{pmatrix}2\\1\end{pmatrix}+c_2\begin{pmatrix}1\\-1\end{pmatrix}$：$2c_1+c_2=1,\ c_1-c_2=0$ から $c_1=c_2=\frac13$。 <span class="why">理由：足して $3c_1=1$。</span></li>
-<li>$\boldsymbol{w}_n$<wbr>${}=\frac13\left(2^n\begin{pmatrix}2\\1\end{pmatrix}+(-1)^n\begin{pmatrix}1\\-1\end{pmatrix}\right)$。2成分目が $a_n$。 <span class="why">理由：</span></li>
+<li>$\boldsymbol{w}_n$<wbr>${}=\frac13\left(2^n\begin{pmatrix}2\\1\end{pmatrix}+(-1)^n\begin{pmatrix}1\\-1\end{pmatrix}\right)$。2成分目が $a_n$。</li>
 </ol>
 <p class="conc"><span class="fin">$a_n=\dfrac{2^n-(-1)^n}{3}$</span></p>
 <p class="chk">検算：$a_2=1+0=1$、$a_3=1+2=3$、$a_4=3+2=5$。式は $\frac{4-1}3=1,\ \frac{8+1}3=3,\ \frac{16-1}3=5$ ✓</p>
@@ -943,7 +943,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>$2x^2+2xy+2y^2=\boldsymbol{x}^T\begin{pmatrix}2&1\\ 1&2\end{pmatrix}\boldsymbol{x}$ <span class="why">理由：$xy$ の係数2の半分の1を非対角に置く。</span></li>
-<li>11-4 より $P=\frac1{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ で $P^TAP=\begin{pmatrix}3&0\\ 0&1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>11-4 より $P=\frac1{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ で $P^TAP=\begin{pmatrix}3&0\\ 0&1\end{pmatrix}$。</li>
 <li>$\begin{pmatrix}x\\y\end{pmatrix}$<wbr>${}=P\begin{pmatrix}X\\Y\end{pmatrix}$、つまり $x=\frac{X+Y}{\sqrt2},\ y=\frac{X-Y}{\sqrt2}$ とおくと $3X^2+Y^2$。 <span class="why">理由：$\boldsymbol{x}^TA\boldsymbol{x}$<wbr>${}=(P\boldsymbol{X})^TA(P\boldsymbol{X})$<wbr>${}=\boldsymbol{X}^T(P^TAP)\boldsymbol{X}$。</span></li>
 </ol>
 <p class="conc"><span class="fin">$x=\frac{X+Y}{\sqrt2},\ y=\frac{X-Y}{\sqrt2}$ で $3X^2+Y^2$</span>（係数は固有値。例えば $2x^2+2xy+2y^2=3$ は $X^2+\frac{Y^2}{3}=1$ の楕円を45°回したもの）</p>
@@ -964,8 +964,8 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>なす角</b>：$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\,\|\boldsymbol{b}\|}$、$0\le\theta\le\pi$。$\mathbb{R}^4$ でも $\mathbb{R}^2$ と同じ式。</li>
 </ul></div>
 <ol class="sol">
-<li>$(\boldsymbol{a},\boldsymbol{b})=1+0+0+1=2$ <span class="why">理由：</span></li>
-<li>$\|\boldsymbol{a}\|=\sqrt4=2$、$\|\boldsymbol{b}\|=\sqrt2$ <span class="why">理由：</span></li>
+<li>$(\boldsymbol{a},\boldsymbol{b})=1+0+0+1=2$</li>
+<li>$\|\boldsymbol{a}\|=\sqrt4=2$、$\|\boldsymbol{b}\|=\sqrt2$</li>
 <li>$\cos\theta=\frac{2}{2\sqrt2}=\frac1{\sqrt2}$ <span class="why">理由：なす角の公式。</span></li>
 </ol>
 <p class="conc"><span class="fin">$\frac\pi4$（5番）</span></p>
@@ -979,8 +979,8 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>なす角</b>：$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\,\|\boldsymbol{b}\|}$、$0\le\theta\le\pi$。$\mathbb{R}^4$ でも $\mathbb{R}^2$ と同じ式。</li>
 </ul></div>
 <ol class="sol">
-<li>$(\boldsymbol{a},\boldsymbol{b})=-1-1+0+0=-2$ <span class="why">理由：</span></li>
-<li>$\|\boldsymbol{a}\|=2$、$\|\boldsymbol{b}\|=\sqrt2$ <span class="why">理由：</span></li>
+<li>$(\boldsymbol{a},\boldsymbol{b})=-1-1+0+0=-2$</li>
+<li>$\|\boldsymbol{a}\|=2$、$\|\boldsymbol{b}\|=\sqrt2$</li>
 <li>$\cos\theta=\frac{-2}{2\sqrt2}=-\frac1{\sqrt2}$ <span class="why">理由：内積が負なので鈍角。</span></li>
 </ol>
 <p class="conc"><span class="fin">$\frac{3\pi}4$（3番）</span></p>
@@ -996,7 +996,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li>1番：3行目 $\frac1{\sqrt2}(0,0,1)$ の長さは $\frac1{\sqrt2}$。✕ <span class="why">理由：1つでも長さ1でない行があればダメ。</span></li>
 <li>2番：長さは $\frac{1+4+4}9=1$ でOKだが、1・2行目の内積 $\frac19(2+2+4)\ne0$。✕ <span class="why">理由：直交していない。</span></li>
 <li>3番：長さの2乗 $\frac{1+1}4=\frac12$。✕ <span class="why">理由：係数が $\frac1{\sqrt2}$ なら直交行列だった。</span></li>
-<li>5番：長さは $\frac{9+16}{25}=1$ だが内積 $\frac{12+12}{25}\ne0$。✕ <span class="why">理由：</span></li>
+<li>5番：長さは $\frac{9+16}{25}=1$ だが内積 $\frac{12+12}{25}\ne0$。✕</li>
 <li>4番：長さ $\frac{1+4+4}9=1$（3行とも）、内積 $2+2-4=0$、$2-4+2=0$、$4-2-2=0$。○ <span class="why">理由：11-6 と同じ行列。</span></li>
 </ol>
 <p class="conc"><span class="fin">4番</span></p>
@@ -1025,7 +1025,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>対角化できる条件</b>：独立な固有ベクトルが $n$ 本。固有値が全部ちがえばOK。重解 $\lambda$ なら $\operatorname{rank}(A-\lambda E)$ を見る（2次なら $A\ne\lambda E$ でアウト）。</li>
 </ul></div>
 <ol class="sol">
-<li>1番は対角行列。○ <span class="why">理由：</span></li>
+<li>1番は対角行列。○</li>
 <li>2番は固有値 $1,3$（ちがう）。○ <span class="why">理由：上三角なので対角成分が固有値。</span></li>
 <li>4番は $\lambda^2-2\lambda=0$ で固有値 $0,2$（ちがう）。○ <span class="why">理由：対称行列はいつも対角化できる。</span></li>
 <li>5番は $\lambda^2+1=0$ で $\pm i$（ちがう）。○ <span class="why">理由：複素数の範囲で対角化できる。</span></li>
@@ -1058,7 +1058,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>$A\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}1+k\\5\end{pmatrix}$ が $\lambda\begin{pmatrix}1\\1\end{pmatrix}$ に等しい。 <span class="why">理由：定義。</span></li>
-<li>2成分目から $\lambda=5$、1成分目から $1+k=5$、$k=4$。 <span class="why">理由：</span></li>
+<li>2成分目から $\lambda=5$、1成分目から $1+k=5$、$k=4$。</li>
 </ol>
 <p class="conc"><span class="fin">$k=4$（3番）、固有値は5</span></p>
 <p class="chk">検算：$A=\begin{pmatrix}1&4\\ 2&3\end{pmatrix}$、$A\begin{pmatrix}1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}5\\5\end{pmatrix}$ ✓。もう1つの固有値は和 $4$ から $-1$</p>
@@ -1084,10 +1084,10 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>実対称行列</b>（$A^T=A$）：異なる固有値の固有ベクトルは<b>直交する</b>。正規直交な固有ベクトルを並べた直交行列 $P$（$P^{-1}=P^T$）で $P^TAP=D$ にできる。</li>
 </ul></div>
 <ol class="sol">
-<li>$\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)$ で固有値 $6,1$。 <span class="why">理由：</span></li>
-<li>$\lambda=6$：$A-6E=\begin{pmatrix}-1&2\\ 2&-4\end{pmatrix}$ から $\begin{pmatrix}2\\1\end{pmatrix}$。$\lambda=1$：$A-E=\begin{pmatrix}4&2\\ 2&1\end{pmatrix}$ から $\begin{pmatrix}1\\-2\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)$ で固有値 $6,1$。</li>
+<li>$\lambda=6$：$A-6E=\begin{pmatrix}-1&2\\ 2&-4\end{pmatrix}$ から $\begin{pmatrix}2\\1\end{pmatrix}$。$\lambda=1$：$A-E=\begin{pmatrix}4&2\\ 2&1\end{pmatrix}$ から $\begin{pmatrix}1\\-2\end{pmatrix}$。</li>
 <li>長さ $\sqrt5$ で割って並べると $\frac1{\sqrt5}\begin{pmatrix}2&1\\ 1&-2\end{pmatrix}$。 <span class="why">理由：1番は長さ1にしていないので直交行列ではない。</span></li>
-<li>2・5番は1列目 $\begin{pmatrix}1\\2\end{pmatrix}$ が固有ベクトルでない（$A\begin{pmatrix}1\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}9\\6\end{pmatrix}$）。4番は $\begin{pmatrix}1\\1\end{pmatrix}$ が固有ベクトルでない。 <span class="why">理由：</span></li>
+<li>2・5番は1列目 $\begin{pmatrix}1\\2\end{pmatrix}$ が固有ベクトルでない（$A\begin{pmatrix}1\\2\end{pmatrix}$<wbr>${}=\begin{pmatrix}9\\6\end{pmatrix}$）。4番は $\begin{pmatrix}1\\1\end{pmatrix}$ が固有ベクトルでない。</li>
 </ol>
 <p class="conc"><span class="fin">3番</span>（$P^TAP=\operatorname{diag}(6,1)$）</p>
 <p class="chk">検算：$AP=\frac1{\sqrt5}\begin{pmatrix}12&1\\ 6&-2\end{pmatrix}$<wbr>${}=\frac1{\sqrt5}\begin{pmatrix}2\cdot6&1\cdot1\\ 1\cdot6&-2\cdot1\end{pmatrix}$<wbr>${}=PD$ ✓</p>
@@ -1101,7 +1101,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>$\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)$ で固有値 $2,3$。一般項は $\alpha3^n+\beta2^n$ の形。 <span class="why">理由：12-3 と同じ考え方。</span></li>
-<li>$a_0=\alpha+\beta=0$、$a_1=3\alpha+2\beta=1$ から $\alpha=1,\ \beta=-1$。 <span class="why">理由：</span></li>
+<li>$a_0=\alpha+\beta=0$、$a_1=3\alpha+2\beta=1$ から $\alpha=1,\ \beta=-1$。</li>
 <li>選択肢チェック：$a_2=5\cdot1-0=5$。1番は3、3番は1、4番は4、5番は7で✕。 <span class="why">理由：小さい $n$ を代入して消去。</span></li>
 </ol>
 <p class="conc"><span class="fin">2番 $3^n-2^n$</span></p>
@@ -1114,8 +1114,8 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>グラム・シュミット</b>：$\boldsymbol{u}_1$<wbr>${}=\dfrac{\boldsymbol{a}_1}{\|\boldsymbol{a}_1\|}$、$\boldsymbol{b}_2$<wbr>${}=\boldsymbol{a}_2-(\boldsymbol{a}_2,\boldsymbol{u}_1)\boldsymbol{u}_1$、$\boldsymbol{u}_2$<wbr>${}=\dfrac{\boldsymbol{b}_2}{\|\boldsymbol{b}_2\|}$。</li>
 </ul></div>
 <ol class="sol">
-<li>$\boldsymbol{u}_1$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$ <span class="why">理由：</span></li>
-<li>$(\boldsymbol{a}_2,\boldsymbol{u}_1)=\frac2{\sqrt2}=\sqrt2$、$(\boldsymbol{a}_2,\boldsymbol{u}_1)\boldsymbol{u}_1$<wbr>${}=\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$ <span class="why">理由：</span></li>
+<li>$\boldsymbol{u}_1$<wbr>${}=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$</li>
+<li>$(\boldsymbol{a}_2,\boldsymbol{u}_1)=\frac2{\sqrt2}=\sqrt2$、$(\boldsymbol{a}_2,\boldsymbol{u}_1)\boldsymbol{u}_1$<wbr>${}=\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$</li>
 <li>$\boldsymbol{b}_2$<wbr>${}=\boldsymbol{a}_2-\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}0\\1\\0\\1\end{pmatrix}$、長さ $\sqrt2$。 <span class="why">理由：4番は長さ1にしていない。</span></li>
 </ol>
 <p class="conc"><span class="fin">2番 $\frac1{\sqrt2}\begin{pmatrix}0\\1\\0\\1\end{pmatrix}$</span></p>
@@ -1129,7 +1129,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>$\lambda^2-1.7\lambda+0.7=(\lambda-1)(\lambda-0.7)$ で固有値 $1,\ 0.7$。 <span class="why">理由：$ad-bc=0.72-0.02=0.7$。</span></li>
-<li>$\lambda=1$：$A-E=\begin{pmatrix}-0.1&0.2\\ 0.1&-0.2\end{pmatrix}$、$x=2y$ から $\begin{pmatrix}2\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\lambda=1$：$A-E=\begin{pmatrix}-0.1&0.2\\ 0.1&-0.2\end{pmatrix}$、$x=2y$ から $\begin{pmatrix}2\\1\end{pmatrix}$。</li>
 <li>合計90人を $2:1$ に分けて A 60人、B 30人。 <span class="why">理由：$0.7^n\to0$ の成分は消える。</span></li>
 </ol>
 <p class="conc"><span class="fin">2番 A 60人、B 30人</span></p>
@@ -1150,8 +1150,8 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>なす角</b>：$\cos\theta=\dfrac{(\boldsymbol{a},\boldsymbol{b})}{\|\boldsymbol{a}\|\,\|\boldsymbol{b}\|}$、$0\le\theta\le\pi$。$\mathbb{R}^4$ でも $\mathbb{R}^2$ と同じ式。</li>
 </ul></div>
 <ol class="sol">
-<li>$(\boldsymbol{a},\boldsymbol{b})=0-1+0+0=-1$、$\|\boldsymbol{a}\|=\|\boldsymbol{b}\|=\sqrt2$ <span class="why">理由：</span></li>
-<li>$\cos\theta=\frac{-1}{2}$ <span class="why">理由：</span></li>
+<li>$(\boldsymbol{a},\boldsymbol{b})=0-1+0+0=-1$、$\|\boldsymbol{a}\|=\|\boldsymbol{b}\|=\sqrt2$</li>
+<li>$\cos\theta=\frac{-1}{2}$</li>
 </ol>
 <p class="conc"><span class="fin">$\frac{2\pi}3$（2番）</span></p>
 <p class="chk">検算：$\cos\frac{2\pi}3=-\frac12$ ✓</p>
@@ -1163,8 +1163,8 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>直交</b> ⇔ 内積が0。</li>
 </ul></div>
 <ol class="sol">
-<li>$(\boldsymbol{a},\boldsymbol{b})=k+2k-1+2=3k+1$ <span class="why">理由：</span></li>
-<li>$3k+1=0$ から $k=-\frac13$ <span class="why">理由：</span></li>
+<li>$(\boldsymbol{a},\boldsymbol{b})=k+2k-1+2=3k+1$</li>
+<li>$3k+1=0$ から $k=-\frac13$</li>
 </ol>
 <p class="conc"><span class="fin">$-\frac13$（3番）</span></p>
 <p class="chk">検算：$k=-\frac13$：$-\frac13-\frac23-1+2=0$ ✓</p>
@@ -1176,10 +1176,10 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>直交行列</b>：列（行）が長さ1で互いに直交 ⇔ $P^TP=E$。係数 $c$ つきなら（中身の行の2乗和）$\times c^2=1$ をまず見る。</li>
 </ul></div>
 <ol class="sol">
-<li>1番：2行目 $\frac1{\sqrt2}(0,1,0)$ の長さ $\frac1{\sqrt2}$。✕ <span class="why">理由：</span></li>
-<li>2番：2行目 $\frac1{\sqrt3}(1,-1,0)$ の長さの2乗 $\frac23$。✕ <span class="why">理由：</span></li>
-<li>4番：長さの2乗 $\frac12$。✕。5番：長さは1だが内積 $\frac{2+2}5\ne0$。✕ <span class="why">理由：</span></li>
-<li>3番：行は $\frac1{\sqrt2}(1,0,1)$、$(0,1,0)$、$\frac1{\sqrt2}(1,0,-1)$。どれも長さ1、内積は $0,\ 0,\ \frac{1-1}2=0$。○ <span class="why">理由：</span></li>
+<li>1番：2行目 $\frac1{\sqrt2}(0,1,0)$ の長さ $\frac1{\sqrt2}$。✕</li>
+<li>2番：2行目 $\frac1{\sqrt3}(1,-1,0)$ の長さの2乗 $\frac23$。✕</li>
+<li>4番：長さの2乗 $\frac12$。✕。5番：長さは1だが内積 $\frac{2+2}5\ne0$。✕</li>
+<li>3番：行は $\frac1{\sqrt2}(1,0,1)$、$(0,1,0)$、$\frac1{\sqrt2}(1,0,-1)$。どれも長さ1、内積は $0,\ 0,\ \frac{1-1}2=0$。○</li>
 </ol>
 <p class="conc"><span class="fin">3番</span></p>
 <p class="chk">検算：3番の行列式は $\frac{1}{2\sqrt2}\cdot\sqrt2\cdot(-1-1)=-1$ ✓</p>
@@ -1193,7 +1193,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>$A\begin{pmatrix}1\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}1\\1\\1\end{pmatrix}$（1倍）、$A\begin{pmatrix}0\\1\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}0\\2\\2\end{pmatrix}$（2倍）、$A\begin{pmatrix}1\\0\\1\end{pmatrix}$<wbr>${}=\begin{pmatrix}3\\0\\3\end{pmatrix}$（3倍）。 <span class="why">理由：1つずつかけて確かめる。</span></li>
-<li>1番は2と3の対応が逆。3番の $\begin{pmatrix}1\\1\\0\end{pmatrix}$ は $A\begin{pmatrix}1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\0\\-3\end{pmatrix}$ で✕。4・5番は固有値の和が $\operatorname{tr}A=6$ にならない。 <span class="why">理由：</span></li>
+<li>1番は2と3の対応が逆。3番の $\begin{pmatrix}1\\1\\0\end{pmatrix}$ は $A\begin{pmatrix}1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}-1\\0\\-3\end{pmatrix}$ で✕。4・5番は固有値の和が $\operatorname{tr}A=6$ にならない。</li>
 </ol>
 <p class="conc"><span class="fin">2番</span></p>
 <p class="chk">検算：積 $1\cdot2\cdot3=6=\det A$（$1(4+2)+2(-4+1)+2(2+1)=6-6+6$）✓</p>
@@ -1206,7 +1206,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>2次の固有方程式</b>：$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ なら $\det(A-\lambda E)=\lambda^2-(a+d)\lambda+(ad-bc)$。</li>
 </ul></div>
 <ol class="sol">
-<li>1番は対称行列（固有値 $3,-1$）。2番は対角行列。3番・5番は三角で対角成分がちがう（$1,2$／$1,-1$）。全部○。 <span class="why">理由：</span></li>
+<li>1番は対称行列（固有値 $3,-1$）。2番は対角行列。3番・5番は三角で対角成分がちがう（$1,2$／$1,-1$）。全部○。</li>
 <li>4番：$\lambda^2-4\lambda+(3+1)=(\lambda-2)^2$ で重解、$A-2E=\begin{pmatrix}-1&1\\ -1&1\end{pmatrix}$ は rank 1。✕ <span class="why">理由：$A\ne2E$ の重解。</span></li>
 </ol>
 <p class="conc"><span class="fin">4番</span></p>
@@ -1221,9 +1221,9 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>行列の $n$ 乗</b>：$P^{-1}AP=D$ なら $A=PDP^{-1}$、$A^n=PD^nP^{-1}$（間の $P^{-1}P=E$ が消える）。$D^n$ は対角成分を $n$ 乗するだけ。</li>
 </ul></div>
 <ol class="sol">
-<li>$\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$ で固有値 $1,4$。5番（$5^n$）は✕。 <span class="why">理由：</span></li>
-<li>$n=0$：3番は $\frac15\begin{pmatrix}5&0\\ 0&4\end{pmatrix}\ne E$、4番は (1,2) 成分 $\frac23\ne0$。✕ <span class="why">理由：</span></li>
-<li>$n=1$：2番は $\frac13\begin{pmatrix}6&3\\ 6&9\end{pmatrix}$<wbr>${}=\begin{pmatrix}2&1\\ 2&3\end{pmatrix}\ne A$。✕。1番は $\frac13\begin{pmatrix}9&3\\ 6&6\end{pmatrix}=A$ ✓ <span class="why">理由：</span></li>
+<li>$\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$ で固有値 $1,4$。5番（$5^n$）は✕。</li>
+<li>$n=0$：3番は $\frac15\begin{pmatrix}5&0\\ 0&4\end{pmatrix}\ne E$、4番は (1,2) 成分 $\frac23\ne0$。✕</li>
+<li>$n=1$：2番は $\frac13\begin{pmatrix}6&3\\ 6&9\end{pmatrix}$<wbr>${}=\begin{pmatrix}2&1\\ 2&3\end{pmatrix}\ne A$。✕。1番は $\frac13\begin{pmatrix}9&3\\ 6&6\end{pmatrix}=A$ ✓</li>
 <li>（記述なら）$\lambda=4$：$\begin{pmatrix}1\\1\end{pmatrix}$、$\lambda=1$：$\begin{pmatrix}1\\-2\end{pmatrix}$、$P=\begin{pmatrix}1&1\\ 1&-2\end{pmatrix}$、$P^{-1}=\frac13\begin{pmatrix}2&1\\ 1&-1\end{pmatrix}$、$A^n=\frac13\begin{pmatrix}4^n&1\\ 4^n&-2\end{pmatrix}\begin{pmatrix}2&1\\ 1&-1\end{pmatrix}$ <span class="why">理由：$PD^n$ を先に。</span></li>
 </ol>
 <p class="conc"><span class="fin">1番</span></p>
@@ -1236,8 +1236,8 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <li><b>固有ベクトルで分解</b>：$\boldsymbol{v}_n=A^n\boldsymbol{v}_0$、$\boldsymbol{v}_0=c_1\boldsymbol{p}_1+c_2\boldsymbol{p}_2$ なら $\boldsymbol{v}_n$<wbr>${}=c_1\lambda_1^n\boldsymbol{p}_1+c_2\lambda_2^n\boldsymbol{p}_2$。</li>
 </ul></div>
 <ol class="sol">
-<li>$A=\begin{pmatrix}3&1\\ 2&2\end{pmatrix}$（問6と同じ）。固有値 $4$：$\begin{pmatrix}1\\1\end{pmatrix}$、$1$：$\begin{pmatrix}1\\-2\end{pmatrix}$。 <span class="why">理由：</span></li>
-<li>$\begin{pmatrix}0\\3\end{pmatrix}$<wbr>${}=c_1\begin{pmatrix}1\\1\end{pmatrix}+c_2\begin{pmatrix}1\\-2\end{pmatrix}$：$c_1+c_2=0,\ c_1-2c_2=3$ から $c_2=-1,\ c_1=1$。 <span class="why">理由：</span></li>
+<li>$A=\begin{pmatrix}3&1\\ 2&2\end{pmatrix}$（問6と同じ）。固有値 $4$：$\begin{pmatrix}1\\1\end{pmatrix}$、$1$：$\begin{pmatrix}1\\-2\end{pmatrix}$。</li>
+<li>$\begin{pmatrix}0\\3\end{pmatrix}$<wbr>${}=c_1\begin{pmatrix}1\\1\end{pmatrix}+c_2\begin{pmatrix}1\\-2\end{pmatrix}$：$c_1+c_2=0,\ c_1-2c_2=3$ から $c_2=-1,\ c_1=1$。</li>
 <li>$\boldsymbol{v}_n$<wbr>${}=4^n\begin{pmatrix}1\\1\end{pmatrix}-\begin{pmatrix}1\\-2\end{pmatrix}$ なので $x_n=4^n-1$（$y_n=4^n+2$）。 <span class="why">理由：$1^n=1$。</span></li>
 </ol>
 <p class="conc"><span class="fin">1番 $4^n-1$</span></p>
@@ -1251,7 +1251,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>$A^2$ の固有値は $1^2,\ 2^2,\ (-3)^2=1,4,9$。 <span class="why">理由：9-2。</span></li>
-<li>積 $1\cdot4\cdot9=36$。 <span class="why">理由：</span></li>
+<li>積 $1\cdot4\cdot9=36$。</li>
 </ol>
 <p class="conc"><span class="fin">$36$（4番）</span></p>
 <p class="chk">検算：$\det A=1\cdot2\cdot(-3)=-6$、$\det A^2=(\det A)^2=36$ ✓</p>
@@ -1269,7 +1269,7 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 <ol class="sol">
 <li>$C-\lambda E$ は下三角なので $\det(C-\lambda E)=(2-\lambda)^2(3-\lambda)$、固有値 $2$（重解）、$3$。 <span class="why">理由：三角行列。</span></li>
 <li>$\lambda=2$：$C-2E=\begin{pmatrix}0&0&0\\ 0&0&0\\ 1&1&1\end{pmatrix}$ は rank 1、$x+y+z=0$。$y=s,\ z=t$ で $s\begin{pmatrix}-1\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\1\end{pmatrix}$。 <span class="why">理由：固有空間は $3-1=2$ 次元＝重複度。</span></li>
-<li>$\lambda=3$：$C-3E=\begin{pmatrix}-1&0&0\\ 0&-1&0\\ 1&1&0\end{pmatrix}$ から $x=0,\ y=0$、$c\begin{pmatrix}0\\0\\1\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>$\lambda=3$：$C-3E=\begin{pmatrix}-1&0&0\\ 0&-1&0\\ 1&1&0\end{pmatrix}$ から $x=0,\ y=0$、$c\begin{pmatrix}0\\0\\1\end{pmatrix}$。</li>
 <li>独立な固有ベクトルが3本そろうので対角化できる。$P=\begin{pmatrix}-1&-1&0\\ 1&0&0\\ 0&1&1\end{pmatrix}$、$\det P=-1(0-0)+1(1-0)+0=1\ne0$。 <span class="why">理由：第1列で展開してもよい。</span></li>
 <li>$CP$ の列は $\begin{pmatrix}-2\\2\\0\end{pmatrix},\begin{pmatrix}-2\\0\\2\end{pmatrix},\begin{pmatrix}0\\0\\3\end{pmatrix}$ で、$P$ の各列の $2,2,3$ 倍 $=PD$。 <span class="why">理由：$AP=PD$ の確認。</span></li>
 </ol>
@@ -1285,10 +1285,10 @@ ol.opts li { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 </ul></div>
 <ol class="sol">
 <li>第3行で展開：$\det(A-\lambda E)$<wbr>${}=(2-\lambda)\{(1-\lambda)^2-1\}$<wbr>${}=(2-\lambda)\lambda(\lambda-2)$。 <span class="why">理由：第3行は $(0,0,2-\lambda)$ だけ。$(1-\lambda)^2-1=\lambda^2-2\lambda$。</span></li>
-<li>固有値 $0$、$2$（重解）。 <span class="why">理由：</span></li>
-<li>$\lambda=0$：$A\begin{pmatrix}x\\y\\z\end{pmatrix}=\boldsymbol{0}$ から $x+y=0,\ z=0$、$\begin{pmatrix}1\\-1\\0\end{pmatrix}$。 <span class="why">理由：</span></li>
+<li>固有値 $0$、$2$（重解）。</li>
+<li>$\lambda=0$：$A\begin{pmatrix}x\\y\\z\end{pmatrix}=\boldsymbol{0}$ から $x+y=0,\ z=0$、$\begin{pmatrix}1\\-1\\0\end{pmatrix}$。</li>
 <li>$\lambda=2$：$A-2E=\begin{pmatrix}-1&1&0\\ 1&-1&0\\ 0&0&0\end{pmatrix}$ から $x=y$、$z$ は自由。$s\begin{pmatrix}1\\1\\0\end{pmatrix}+t\begin{pmatrix}0\\0\\1\end{pmatrix}$。 <span class="why">理由：固有空間2次元。</span></li>
-<li>$\begin{pmatrix}1\\1\\0\end{pmatrix}$ と $\begin{pmatrix}0\\0\\1\end{pmatrix}$ は最初から直交（内積0）なのでグラム・シュミット不要。それぞれ長さ1に。 <span class="why">理由：</span></li>
+<li>$\begin{pmatrix}1\\1\\0\end{pmatrix}$ と $\begin{pmatrix}0\\0\\1\end{pmatrix}$ は最初から直交（内積0）なのでグラム・シュミット不要。それぞれ長さ1に。</li>
 </ol>
 <p class="conc"><span class="fin">$P=\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\ -\frac1{\sqrt2}&\frac1{\sqrt2}&0\\ 0&0&1\end{pmatrix}$、$P^TAP=\begin{pmatrix}0&0&0\\ 0&2&0\\ 0&0&2\end{pmatrix}$</span></p>
 <p class="chk">検算：列どうしの内積 $\frac12-\frac12=0$ など全部0、長さ1。$A\begin{pmatrix}1\\1\\0\end{pmatrix}$<wbr>${}=\begin{pmatrix}2\\2\\0\end{pmatrix}$、$A\begin{pmatrix}1\\-1\\0\end{pmatrix}=\boldsymbol{0}$ ✓</p>
